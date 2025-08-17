@@ -32,7 +32,6 @@ CREATE TABLE goal(
     completed DATE
 );
 
--- Is this out of scope?
 CREATE TABLE journal (
     entry_id SERIAL PRIMARY KEY,
     account_id INTEGER REFERENCES account(account_id),
