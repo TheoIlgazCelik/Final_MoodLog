@@ -9,14 +9,14 @@ In order to run this container you'll need docker installed.
 
 ### Usage
 
-### Schema
-
-The schema used to initialize the database is provided as schema.sql
-
 ```shell
 docker compose run -d
 ```
 Or you can emit the `-d` flag in order to view any errors produced.
+
+### Schema
+
+The schema used to initialize the database is provided as schema.sql
 
 To confirm that the schema was correctly applied you can use
 ```shell
