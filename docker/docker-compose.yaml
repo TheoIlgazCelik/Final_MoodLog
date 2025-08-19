@@ -1,0 +1,25 @@
+services:
+    db:
+      image: postgres:17
+      container_name: test-postgres-db
+      environment:
+        POSTGRES_DB: test_db
+        POSTGRES_USER: test_user
+        POSTGRES_PASSWORD: test_password
+        PGDATA: /data/postgres
+      ports:
+        - "5432:5432"
+      networks:
+        - db
+      volumes:
+        - db:/data/postgres
+        - ./schema.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      restart: unless-stopped
+     
+
+networks:
+  db:
+    driver: bridge
+
+volumes:
+  db:
