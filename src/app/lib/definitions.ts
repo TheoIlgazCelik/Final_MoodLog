@@ -18,4 +18,9 @@ export type FormState =
       }
       message?: string
     }
-  | undefined
+  | undefined;
+
+export type SessionPayload = {
+  account_id: number
+  expires: Date
+};
