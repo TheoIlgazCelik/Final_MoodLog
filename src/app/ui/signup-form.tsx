@@ -28,6 +28,8 @@ export default function SignupForm() {
           </ul>
         </div>
       )}
+
+      {state?.errors?.misc && <p>{state.errors.misc}</p>}
       
       <button disabled={pending} type="submit">Sign Up</button>
     </form>

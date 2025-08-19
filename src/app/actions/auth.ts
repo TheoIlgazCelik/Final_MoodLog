@@ -1,6 +1,9 @@
 'use server'
 
+import pool from '@/db';
+import { redirect } from 'next/navigation'
 import { SignupFormScheme, FormState } from '@/app/lib/definitions';
+import * as argon2 from 'argon2';
 
 export async function signup(state: FormState, formData: FormData) {
   const validatedFields = SignupFormScheme.safeParse({
@@ -8,11 +11,76 @@ export async function signup(state: FormState, formData: FormData) {
     password: formData.get('password'),
   });
 
-  if (!validatedFields.success) {
+  if (!validatedFields.success) { 
     return {
       errors: validatedFields.error.flatten().fieldErrors,
     }
   }
 
-  // TODO: Call database
+  const { email, password } = validatedFields.data;
+  const hashedPassword = await argon2.hash(password);
+
+  let queryText = `
+    INSERT INTO account (email, password) VALUES ($1, $2)
+    ON CONFLICT (email) DO NOTHING
+    RETURNING (account_id);
+  `;
+  let account_id: number | undefined;
+
+  try {
+    const client = await pool.connect();
+    const res = await client.query(queryText, [email, hashedPassword]);
+    if (res.rowCount == 0) {
+      // The account with that username already exists.
+      return {errors: {misc: ['email already in use']}};
+    } else {
+      account_id = res.rows[0].account_id;
+    }
+  } catch (err) {
+    return {errors: {misc: ['unexpected error']}};
+  }
+
+  // TODO:
+  // create user session
+  
+  redirect('/');
+}
+
+export async function signin(state: FormState, formData: FormData) {
+    let email = formData.get('email');
+    let unverified_password = formData.get('password');
+
+    let account_id: number | undefined;
+    
+    let queryText = 'SELECT * FROM account WHERE email=$1';
+    try {
+      const client = await pool.connect();
+      const res = await client.query(queryText, [email]);
+      if (res.rowCount == 0) {
+        return {errors: {misc: ['invalid username and password']}};
+      }
+
+      // assert len(res.rows) == 1
+      let account = res.rows[0];
+
+      if (!await argon2.verify(account.password, unverified_password)) {
+        return {errors: {misc: ['invalid username and password']}};
+      }
+
+      // The password matches. 
+      account_id = account.account_id;
+    } catch (err) {
+      return {errors: {misc: ['unexpected error']}};
+    }
+
+    // TODO:
+    // create user session
+
+    redirect('/');
+}
+
+export async function logout() {
+  // TODO: Delete session
+  
+  redirect("/login");
 }
