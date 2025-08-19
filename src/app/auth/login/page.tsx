@@ -1,9 +1,9 @@
-import SigninForm from '@/app/ui/signin-form';
+import LoginForm from '@/app/ui/login-form';
 
-export default function SigninPage() {
+export default function LoginPage() {
   return (
     <main>
-      <SigninForm/>
+      <LoginForm/>
     </main>
   );
 }

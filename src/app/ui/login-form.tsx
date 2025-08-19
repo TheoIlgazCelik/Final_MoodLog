@@ -1,10 +1,10 @@
 'use client'
 
-import { signin } from '@/app/actions/auth';
+import { login } from '@/app/actions/auth';
 import { useActionState } from 'react';
 
 export default function SignupForm() {
-  const [state, action, pending] = useActionState(signin, undefined);
+  const [state, action, pending] = useActionState(login, undefined);
   
   return (
     <form action={action}>
@@ -31,7 +31,7 @@ export default function SignupForm() {
 
       {state?.errors?.misc && <p>{state.errors.misc}</p>}
       
-      <button disabled={pending} type="submit">Sign Up</button>
+      <button disabled={pending} type="submit">Login</button>
     </form>
   );
 }

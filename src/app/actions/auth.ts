@@ -7,6 +7,7 @@ import * as argon2 from 'argon2';
 
 import { createSession, updateSession, deleteSession } from '@/app/lib/session';
 
+// TODO: only make this available if not logged in
 export async function signup(state: FormState, formData: FormData) {
   const validatedFields = SignupFormScheme.safeParse({
     email: formData.get('email'),
@@ -49,7 +50,8 @@ export async function signup(state: FormState, formData: FormData) {
   redirect('/');
 } 
 
-export async function signin(state: FormState, formData: FormData) {
+// TODO: only make this available if not logged in
+export async function login(state: FormState, formData: FormData) {
     let email = formData.get('email');
     let unverified_password = formData.get('password');
 
@@ -83,6 +85,7 @@ export async function signin(state: FormState, formData: FormData) {
     redirect('/');
 }
 
+// TODO: create a route for this
 export async function logout() {
   await deleteSession();  
   redirect("/login");
