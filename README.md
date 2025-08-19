@@ -36,6 +36,7 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
 ### Environment Variables
-DB_USER
-DB_PASSWORD
-DB
+1. DB_USER
+2. DB_PASSWORD
+3. DB
+4. SESSION_SECRET

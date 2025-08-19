@@ -1,7 +1,17 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 
+import { getAccount } from '@/app/lib/dal';
+
 export default async  function Home() {
+  const account = await getAccount();
+
+  if (!account) {
+    return (<p>Please sign in</p>);
+  } else {
+    return (<p>Hello {account.email}</p>);
+  }
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
