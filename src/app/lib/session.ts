@@ -1,5 +1,5 @@
 import 'server-only';
-import { SignJWT, KwtVerify } from 'jose';
+import { SignJWT, jwtVerify } from 'jose';
 import { SessionPayload } from '@/app/lib/definitions';
 import { cookies } from 'next/headers';
 
@@ -21,7 +21,7 @@ export async function decrypt(session: string | undefined = '') {
     });
     return payload;
   } catch (err) {
-    // TODO: 
+    return null;
   }
 }
 

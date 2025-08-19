@@ -29,8 +29,8 @@ export async function signup(state: FormState, formData: FormData) {
   `;
   let account_id: number | undefined;
 
+  const client = await pool.connect();
   try {
-    const client = await pool.connect();
     const res = await client.query(queryText, [email, hashedPassword]);
     if (res.rowCount == 0) {
       // The account with that username already exists.
@@ -40,12 +40,14 @@ export async function signup(state: FormState, formData: FormData) {
     }
   } catch (err) {
     return {message: 'unexpected error'};
+  } finally {
+    client.release();
   }
 
   await createSession(account_id);
   
   redirect('/');
-}
+} 
 
 export async function signin(state: FormState, formData: FormData) {
     let email = formData.get('email');
@@ -54,8 +56,8 @@ export async function signin(state: FormState, formData: FormData) {
     let account_id: number | undefined;
     
     let queryText = 'SELECT * FROM account WHERE email=$1';
+    const client = await pool.connect();
     try {
-      const client = await pool.connect();
       const res = await client.query(queryText, [email]);
       if (res.rowCount == 0) {
         return {message: 'invalid username and password'};
@@ -72,6 +74,8 @@ export async function signin(state: FormState, formData: FormData) {
       account_id = account.account_id;
     } catch (err) {
       return {message: 'unexpected error'};
+    } finally {
+      client.release();
     }
 
     await createSession(account_id);
