@@ -18,14 +18,14 @@
 
 .header a {
   text-decoration: none;
-  color: white;
+  color: #000000;  /* Changed from white to black */
   padding: 0.5rem 1rem;
   border-radius: 4px;
   transition: background-color 0.3s;
 }
 
 .header a:hover {
-  background-color: #f0f0f0;
+  background-color: white;
 }
 
 .main {
@@ -39,7 +39,7 @@
 
 .main > p {
   font-size: 1.2rem;
-  color: white;
+  color: #000000;  /* Changed from white to black */
   margin-bottom: 3rem;
 }
 
@@ -54,15 +54,16 @@
   padding: 1.5rem;
   border-radius: 8px;
   background-color: #f8f8f8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);  /* Added subtle shadow for depth */
 }
 
 .feature h3 {
   margin-bottom: 1rem;
-  color: #333;
+  color: #000000; 
 }
 
 .feature p {
-  color: #666;
+  color: black;
 }
 
 .ctaButton {
