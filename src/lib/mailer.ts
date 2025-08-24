@@ -10,7 +10,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-function sendMail(to, subject, text, html): void {
+async function sendMail(to, subject, text, html): void {
   let mail = {
     from: process.env.GMAIL_USERNAME,
     to: to,
@@ -18,29 +18,8 @@ function sendMail(to, subject, text, html): void {
     text: text,
     html: html,
   };
-  transporter.sendMail(mail, function (err, info) {
-    if (err) {
-      console.log('23', err);
-    }
-  });    
+  await transporter.sendMail(mail);
 }
 
 export { transporter, sendMail };
 
-// var mail = {
-//   from: process.env.GMAIL_USERNAME,
-//   to: "", 
-//   subject: "Registration successful",
-//   text: "something happened",
-//   html: "<p>something happened</p>",
-// };
-
-// transporter.sendMail(mail, function (err, info) {
-//   if (err) {
-//     console.log(err);
-//   } else {
-//     console.log(info);
-//   }
-
-//   transporter.close();
-// });

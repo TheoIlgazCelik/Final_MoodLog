@@ -1,33 +1,30 @@
 'use server';
 
 import { createOTP, verifyOTP } from '@/lib/otp';
-import { pool } from '@/lib/db';
+
+import db from '@/lib/db';
+import { usersTable } from '@/lib/schema';
+import { eq } from 'drizzle-orm';
+
 import { z } from 'zod';
 
-// NOTE: Not safe to use anywhere except in LoginSchema because it returns false on an error.
 async function userWithEmailExists(email: string) : boolean {
-  const queryText = 'SELECT 1 FROM users WHERE email=$1;';
-  const client = await pool.connect();
   try {
-    const res = await client.query(queryText, [email]);
-    if (res.rowCount === 1) {
-      return false;
-      // return true;
-    }
+    const result = await db.query.usersTable.findFirst({
+      where: eq(usersTable.email, email)
+    });
+    return result != null;
   } catch (err) {
-    console.log('18', err);
-  } finally {
-    client.release();
+    throw err; // So we have traceback.
   }
 
-  // Something went wrong but just assume its bad.
-  return true;
+  return false;
 }
 
 const EmailSchema = z.string()
           .min(1, { message: 'This field must be filled.'})
           .email("This is not a valid email.")
-          .refine(userWithEmailExists, "A user with this email already exists.");
+          .refine(async (e) => !await userWithEmailExists(e), "A user with this email already exists.");
 
 const LoginSchema = z.object({
   email: EmailSchema,
@@ -74,7 +71,19 @@ export async function createAccount(form: FormData) {
 
   console.log('valid otp');
 
-  // TODO
-  // Create-Account
-  // Login
+  // Create user..
+  const user: typeof usersTable.$inferInsert = {
+    email: fields.email,
+    firstName: fields.firstname,
+    lastName: fields.lastname,
+    personality: null, 
+  };
+
+  try {
+    await db.insert(usersTable).values(user);
+  } catch (err) {
+    throw err;
+  }
+
+  // TODO: Manage user sesssion
 }

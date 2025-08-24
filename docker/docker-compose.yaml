@@ -13,7 +13,6 @@ services:
         - db
       volumes:
         - db:/data/postgres
-        - ./schema.sql:/docker-entrypoint-initdb.d/init.sql:ro
       restart: unless-stopped
      
 

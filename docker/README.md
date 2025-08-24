@@ -16,8 +16,12 @@ Or you can emit the `-d` flag in order to view any errors produced.
 
 ### Schema
 
-The schema used to initialize the database is provided as schema.sql
+The schema is defined programatically using drizzle. To apply the schema to an uninitialized instance of this container run
+```shell
+npx drizzle-kit push
+```
 
+### User Access
 To confirm that the schema was correctly applied you can use
 ```shell
 psql -h localhost -p 5432 -U test_user -d test_db

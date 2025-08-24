@@ -1,17 +1,11 @@
 import 'server-only';
 
-// One Time Passwords
-// Signup
-//   Multiform
-//     Email
-//     First name + Last name
-//     Request OTP and submit
-//   Submit as single form
-// Login 
-//   Email Request OTP
-
 import { sendMail } from '@/lib/mailer';
-import { pool } from '@/lib/db';
+
+import db from '@/lib/db';
+import { oneTimePasswordsTable } from '@/lib/schema';
+
+import { sql, gt, and, eq } from 'drizzle-orm';
 
 import * as crypto from 'crypto';
 import * as argon2 from 'argon2';
@@ -22,7 +16,10 @@ const OTP_DIGITS = 8;
 // How long each OTP lasts
 const OTP_SHELF_LIFE = 3 * 60; // 3 minutes
 
+// The application name to display in each OTP message.
 const APP = 'Mood Log';
+// The subject of each email.
+const SUBJECT = 'One Time Password'; 
 
 function getEpoch() : number {
   return Math.round(new Date().getTime() / 1000);
@@ -36,115 +33,56 @@ function getCode() : string {
 
 // Create a One Time Password
 // This function should be rate-limited to avoid spam
-export async function createOTP(email: string): void {
+export async function createOTP(email: string): void {  
   const code = getCode();
-  const hashed_secret = await argon2.hash(code);
 
-  const created_at = getEpoch();
+  const otp: typeof oneTimePasswordsTable.$inferInsert = {
+    email: email,
+    hashedSecret: await argon2.hash(code),
+  };
 
-  // Needs to be insert
-  const queryText = `
-INSERT INTO otps (email, hashed_secret, created_at)
-VALUES ($1, $2, $3);`;
-
-  const client = await pool.connect();
   try {
-    const res = await client.query(queryText, [email, hashed_secret, created_at]);
-    console.log('53', res);
-
-    if (res.rowCount === 0) {
-      return;
-    }
-   
-    // TODO: send mail
-    // console.log("code is", code);
-    // console.log(text(APP, code));
-    // console.log(html(APP, code));
-    sendMail(email, 'One Time Password', text(APP, code), html(APP, code));
+    await db.insert(oneTimePasswordsTable).values(otp);
+    await sendMail(email, SUBJECT, text(APP, code), html(APP, code));
   } catch (err) {
-    console.log('65', err);
-  } finally {
-    client.release();
-  }
+    throw err; // for traceback
+  } 
 }
 
 // Verifies that an OTP is correct. 
 // Then needs to call getOrCreate user
 export async function verifyOTP(email: string, code: string) {
-  console.log('74', email, code);
-  
-  // TODO: tmp hardcoded value
-  const getQueryText = `SELECT * FROM otps WHERE email=$1 AND used=false AND created_at + $2::int > $3::int`;
-
-  const access_time = getEpoch();
-
-  const client = await pool.connect();
   try {
-    const res = await client.query(getQueryText, [email, OTP_SHELF_LIFE, access_time]);
-    for (const row of res.rows) {
-      if (await argon2.verify(row.hashed_secret, code)) {
-        const setUsedQueryText = "UPDATE otps SET used=true WHERE id=$1;";
-        await client.query(setUsedQueryText, [row.id]);
-        return true; 
-      }     
+    // Find unused one time passwords for the email
+    const otps = await db.query.oneTimePasswordsTable.findMany({
+      where: and(
+        eq(oneTimePasswordsTable.email, email),
+        eq(oneTimePasswordsTable.used, false),
+        gt(
+          sql`${oneTimePasswordsTable.createdAt} + ${OTP_SHELF_LIFE}`,
+          sql`extract(epoch from now())`
+        )
+      ),
+    });
+
+    for (const otp of otps) {
+      // Verify that the hashedSecret matches the code
+      if (argon2.verify(otp.hashedSecret, code)) {
+        // Set the code as used
+        await db.update(oneTimePasswordsTable)
+                .set({ used: true })
+                .where(eq(oneTimePasswordsTable.id, otp.id));
+        return true;
+      }
     }
-  } finally {
-    client.release();
+    
+  } catch(err) {
+    console.log(err);
   }
 
-  // OTP was not valid
+  // Could not find a valid OTP for (email, code)
   return false;
 }
-
-// Entirely worthless
-// // Creates/updates a OneTimePassword
-// export async function createOrUpdateOTP(user: User) : void {    
-//   let secret = crypto.randomInt(10 ** (OTP_DIGITS-1), 10 ** OTP_DIGITS).toString();
-//   let hashed_secret = await argon2.hash(secret);
-
-//   // unix seconds since epoch
-//   let seconds = Math.round(new Date().getTime() / 1000);
-
-//   // Time remaining is
-//   // otps.created_at + $4 - EXCLUDED.created_at 
-  
-//   // WHERE EXCLUDED.created_at > otps.created_at + $4
-
-//   // Get or create/update
-//   const querytText = `
-// WITH upsert AS (
-//   INSERT INTO otps (email, hashed_secret, created_at)
-//   VALUES ($1, $2, $3) 
-//   ON CONFLICT (email)
-//   DO UPDATE SET
-//     hashed_secret = EXCLUDED.hashed_secret,
-//     created_at    = EXCLUDED.created_at,
-//     attemps_used  = 0
-//   WHERE otps.created_at + $4 - EXCLUDED.created_at > $5
-//   RETURNING *
-// )
-// SELECT * FROM UPSERT
-// UNION
-// SELECT * FROM otps
-// WHERE email = '$1' AND NOT EXISTS (SELECT 1 from upsert);`;
-
-//   const client = await pool.connect();
-//   try {
-//     const res = await client.query(queryText, [user.email, hashed_secret, seconds, OTP_REFRESH]);
-
-//     if (res.rowCount !== 1) {
-//       throw new Error("Expected 1 row");
-//     }
-
-//     const row = res.rows[0];
-
-//   } catch (err) {
-//     console.log(err);
-//   } finally {
-//     client.release();
-//   }
-
-// }
 
 /** HTML Text Body */
 function html(app: string, code: string): string {
