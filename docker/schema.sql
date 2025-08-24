@@ -5,12 +5,13 @@ drop table if exists goals cascade;
 drop table if exists hobbies cascade;
 drop table if exists checkin cascade;
 drop table if exists users cascade;
+drop table if exists sessions cascade;
+drop table if exists otps cascade;
 
 create table users (
 	email varchar(255),
 	surname varchar(50) not null,
 	firstname varchar(50) not null,
-	password varchar(255) not null,
 	personality varchar(20),
 	hobby1 varchar(50),
 	hobby2 varchar(50),
@@ -63,3 +64,23 @@ create table checkin (
 	constraint checkin_email_fk foreign key (email) references users(email)
 );
 
+create table sessions (
+	uuid VARCHAR(36) NOT NULL,
+	hashed_secret VARCHAR(128) NOT NULL,
+	created_at INTEGER NOT NULL, -- unix (seconds)
+	last_verified_at INTEGER NOT NULL, -- unix (seconds)
+
+	constraint sessions_pk primary key (uuid)
+);
+
+-- one time passwords
+create table otps (
+	id SERIAL NOT NULL,
+	-- otp not necessarily associated with user (on reg user doesn't exist yet)
+	email VARCHAR(255) NOT NULL, -- Doesn't necessarily 
+	hashed_secret VARCHAR(128) NOT NULL,
+	created_at INTEGER NOT NULL, -- unix (seconds)
+	used BOOLEAN NOT NULL DEFAULT false, -- whether the otp has been used
+
+	constraint otps_pk primary key (id)
+);
