@@ -2,8 +2,16 @@ import Chatbot from "../components/Chatbot";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",     
+        minHeight: "100vh",      
+        padding: "1rem",
+      }}
+    >
       <Chatbot />
-    </main>
+    </div>
   );
 }
