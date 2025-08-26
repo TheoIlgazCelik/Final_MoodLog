@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import styles from "./Chatbot.module.css";
 
 export default function Chatbot() {
   const [messages, setMessages] = useState([
@@ -30,30 +31,35 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="p-4 max-w-md mx-auto border rounded">
-      <div className="h-64 overflow-y-auto border p-2 mb-2">
+    <div className={styles.container}>
+      <div className={styles.messages}>
         {messages
           .filter((m) => m.role !== "system")
           .map((m, i) => (
-            <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
-              <p><b>{m.role}:</b> {m.content}</p>
+            <div
+              key={i}
+              className={`${styles.message} ${
+                m.role === "user" ? styles.user : styles.assistant
+              }`}
+            >
+              <b>{m.role}:</b> {m.content}
             </div>
           ))}
       </div>
 
-      <div className="flex gap-2">
+      <div className={styles.inputArea}>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="border p-2 flex-1"
-          placeholder="Type your message..."
+          className={styles.input}
+          placeholder="Ask away..."
         />
         <button
           onClick={sendMessage}
           disabled={loading}
-          className="bg-blue-500 text-white px-4 py-2"
+          className={styles.button}
         >
-          {loading ? "..." : "Send"}
+          {loading ? "..." : "➤"}
         </button>
       </div>
     </div>
