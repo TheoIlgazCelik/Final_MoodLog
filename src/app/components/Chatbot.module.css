@@ -1,0 +1,72 @@
+.chatbotContainer {
+  width: 500px;              /* fixed width */
+  height: 600px;             /* fixed height */
+  padding: 1rem;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  background-color: #fafafa;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;                   /* takes all remaining vertical space */
+  overflow-y: auto;          /* scroll if content overflows */
+  padding: 0.5rem;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  max-width: 75%;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.user {
+  background-color: grey;
+  color: white;
+  align-self: flex-end;
+  text-align: right;
+}
+
+.assistant {
+  background-color: #f1f1f1;
+  color: #333;
+  align-self: flex-start;
+  text-align: left;
+}
+
+.inputContainer {
+  align-self: normal;
+  gap: 0.5rem;
+  margin-top: 8px;
+}
+
+.input {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+.button {
+  background-color: grey;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:disabled {
+  background-color: grey;
+  cursor: not-allowed;
+}
