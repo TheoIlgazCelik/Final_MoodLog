@@ -39,11 +39,11 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 }
 
-export function safeSecretEqual(secretHash, secret) {
+export function safeSecretEqual(secretHash: string, secret: string): boolean {
   return safeEqual(secretHash, hashSecret(secret));
 }
 
-export async function createSession(userId): void {
+export async function createSession(userId: number): Promise<void> {
   const expiresAt = getEpoch () + sessionTimeoutSeconds;
   const secret = secureRandomString();
   const secretHash = hashSecret(secret);
@@ -90,6 +90,7 @@ export async function deleteSession() {
           .where(eq(sessionsTable.id, session.id));
 }
 
+// Need some proper types...
 export async function verifyCookieSession(cookie) {
   const session = await decrypt(cookie);
   if (!session) {
@@ -104,7 +105,7 @@ export async function verifyCookieSession(cookie) {
   return await verifyDbSession(session.id, session.secret);
 }
 
-async function verifyDbSession(sessionId, secret) {
+async function verifyDbSession(sessionId: number, secret: string) {
   const session = await db.query.sessionsTable.findFirst({
     where: eq(sessionsTable.id, sessionId) 
   });

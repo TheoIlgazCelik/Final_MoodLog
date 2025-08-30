@@ -1,12 +1,15 @@
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --text-primary: #000000;
+  --text-secondary: #4a4a4a;
+  --link-color: #0066cc;
+  /* Added for better link visibility */
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
   }
 }
 
@@ -31,12 +34,18 @@ body {
 }
 
 a {
-  color: inherit;
+  color: var(--link-color);
+  /* Changed from inherit to specific link color */
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+a:hover {
+  text-decoration: underline;
+}
+
+
+@media (prefers-color-scheme: light) {
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
 }
