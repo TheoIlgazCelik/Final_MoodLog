@@ -39,3 +39,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 1. DATABASE_URL
 2. GMAIL_USERNAME
 3. GOOGLE_APP_PASSWORD
+4. SESSION_SECRET

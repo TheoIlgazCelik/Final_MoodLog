@@ -16,6 +16,8 @@ const OTP_DIGITS = 8;
 // How long each OTP lasts
 const OTP_SHELF_LIFE = 3 * 60; // 3 minutes
 
+const MAX_OTP_PER_EMAIL = 10;
+
 // The application name to display in each OTP message.
 const APP = 'Mood Log';
 // The subject of each email.
@@ -35,53 +37,72 @@ function getCode() : string {
 // This function should be rate-limited to avoid spam
 export async function createOTP(email: string): void {  
   const code = getCode();
+  const hashedCode = await argon2.hash(code);
+  
+  const now = getEpoch();
+  const expiresAt = now + OTP_SHELF_LIFE;
 
-  const otp: typeof oneTimePasswordsTable.$inferInsert = {
-    email: email,
-    hashedSecret: await argon2.hash(code),
-  };
+  await db.transaction(
+    async (tx) => {
+      const otpCount = await tx.$count(
+        oneTimePasswordsTable,
+        and(
+            eq(oneTimePasswordsTable.email, email),
+            gt(oneTimePasswordsTable.expiresAt, expiresAt),
+            eq(oneTimePasswordsTable.used, false),
+        )
+      );
+      
+      if (otpCount > MAX_OTP_PER_EMAIL) {
+        return;
+      }
 
-  try {
-    await db.insert(oneTimePasswordsTable).values(otp);
-    await sendMail(email, SUBJECT, text(APP, code), html(APP, code));
-  } catch (err) {
-    throw err; // for traceback
-  } 
+      await tx
+        .insert(oneTimePasswordsTable)
+        .values({
+          email: email,
+          hashedCode: hashedCode,
+          expiresAt: expiresAt,
+        });
+    }, {
+      isolationLevel: 'serializable'  
+    }
+  );
+  await sendMail(email, SUBJECT, text(APP, code), html(APP, code));
 }
 
 // Verifies that an OTP is correct. 
 // Then needs to call getOrCreate user
 export async function verifyOTP(email: string, code: string) {
-  try {
-    // Find unused one time passwords for the email
-    const otps = await db.query.oneTimePasswordsTable.findMany({
-      where: and(
-        eq(oneTimePasswordsTable.email, email),
+  // one time passwords that exist for that email.
+  const otps = await db.query.oneTimePasswordsTable.findMany({
+    where: and(
+      eq(oneTimePasswordsTable.email, email),
+      eq(oneTimePasswordsTable.used, false),
+      gt(oneTimePasswordsTable.expiresAt, sql`extract(epoch from now())`)
+    )
+  });
+
+  // Find the otp that matches the code
+  const otp = otps.find((p) => argon2.verify(p.hashedCode, code));
+  if (otp === undefined) {
+    return false;
+  } 
+
+  // Set the otp as being used  
+  const rows = await db
+    .update(oneTimePasswordsTable)
+    .set({ used: true })
+    .where(and(
+        eq(oneTimePasswordsTable.id, otp.id),
         eq(oneTimePasswordsTable.used, false),
-        gt(
-          sql`${oneTimePasswordsTable.createdAt} + ${OTP_SHELF_LIFE}`,
-          sql`extract(epoch from now())`
-        )
-      ),
-    });
+    ))
+    .returning();
 
-    for (const otp of otps) {
-      // Verify that the hashedSecret matches the code
-      if (argon2.verify(otp.hashedSecret, code)) {
-        // Set the code as used
-        await db.update(oneTimePasswordsTable)
-                .set({ used: true })
-                .where(eq(oneTimePasswordsTable.id, otp.id));
-        return true;
-      }
-    }
-    
-  } catch(err) {
-    console.log(err);
-  }
+  // TODO: test that this is correct.
+  console.log(rows);
 
-  // Could not find a valid OTP for (email, code)
-  return false;
+  return rows.length === 1;
 }
 
 /** HTML Text Body */
@@ -99,3 +120,4 @@ function text(app: string, code: string): string {
   return `Sign in to ${app}\nYour one time password is: ${code}`;
 }
 
+export { OTP_DIGITS };

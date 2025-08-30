@@ -1,10 +1,17 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 
-export default async  function Home() {
+import { getUser } from '@/lib/dal';
+
+export default async function Home() {
+  const user = await getUser();
+  
   return (
     <div className={styles.page}>
       <main className={styles.main}>
+        {
+          user && <p>{user.firstName} {user.lastName}</p>
+        }
         <Image
           className={styles.logo}
           src="/next.svg"
