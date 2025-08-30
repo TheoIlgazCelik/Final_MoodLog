@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation';
 
 import { createOTP, verifyOTP, OTP_DIGITS } from '@/lib/otp';
-import { createSession } from '@/lib/session';
+import { createSession, deleteSession } from '@/lib/session';
 
 import { z } from 'zod';
 
@@ -42,6 +42,8 @@ export async function login(form: FormData) {
   }
 
   const user = await getOrCreateUser(fields.email);
+
+  await deleteSession(); // If the user was already logged in.
   await createSession(user.id);
 
   redirect('/');
@@ -72,3 +74,7 @@ const LoginSchema = z.object({
   otp: z.string()
         .length(OTP_DIGITS),
 });
+
+export async function logout(form: FormData) {
+  await deleteSession();
+}

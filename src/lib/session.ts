@@ -92,14 +92,12 @@ export async function deleteSession() {
 
 export async function verifyCookieSession(cookie) {
   const session = await decrypt(cookie);
-  console.log('after decrypt', session);
   if (!session) {
     return null;
   }
 
   // Double check
   if (getEpoch() >= session.expiresAt) {
-    console.log('session was expired');
     return null;
   }
 
@@ -110,7 +108,6 @@ async function verifyDbSession(sessionId, secret) {
   const session = await db.query.sessionsTable.findFirst({
     where: eq(sessionsTable.id, sessionId) 
   });
-  console.log(session, 'from db');
 
   if (!session) return null;
 
@@ -118,7 +115,6 @@ async function verifyDbSession(sessionId, secret) {
     return null;
   }
 
-  console.log(session.secretHash, secret);
   // Need to make naming more consistent
   if (!safeSecretEqual(session.secretHash, secret)) {
     return null;

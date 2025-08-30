@@ -5,7 +5,7 @@ import { sendMail } from '@/lib/mailer';
 import db from '@/lib/db';
 import { oneTimePasswordsTable } from '@/lib/schema';
 
-import { sql, gt, and, eq } from 'drizzle-orm';
+import { sql, gt, and, eq, count } from 'drizzle-orm';
 
 import * as crypto from 'crypto';
 import * as argon2 from 'argon2';
@@ -44,16 +44,17 @@ export async function createOTP(email: string): void {
 
   await db.transaction(
     async (tx) => {
-      const otpCount = await tx.$count(
-        oneTimePasswordsTable,
-        and(
-            eq(oneTimePasswordsTable.email, email),
-            gt(oneTimePasswordsTable.expiresAt, expiresAt),
-            eq(oneTimePasswordsTable.used, false),
-        )
-      );
-      
-      if (otpCount > MAX_OTP_PER_EMAIL) {
+      const [{ count: otpCount  }] = await tx
+        .select({ count: count() })
+        .from(oneTimePasswordsTable)
+        .where(and(
+          eq(oneTimePasswordsTable.email, email),
+          gt(oneTimePasswordsTable.expiresAt, now),
+          eq(oneTimePasswordsTable.used, false),
+        ))
+        .limit(MAX_OTP_PER_EMAIL);
+
+      if (otpCount >= MAX_OTP_PER_EMAIL) {
         return;
       }
 
@@ -98,9 +99,6 @@ export async function verifyOTP(email: string, code: string) {
         eq(oneTimePasswordsTable.used, false),
     ))
     .returning();
-
-  // TODO: test that this is correct.
-  console.log(rows);
 
   return rows.length === 1;
 }

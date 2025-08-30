@@ -32,7 +32,6 @@ export const getUser = cache(async () => {
       where: eq(usersTable.id, session.userId),
     });
   } catch (err) {
-    console.log(err);
     return null;
   }
 });

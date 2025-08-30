@@ -2,6 +2,7 @@ import Image from "next/image";
 import styles from "./page.module.css";
 
 import { getUser } from '@/lib/dal';
+import { logout } from '@/app/actions/auth';
 
 export default async function Home() {
   const user = await getUser();
@@ -11,6 +12,9 @@ export default async function Home() {
       <main className={styles.main}>
         {
           user && <p>{user.firstName} {user.lastName}</p>
+        }
+        {
+          user && <form action={logout}><button>Logout</button></form>
         }
         <Image
           className={styles.logo}

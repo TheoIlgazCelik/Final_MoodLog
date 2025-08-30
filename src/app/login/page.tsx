@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import styles from './LoginPage.module.css';
 
-import { login, requestOneTimePassword } from '@/app/login/actions/auth';
+import { login, requestOneTimePassword } from '@/app/actions/auth';
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
