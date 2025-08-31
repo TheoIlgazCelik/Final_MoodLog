@@ -34,3 +34,7 @@ public
 .next
 yarn-error.log
 npm-debug.log
+
+
+## API Key
+.env.local
