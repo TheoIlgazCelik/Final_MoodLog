@@ -1,9 +1,9 @@
-import { NextResponse, NextRequest } from 'next/server';
+import { NextResponse, NextRequest } from "next/server";
 
-import { cookies } from 'next/headers';
-import { decrypt } from '@/lib/session-cookie';
+import { cookies } from "next/headers";
+import { decryptToken } from "@/lib/token";
 
-const publicRoutes = ['/login', '/'];
+const publicRoutes = ["/login", "/"];
 
 // Optimistic sesssion check. (Does not check if session exists in backend)
 // Needs to run on edge runtime.
@@ -13,16 +13,16 @@ export default async function middleware(req: NextRequest) {
   const isPublicRoute = publicRoutes.includes(path);
   const isProtectedRoute = !isPublicRoute;
 
-  const cookie = (await cookies()).get('session')?.value;
-  const session = await decrypt(cookie);
+  const cookie = (await cookies()).get("session")?.value;
+  const session = await decryptToken(cookie);
 
   if (isProtectedRoute && !session) {
-    return NextResponse.redirect(new URL('/login', req.nextUrl));
+    return NextResponse.redirect(new URL("/login", req.nextUrl));
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|.*\\.png$).*)'],
+  matcher: ["/((?!api|_next/static|_next/image|.*\\.png$).*)"],
 };

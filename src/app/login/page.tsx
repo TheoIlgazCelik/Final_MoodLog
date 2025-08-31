@@ -30,7 +30,7 @@ export default function LoginPage() {
             <input
               id="email"
               name="email"
-              type="email"
+              type="text"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -40,7 +40,11 @@ export default function LoginPage() {
           </div>
 
           {!!state?.errors.email && (
-            <div className={styles.error}>{state?.errors.email}</div>
+            <ul className={styles.error}>
+              {state.errors.email.map((err, idx) => (
+                <li key={idx}>{err}</li>
+              ))}
+            </ul>
           )}
         </div>
 
@@ -68,7 +72,11 @@ export default function LoginPage() {
             />
           </div>
           {!!state?.errors.otp && (
-            <div className={styles.error}>{state?.errors.otp}</div>
+            <ul className={styles.error}>
+              {state.errors.otp.map((err, idx) => (
+                <li key={idx}>{err}</li>
+              ))}
+            </ul>
           )}
         </div>
 

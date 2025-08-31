@@ -1,23 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState, useState } from "react";
 import { updateDetails } from "@/app/details/actions";
 
 interface User {
-  firstName: string;
-  lastName: string;
+  firstName: string | null;
+  lastName: string | null;
 }
 
 interface ClientComponentProps {
-  user: User | null;
+  user: User | null | undefined;
 }
 
 export default function UpdateDetailsForm({ user }: ClientComponentProps) {
+  const [state, updateDetailsAction] = useActionState(updateDetails, null);
+
   const [firstName, setFirstName] = useState(user?.firstName ?? "");
   const [lastName, setLastName] = useState(user?.lastName ?? "");
 
   return (
-    <form action={updateDetails}>
+    <form action={updateDetailsAction}>
       <label htmlFor="firstName">First Name</label>
       <input
         id="firstName"
@@ -27,6 +29,14 @@ export default function UpdateDetailsForm({ user }: ClientComponentProps) {
         onChange={(e) => setFirstName(e.target.value)}
       />
 
+      {!!state?.errors.firstName && (
+        <ul>
+          {state.errors.firstName.map((err, idx) => (
+            <li key={idx}>{err}</li>
+          ))}
+        </ul>
+      )}
+
       <label htmlFor="lastName">Last Name</label>
       <input
         id="lastName"
@@ -35,6 +45,14 @@ export default function UpdateDetailsForm({ user }: ClientComponentProps) {
         value={lastName}
         onChange={(e) => setLastName(e.target.value)}
       />
+
+      {!!state?.errors.lastName && (
+        <ul>
+          {state.errors.lastName.map((err, idx) => (
+            <li key={idx}>{err}</li>
+          ))}
+        </ul>
+      )}
 
       <button type="submit">Submit</button>
     </form>

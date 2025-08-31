@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { createOTP, verifyOTP, OTP_DIGITS } from "@/lib/otp";
-import { createSession, deleteSession } from "@/lib/session";
+import { initSession, terminateSession } from "@/lib/session";
 
 import { z } from "zod";
 
@@ -11,19 +11,23 @@ import { eq } from "drizzle-orm";
 import db from "@/lib/db";
 import { usersTable } from "@/lib/schema";
 
-export async function requestOneTimePassword(form: FormData) {
-  const result = EmailSchema.safeParse(form.get("email"));
+export async function requestOneTimePassword(form: FormData): Promise<void> {
+  const result = RequestOTPSchema.safeParse({
+    email: form.get("email"),
+  });
 
   if (!result.success) {
-    // TODO: make this return error in same fmt as below
-    return { errors: result.error.flatten().fieldErrors };
+    return;
   }
 
-  const email = result.data;
+  const email = result.data.email;
   await createOTP(email);
 }
 
-export async function login(initialState: any, form: FormData) {
+export async function login(
+  state: LoginState,
+  form: FormData,
+): Promise<LoginState> {
   // Parse and validate form
   const result = LoginSchema.safeParse({
     email: form.get("email"),
@@ -32,7 +36,7 @@ export async function login(initialState: any, form: FormData) {
 
   // Check for error
   if (!result.success) {
-    return { errors: result.error.flatten().fieldErrors };
+    return { errors: z.flattenError(result.error).fieldErrors };
   }
 
   const fields = result.data;
@@ -42,18 +46,22 @@ export async function login(initialState: any, form: FormData) {
   }
 
   const user = await getOrCreateUser(fields.email);
-  if (!user) return; // TODO: handle error.
+  if (!user) return;
 
-  await deleteSession(); // If the user was already logged in.
-  await createSession(user.id);
+  await terminateSession(); // If the user was already logged in.
+  await initSession(user.id);
 
   redirect("/");
+}
+
+export async function logout() {
+  await terminateSession();
 }
 
 // Gets or creates a user in the backend.
 async function getOrCreateUser(
   email: string,
-): Promise<typeof usersTable.$inferInsert | undefined> {
+): Promise<typeof usersTable.$inferSelect | undefined> {
   // Attempt to insert user
   const inserted = await db
     .insert(usersTable)
@@ -69,12 +77,19 @@ async function getOrCreateUser(
   });
 }
 
-const EmailSchema = z.email();
-const LoginSchema = z.object({
-  email: EmailSchema,
+const RequestOTPSchema = z.object({
+  email: z.email(),
+});
+
+const LoginSchema = RequestOTPSchema.extend({
   otp: z.string().length(OTP_DIGITS),
 });
 
-export async function logout(form: FormData) {
-  await deleteSession();
-}
+type LoginState =
+  | {
+      errors: z.core.$ZodFlattenedError<
+        (typeof LoginSchema)["shape"]
+      >["fieldErrors"];
+    }
+  | null
+  | undefined;

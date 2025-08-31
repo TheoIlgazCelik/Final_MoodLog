@@ -1,17 +1,22 @@
-import 'server-only';
+import "server-only";
 
-import nodemailer from 'nodemailer';
+import nodemailer from "nodemailer";
 
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
+  service: "gmail",
   auth: {
     user: process.env.GMAIL_USERNAME,
     pass: process.env.GOOGLE_APP_PASSWORD,
   },
 });
 
-async function sendMail(to, subject, text, html): void {
-  let mail = {
+async function sendMail(
+  to: string,
+  subject: string,
+  text: string,
+  html: string,
+): Promise<void> {
+  const mail = {
     from: process.env.GMAIL_USERNAME,
     to: to,
     subject: subject,
@@ -22,4 +27,3 @@ async function sendMail(to, subject, text, html): void {
 }
 
 export { transporter, sendMail };
-
