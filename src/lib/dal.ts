@@ -9,9 +9,9 @@ import { verifyToken } from "@/lib/session";
 import { eq } from "drizzle-orm";
 import db from "@/lib/db";
 import { usersTable, sessionsTable } from "@/lib/schema";
+import { redirect } from "next/navigation";
 
 // Use react cache to avoid re-checking during a single render pass
-
 export const verifySession = cache(
   async (): Promise<undefined | typeof sessionsTable.$inferSelect> => {
     // 1. Get cookie
@@ -34,5 +34,17 @@ export const getUser = cache(
     return db.query.usersTable.findFirst({
       where: eq(usersTable.id, session.userId),
     });
+  },
+);
+
+// Gets details or redirects to /login or /details. Use this when a user is required to have details.
+export const getDetails = cache(
+  async (): Promise<typeof usersTable.$inferSelect> => {
+    const user = await getUser();
+    if (!user) redirect("/details");
+
+    if (!user.initComplete) redirect("/details");
+
+    return user;
   },
 );

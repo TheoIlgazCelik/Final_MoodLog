@@ -4,6 +4,7 @@ import * as t from "drizzle-orm/pg-core";
 export const usersTable = pgTable("users", {
   id: t.serial().notNull().primaryKey(),
   email: t.varchar({ length: 255 }).notNull().unique(),
+  initComplete: t.boolean("init_complete").notNull().default(false),
   firstName: t.varchar("first_name", { length: 50 }),
   lastName: t.varchar("last_name", { length: 50 }),
   personality: t.varchar({ length: 20 }),
@@ -69,7 +70,7 @@ export const oneTimePasswordsTable = pgTable("one_time_passwords", {
   email: t.varchar({ length: 255 }).notNull(), // Not always an existing user
   hashedCode: t.varchar("hashed_secret", { length: 128 }).notNull(),
   expiresAt: t.integer("expires_at").notNull(),
-  used: t.boolean().default(false),
+  used: t.boolean().notNull().default(false),
 });
 
 export const sessionsTable = pgTable("sessions", {
