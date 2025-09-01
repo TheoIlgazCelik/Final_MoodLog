@@ -42,34 +42,29 @@ export async function createOTP(email: string): Promise<void> {
   const now = getEpoch();
   const expiresAt = now + OTP_SHELF_LIFE;
 
-  await db.transaction(
-    async (tx) => {
-      const [{ count: otpCount }] = await tx
-        .select({ count: count() })
-        .from(oneTimePasswordsTable)
-        .where(
-          and(
-            eq(oneTimePasswordsTable.email, email),
-            gt(oneTimePasswordsTable.expiresAt, now),
-            eq(oneTimePasswordsTable.used, false),
-          ),
-        )
-        .limit(MAX_OTP_PER_EMAIL);
+  await db.transaction(async (tx) => {
+    const [{ count: otpCount }] = await tx
+      .select({ count: count() })
+      .from(oneTimePasswordsTable)
+      .where(
+        and(
+          eq(oneTimePasswordsTable.email, email),
+          gt(oneTimePasswordsTable.expiresAt, now),
+          eq(oneTimePasswordsTable.used, false),
+        ),
+      )
+      .limit(MAX_OTP_PER_EMAIL);
 
-      if (otpCount >= MAX_OTP_PER_EMAIL) {
-        return;
-      }
+    if (otpCount >= MAX_OTP_PER_EMAIL) {
+      return;
+    }
 
-      await tx.insert(oneTimePasswordsTable).values({
-        email: email,
-        hashedCode: hashedCode,
-        expiresAt: expiresAt,
-      });
-    },
-    {
-      isolationLevel: "serializable",
-    },
-  );
+    await tx.insert(oneTimePasswordsTable).values({
+      email: email,
+      hashedCode: hashedCode,
+      expiresAt: expiresAt,
+    });
+  });
   await sendMail(email, SUBJECT, text(APP, code), html(APP, code));
 }
 

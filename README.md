@@ -38,6 +38,11 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## TESTS
 
 ### End To End Testing using Playwright
+1. Build the webserver
+```shell
+npm run build
+```
+2. Run the tests
 ```shell
 npx playwright test --ui
 ``` 

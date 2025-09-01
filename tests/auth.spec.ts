@@ -44,7 +44,8 @@ test("OTP login flow", async ({ page }) => {
   await page.waitForURL("/");
 
   // 5. Fill in details
-  await page.goto("/details"); // Doesn't seem to work...
+  // await page.locator('a[href*="/details"]').click();
+  await page.goto("/details");
 
   await page.fill('input[name="firstName"]', TEST_FIRSTNAME);
   await page.fill('input[name="lastName"]', TEST_LASTNAME);
@@ -60,4 +61,25 @@ test("OTP login flow", async ({ page }) => {
 
   // Could also check for presence of logout button
   await expect(page.getByText(NAME)).toHaveCount(0);
+});
+
+test("random password not allowed", async ({ page }) => {
+  const randomString = Math.random().toString(36).substring(7);
+  const testEmail = `${randomString}@example.com`;
+
+  const DIGITS = 8;
+  const randomCode = (
+    Math.floor(Math.random() * (10 ** DIGITS - 10 ** (DIGITS - 1) + 1)) +
+    10 ** (DIGITS - 1)
+  ).toString();
+
+  // Fill in random password
+  await page.goto("/login");
+  await page.fill('input[type="email"]', testEmail);
+  await page.getByRole("button", { name: "Request OTP" }).click();
+  await page.fill('input[name="otp"]', randomCode);
+  await page.click('button[type="submit"]');
+
+  await page.goto("/");
+  await expect(page.getByText("Sign In")).toBeVisible();
 });
