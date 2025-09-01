@@ -2,13 +2,23 @@ import "server-only";
 
 import nodemailer from "nodemailer";
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.GMAIL_USERNAME,
-    pass: process.env.GOOGLE_APP_PASSWORD,
-  },
-});
+let transporter: nodemailer.Transporter;
+
+if (process.env.USE_MAILDEV != null) {
+  transporter = nodemailer.createTransport({
+    host: "localhost",
+    port: 1025,
+    secure: false,
+  });
+} else {
+  transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.GMAIL_USERNAME,
+      pass: process.env.GOOGLE_APP_PASSWORD,
+    },
+  });
+}
 
 async function sendMail(
   to: string,

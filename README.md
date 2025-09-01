@@ -35,8 +35,16 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## TESTS
+
+### End To End Testing using Playwright
+```shell
+npx playwright test --ui
+``` 
+
 ### Environment Variables
 1. DATABASE_URL
 2. GMAIL_USERNAME
 3. GOOGLE_APP_PASSWORD
 4. SESSION_SECRET
+5. GROQ_API_KEY

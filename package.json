@@ -11,8 +11,8 @@
   "dependencies": {
     "argon2": "^0.44.0",
     "drizzle-orm": "^0.44.4",
-    "jose": "^6.1.0",
     "groq-sdk": "^0.30.0",
+    "jose": "^6.1.0",
     "next": "15.4.7",
     "nodemailer": "^7.0.5",
     "pg": "^8.16.3",
@@ -22,15 +22,19 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.55.0",
+    "@types/maildev": "^0.0.7",
     "@types/node": "^20",
     "@types/nodemailer": "^7.0.1",
     "@types/pg": "^8.15.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axios": "^1.11.0",
     "dotenv": "^17.2.1",
     "drizzle-kit": "^0.31.4",
     "eslint": "^9",
     "eslint-config-next": "15.4.7",
+    "maildev": "^2.2.1",
     "typescript": "^5"
   }
 }

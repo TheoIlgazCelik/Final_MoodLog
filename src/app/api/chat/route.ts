@@ -18,8 +18,13 @@ export async function POST(req: Request) {
     return NextResponse.json({
       reply: completion.choices[0].message.content,
     });
-  } catch (error: any) {
-    console.error("Groq API error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    if (error instanceof Groq.APIError) {
+      console.error("Groq API error:", error);
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    // Error was unhandled so rethrow.
+    throw error;
   }
 }
