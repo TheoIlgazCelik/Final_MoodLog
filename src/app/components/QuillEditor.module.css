@@ -1,0 +1,11 @@
+:global(.ql-toolbar.ql-snow) {
+  border: none !important;
+  width: 100%;
+  margin: 0 auto;
+
+}
+
+:global(.ql-container.ql-snow) {
+  border: none !important;
+  height: 300px;
+}

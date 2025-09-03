@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
+import styles from './QuillEditor.module.css';
 
 export type RichTextEditorHandle = {
     getContent: () => string;
@@ -49,7 +50,7 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
         },
     }));
 
-    return <div ref={editorRef} style={{ height: '300px' }} />;
+    return <div ref={editorRef} className={styles.quillEditor} style={{ height: '300px' }} />;
 });
 
 QuillEditor.displayName = 'QuillEditor';

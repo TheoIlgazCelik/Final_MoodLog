@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import dynamic from 'next/dynamic';
+import styles from './JournalEditor.module.css';
 
 // Define the ref type for the RichTextEditor component
 export type RichTextEditorHandle = {
@@ -13,7 +14,7 @@ const QuillEditor = dynamic(
   () => import('./QuillEditor'),
   { 
     ssr: false,
-    loading: () => <div style={{ height: '300px', border: '1px solid #ccc', borderRadius: '4px', padding: '12px' }}>Loading editor...</div>
+    loading: () => <div className={styles.loading} style={{ height: '300px', border: '1px solid #ccc', borderRadius: '4px', padding: '12px' }}>Loading editor...</div>
   }
 );
 
