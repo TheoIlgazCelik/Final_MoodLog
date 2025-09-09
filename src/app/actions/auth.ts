@@ -11,6 +11,24 @@ import { eq } from "drizzle-orm";
 import db from "@/lib/db";
 import { usersTable } from "@/lib/schema";
 
+async function loginDev(form: FormData): Promise<void> {
+  const result = RequestOTPSchema.safeParse({
+    email: form.get("email"),
+  });
+
+  if (!result.success) {
+    return;
+  }
+
+  const user = await getOrCreateUser(result.data.email);
+  if (!user) return;
+
+  await terminateSession(); // If the user was already logged in.
+  await initSession(user.id);
+
+  redirect("/");
+}
+
 export async function requestOneTimePassword(form: FormData): Promise<void> {
   const result = RequestOTPSchema.safeParse({
     email: form.get("email"),
@@ -28,6 +46,11 @@ export async function login(
   state: LoginState,
   form: FormData,
 ): Promise<LoginState> {
+  if (process.env.NODE_ENV == "development") {
+    await loginDev(form);
+    return null;
+  }
+
   // Parse and validate form
   const result = LoginSchema.safeParse({
     email: form.get("email"),
