@@ -8,6 +8,9 @@ export default function Navbar() {
     <nav className={styles.navbar}>
       <ul>
         <li>
+          <Link href="/">Home</Link>
+        </li>
+        <li>
           <Link href="/relax-your-body">Relax Your Body</Link>
         </li>
         <li>
@@ -17,10 +20,10 @@ export default function Navbar() {
           <Link href="/details">Journal Entry</Link>
         </li>
         <li>
-          <Link href="/contact">Calming Sounds</Link>
+          <Link href="/calming-sounds">Calming Sounds</Link>
         </li>
         <li>
-          <Link href="/contact">Mood Log</Link>
+          <Link href="/mood-log">Mood Log</Link>
         </li>
       </ul>
     </nav>
