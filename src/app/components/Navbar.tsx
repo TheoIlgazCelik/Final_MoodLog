@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import styles from "./Navbar.module.css";
+import Link from 'next/link';
+import styles from './Navbar.module.css';
 
 export default function Navbar() {
   return (
     <nav className={styles.navbar}>
       <ul>
         <li>
-          <Link href="/">Relax Your Body</Link>
+          <Link href="/relax-your-body">Relax Your Body</Link>
         </li>
         <li>
           <Link href="/about">AI Buddy</Link>
@@ -19,7 +19,7 @@ export default function Navbar() {
         <li>
           <Link href="/contact">Calming Sounds</Link>
         </li>
-         <li>
+        <li>
           <Link href="/contact">Mood Log</Link>
         </li>
       </ul>
