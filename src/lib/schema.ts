@@ -40,6 +40,7 @@ export const journalsTable = pgTable("journals", {
     .serial("user_id")
     .notNull()
     .references(() => usersTable.id),
+  title: t.text(),
   text: t.text(),
   createdAt: t.timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });
