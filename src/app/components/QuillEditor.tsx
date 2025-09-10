@@ -44,9 +44,19 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
     useImperativeHandle(ref, () => ({
         getContent: () => {
             if (quillRef.current) {
-                return quillRef.current.root.innerHTML;
+                return JSON.stringify(quillRef.current.getContents());
             }
             return '';
+        },
+        setContent: (delta: string) => {
+            if (quillRef.current) {
+                try{
+                    const parsed = JSON.parse(delta);
+                    quillRef.current.setContents(parsed);
+                } catch (e) {
+                    console.error("Invalid delta JSON:", e);
+                }
+            }
         },
     }));
 

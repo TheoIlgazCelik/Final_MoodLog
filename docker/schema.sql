@@ -38,6 +38,7 @@ create table favourite_affirmations (
 create table journal (
 	entry_id serial,
 	email varchar(255) not null,
+	title varchar(100) not null,
 	entry_text text,
 	date_created date default current_date,
 	constraint journal_pk primary key (entry_id),
