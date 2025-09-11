@@ -29,13 +29,14 @@ async function loginDev(form: FormData): Promise<void> {
   redirect("/");
 }
 
+// Request an OTP to be sent to the user's email
 export async function requestOneTimePassword(form: FormData): Promise<void> {
   const result = RequestOTPSchema.safeParse({
     email: form.get("email"),
   });
 
   if (!result.success) {
-    return;
+    return; // stop if validation fails
   }
 
   const email = result.data.email;
@@ -64,8 +65,9 @@ export async function login(
 
   const fields = result.data;
 
+  // OTP check
   if (!(await verifyOTP(fields.email, fields.otp))) {
-    return; // invalid otp
+    return { errors: { otp: ["Invalid one time password."] } };
   }
 
   const user = await getOrCreateUser(fields.email);
@@ -85,19 +87,24 @@ export async function logout() {
 async function getOrCreateUser(
   email: string,
 ): Promise<typeof usersTable.$inferSelect | undefined> {
-  // Attempt to insert user
-  const inserted = await db
-    .insert(usersTable)
-    .values({ email: email })
-    .onConflictDoNothing({ target: usersTable.email })
-    .returning();
-  // Return what was inserted
-  if (inserted.length > 0) return inserted[0];
+  try {
+    // Try insert
+    const inserted = await db
+      .insert(usersTable)
+      .values({ email })
+      .onConflictDoNothing({ target: usersTable.email })
+      .returning();
 
-  // On failure retrieve the user
-  return await db.query.usersTable.findFirst({
-    where: eq(usersTable.email, email),
-  });
+    if (inserted.length > 0) return inserted[0];
+
+    // Otherwise fetch existing
+    return await db.query.usersTable.findFirst({
+      where: eq(usersTable.email, email),
+    });
+  } catch (err) {
+    console.error("Database error while fetching/creating user:", err);
+    return undefined;
+  }
 }
 
 const RequestOTPSchema = z.object({
@@ -108,6 +115,7 @@ const LoginSchema = RequestOTPSchema.extend({
   otp: z.string().length(OTP_DIGITS),
 });
 
+// State type for form error handling
 type LoginState =
   | {
       errors: z.core.$ZodFlattenedError<

@@ -6,6 +6,7 @@ import styles from "./LoginPage.module.css";
 import { login, requestOneTimePassword } from "@/app/actions/auth";
 
 export default function LoginPage() {
+  // state: result of login action
   const [state, loginAction] = useActionState(login, null);
 
   const [email, setEmail] = useState("");
