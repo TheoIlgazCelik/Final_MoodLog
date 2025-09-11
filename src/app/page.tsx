@@ -1,36 +1,42 @@
 "use server";
 
-import Link from "next/link";
 import styles from "./HomePage.module.css";
-
 import { getUser } from "@/lib/dal";
-
 import LogoutButton from "@/app/components/LogoutButton";
+import Link from "next/link";
 
 export default async function HomePage() {
   const user = await getUser();
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
-        <h1>MoodLog</h1>
-        <nav>
-          {!!user ? <LogoutButton /> : <Link href="/login">Sign In</Link>}
-        </nav>
-      </header>
+      {/* Top bar with username, edit button, logout/login */}
+      <div className={styles.topBar}>
+        {user ? (
+          <>
+            <span className={styles.userName}>
+              {user.firstName} {user.lastName}
+            </span>
+            <Link href="/details" className={styles.editButton}>
+              Edit
+            </Link>
+            <LogoutButton />
+          </>
+        ) : (
+          <Link href="/login" className={styles.loginLink}>Login</Link>
+        )}
+      </div>
+
+      {/* Navbar */}
+      <nav className={styles.navbar}>
+        {/* Your existing Navbar component */}
+      </nav>
 
       <main className={styles.main}>
-        <h2>Track Your Mood</h2>
-        <p>A simple way to monitor & improve your daily emotional well-being</p>
-
-        {!!user && (
-          <div>
-            <p>
-              Hi {user.firstName} {user.lastName}!
-            </p>
-
-            <Link href="/details">Update Details</Link>
-          </div>
+        {user && (
+          <p className={styles.welcome}>
+            Welcome, {user.firstName} {user.lastName}!
+          </p>
         )}
       </main>
     </div>
