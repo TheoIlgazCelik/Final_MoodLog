@@ -14,10 +14,10 @@ export default function Navbar() {
           <Link href="/relax-your-body">Relax Your Body</Link>
         </li>
         <li>
-          <Link href="/about">AI Buddy</Link>
+          <Link href="/chatbot">AI Buddy</Link>
         </li>
         <li>
-          <Link href="/details">Journal Entry</Link>
+          <Link href="/journal">Journal Entry</Link>
         </li>
         <li>
           <Link href="/calming-sounds">Calming Sounds</Link>
