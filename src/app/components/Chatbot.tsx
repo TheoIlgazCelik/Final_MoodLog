@@ -9,12 +9,17 @@ export default function Chatbot() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const [typingMessage, setTypingMessage] = useState(""); // For typewriter effect
+
   const sendMessage = async () => {
     if (!input.trim()) return;
     const newMessages = [...messages, { role: "user", content: input }];
     setMessages(newMessages);
     setInput("");
     setLoading(true);
+
+    setTypingMessage(""); // Reset typewriter effect
+    setMessages([...newMessages, { role: "assistant", content: "" }]);
 
     const res = await fetch("/api/chat", {
       method: "POST",
@@ -26,15 +31,33 @@ export default function Chatbot() {
     setLoading(false);
 
     if (data.reply) {
-      setMessages([...newMessages, { role: "assistant", content: data.reply }]);
-    }
-  };
+      // Typewriter effect
+       let index = 0;
+       const fullText = data.reply;
+
+       const interval = setInterval(() => {
+        index++;
+        setMessages((prev) => {
+        const updated = [...prev];
+        updated[updated.length - 1].content = fullText.slice(0, index);
+        return updated;
+      });
+
+        if (index === fullText.length) {
+          clearInterval(interval);
+          setLoading(false);
+      }
+    }, 25);
+  } else {
+    setLoading(false);
+  }
+};
 
   return (
     <div className={styles.container}>
       {/* Header */}
       <div className={styles.header}>
-        <h3>AI Therapy Companion</h3>
+        <h3>🤖 AI Therapy Companion</h3>
         <p>Your safe space for conversation</p>
       </div>
 
