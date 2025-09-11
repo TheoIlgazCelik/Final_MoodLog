@@ -40,17 +40,32 @@ export default function Chatbot() {
 
       {/* Messages */}
       <div className={styles.messages}>
-        {messages.map((m, i) => (
-          <div
-            key={i}
-            className={`${styles.message} ${
-              m.role === "user" ? styles.user : styles.assistant
-            }`}
-          >
-            {m.content}
-          </div>
-        ))}
+  {messages.map((m, i) => {
+    return (
+      <div
+        key={i}
+        className={`${styles.messageRow} ${m.role === "user" ? styles.userRow : styles.assistantRow}`}
+      >
+        {/* Assistant avatar */}
+        {m.role === "assistant" && (
+          <div className={styles.avatar}>🤖</div>
+        )}
+
+        {/* Message bubble */}
+        <div
+          className={`${styles.message} ${m.role === "user" ? styles.user : styles.assistant}`}
+        >
+          {m.content}
+        </div>
+
+        {/* User avatar */}
+        {m.role === "user" && (
+          <div className={styles.avatar}>🧑</div>
+        )}
       </div>
+    );
+  })}
+</div>
 
       {/* Input */}
       <div className={styles.inputArea}>

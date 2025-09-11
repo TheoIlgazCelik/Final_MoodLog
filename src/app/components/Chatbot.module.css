@@ -12,7 +12,6 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-
 /* Header */
 .header {
   padding: 1rem;
@@ -30,36 +29,59 @@
   color: #666;
 }
 
-/* Messages area */
-.messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1rem;
-  background-color: #fafafa;
+/* Flex row for each message */
+.messageRow {
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  align-items: flex-end;
+  margin-bottom: 0.6rem;
 }
 
-/* Bubbles */
-.message {
-  padding: 0.6rem 0.9rem;
-  border-radius: 14px;
-  max-width: 75%;
-  line-height: 1.4;
-  font-size: 0.95rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+.assistantRow {
+  justify-content: flex-start;
 }
+
+.userRow {
+  justify-content: flex-end;
+}
+
+/* Avatars */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin: 0 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Chat bubbles */
+.messages {
+  flex: 1;                  
+  padding: 1rem;
+  overflow-y: auto;        
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .user {
   background-color: #6366f1;
   color: white;
-  align-self: flex-end;
+  border-radius: 9999px;
+  padding: 0.8rem;
 }
+
 .assistant {
   background-color: #f1f1f1;
   color: #333;
-  align-self: flex-start;
+  border-radius: 9999px;
+  padding: 0.8rem;
 }
+
 
 /* Input */
 .inputArea {
