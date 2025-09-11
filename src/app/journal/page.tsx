@@ -66,7 +66,7 @@ const JournalPage: React.FC = () => {
                 />
               ) : (
                 <img
-                  src="/hamburger_icon.png"
+                  src="/hamburger-icon.png"
                   alt=""
                   className={styles.hamburgerIcon}
                 />
