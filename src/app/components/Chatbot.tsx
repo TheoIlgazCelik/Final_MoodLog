@@ -4,7 +4,7 @@ import styles from "./Chatbot.module.css";
 
 export default function Chatbot() {
   const [messages, setMessages] = useState([
-    { role: "system", content: "You are a helpful assistant." },
+    { role: "assistant", content: "Hello! I’m your AI therapy companion. I’m here to provide support and listen to whatever is on your mind. How can I help you today?" },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,27 +32,34 @@ export default function Chatbot() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.messages}>
-        {messages
-          .filter((m) => m.role !== "system")
-          .map((m, i) => (
-            <div
-              key={i}
-              className={`${styles.message} ${
-                m.role === "user" ? styles.user : styles.assistant
-              }`}
-            >
-              <b>{m.role}:</b> {m.content}
-            </div>
-          ))}
+      {/* Header */}
+      <div className={styles.header}>
+        <h3>AI Therapy Companion</h3>
+        <p>Your safe space for conversation</p>
       </div>
 
+      {/* Messages */}
+      <div className={styles.messages}>
+        {messages.map((m, i) => (
+          <div
+            key={i}
+            className={`${styles.message} ${
+              m.role === "user" ? styles.user : styles.assistant
+            }`}
+          >
+            {m.content}
+          </div>
+        ))}
+      </div>
+
+      {/* Input */}
       <div className={styles.inputArea}>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           className={styles.input}
-          placeholder="Ask away..."
+          placeholder="Type your message here... Press Enter to send"
+          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
         />
         <button
           onClick={sendMessage}
