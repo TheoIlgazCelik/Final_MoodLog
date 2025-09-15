@@ -3,7 +3,7 @@ import { useState } from "react";
 import styles from "./Chatbot.module.css";
 
 export default function Chatbot() {
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState([ // Initial message
     { role: "assistant", content: "Hello! I’m your AI therapy companion. I’m here to provide support and listen to whatever is on your mind. How can I help you today?" },
   ]);
   const [input, setInput] = useState("");
@@ -43,11 +43,11 @@ export default function Chatbot() {
         return updated;
       });
 
-        if (index === fullText.length) {
+        if (index === fullText.length) { // Stop when full text is displayed
           clearInterval(interval);
           setLoading(false);
       }
-    }, 25);
+    }, 25); // Adjust typing speed here (in milliseconds)
   } else {
     setLoading(false);
   }
