@@ -33,6 +33,11 @@ export default async function HomePage() {
       </nav>
 
       <main className={styles.main}>
+        <section className={styles.hero}>
+          <h1>Welcome to MoodLog</h1>
+          <p className={styles.tagline}>Track your mood quickly — simple, private, and useful.</p>
+        </section>
+
         {user && (
           <p className={styles.welcome}>
             Welcome, {user.firstName} {user.lastName}!
