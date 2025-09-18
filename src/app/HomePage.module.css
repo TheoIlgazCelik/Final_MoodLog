@@ -57,3 +57,23 @@
   font-size: 1.5rem;
   color: #333;
 }
+/* add near top or bottom of file */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: linear-gradient(180deg, rgba(0,112,243,0.06), transparent);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+  color: #000000;
+}
+
+.tagline {
+  color: #555;
+  font-size: 1rem;
+  margin-top: 0;
+}
