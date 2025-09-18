@@ -1,13 +1,26 @@
+.journalContent {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch; /* make children (sidebar + main) equal height */
+}
+
 .journalSidebar {
-  width: auto;
-  /* box-shadow:  0 0 10 10 rgba(0, 0, 0, 0.26); */
-  margin-right: 30px;
-  overflow-y: auto;
-  border-radius: 10px;
+  border-radius: 10px; 
   padding: 15px;
   border: 1px solid #ccc;
-
+  display: flex;
+  flex-direction: column;
+  max-height: 100%; /* don’t overflow container */
+  overflow: hidden; /* cut off child overflow */
+  margin-right: 30px;
 }
+
+.entriesList {
+  flex: 1 1 auto;     /* take up leftover space */
+  overflow-y: auto;   /* scroll only this part */
+  min-height: 0;      /* required for flex scrolling */
+}
+
 
 .journalSidebar.closed {
   border: none;;
@@ -58,9 +71,9 @@
   cursor: pointer;
 }
 
-.journalContent{
-  display: flex;
-  flex-direction: row;
+.entryItem p {
+  font-style: italic;
+  color: #9d9d9d;
 }
 
 .main {
@@ -73,6 +86,15 @@
   border-radius: 8px;
   background-color: #fff;
   padding: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.journalEditor :global(.ql-editor) {
+  flex: 1 1 auto;
+  min-height: 0;    /* crucial to allow scrolling inside a flex layout */
+  overflow-y: auto;
+  outline: none;
 }
 
 .journalEditorHeader {

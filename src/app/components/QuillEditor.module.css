@@ -7,5 +7,7 @@
 
 :global(.ql-container.ql-snow) {
   border: none !important;
-  height: 300px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }

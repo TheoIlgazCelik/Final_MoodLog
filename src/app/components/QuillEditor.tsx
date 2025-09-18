@@ -51,8 +51,12 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
         setContent: (delta: string) => {
             if (quillRef.current) {
                 try{
-                    const parsed = JSON.parse(delta);
-                    quillRef.current.setContents(parsed);
+                    if(!delta){
+                        quillRef.current.setContents([]);
+                    } else {
+                        const parsed = JSON.parse(delta);
+                        quillRef.current.setContents(parsed);
+                    }
                 } catch (e) {
                     console.error("Invalid delta JSON:", e);
                 }
@@ -60,7 +64,7 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
         },
     }));
 
-    return <div ref={editorRef} className={styles.quillEditor} style={{ height: '300px' }} />;
+    return <div ref={editorRef} className={styles.quillEditor}/>;
 });
 
 QuillEditor.displayName = 'QuillEditor';
