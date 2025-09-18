@@ -41,21 +41,24 @@ export async function PUT(req: NextRequest) {
             .returning();
         
         return NextResponse.json({ success: true, entry: updatedJournal });
-    } catch (err: any) {
-        // Log full error details
+    } catch (err: unknown) {
+      // Log full error details
+      if(err instanceof Error){
         console.error(
-            "Error updating journal entry:",
-            err.message,
-            err.detail,
-            err.code,
+          "Error updating journal entry:",
+          err.message,
         );
         return NextResponse.json(
-            {
-                error: "Failed to update journal entry",
-                detail: err.message || err,
-            },
-            { status: 500 },
+          {
+            error: "Failed to update journal entry",
+            detail: err.message || err,
+          },
+          { status: 500 },
         );
+
+      }
+      console.error("Unknown error:", err);
+      return NextResponse.json({ error: "Unexpected error" }, { status: 500 });
     }
 }
 
@@ -85,20 +88,22 @@ export async function POST(req: NextRequest) {
       .returning();
 
     return NextResponse.json({ success: true, entry: insertedJournal });
-  } catch (err: any) {
+  } catch (err: unknown) {
     // Log full error details
-    console.error(
-      "Error saving journal entry:",
-      err.message,
-      err.detail,
-      err.code,
-    );
-    return NextResponse.json(
+    if(err instanceof Error){
+      console.error(
+        "Error saving journal entry:",
+        err.message,
+      );
+      return NextResponse.json(
       {
         error: "Failed to save journal entry",
         detail: err.message || err,
       },
       { status: 500 },
-    );
+      );
+    }
+    console.error("Unknown error:", err);
+    return NextResponse.json({ error: "Unexpected error" }, { status: 500 });
   }
 }
