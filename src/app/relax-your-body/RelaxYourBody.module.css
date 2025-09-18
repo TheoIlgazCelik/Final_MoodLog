@@ -6,7 +6,7 @@
 .title {
   text-align: center;
   font-size: 2rem;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
 }
 
 .searchBar {
@@ -15,10 +15,12 @@
   padding: 8px 12px;
   width: 50%;
   font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
 }
 
 .categorySection {
-  margin-bottom: 40px;
+  margin-bottom: 50px;
 }
 
 .categoryTitle {
@@ -26,26 +28,71 @@
   margin-bottom: 15px;
 }
 
+/* Horizontal scroll wrapper */
+.cardsWrapper {
+  position: relative;
+}
+
 .cardsContainer {
   display: flex;
   gap: 20px;
-  overflow-x: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
   padding-bottom: 10px;
 }
 
+/* Individual card */
 .card {
   min-width: 300px;
   background-color: #f9f9f9;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
 }
 
 .card h3 {
   font-size: 1rem;
-  margin: 5px 0;
+  margin: 8px 0 0 0;
 }
 
-.card p {
-  font-size: 0.9rem;
-  color: #555;
+/* Arrows */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: background 0.2s ease;
+}
+
+.arrow:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+.arrowLeft {
+  left: -15px;
+}
+
+.arrowRight {
+  right: -15px;
+}
+
+.videoFrame {
+  border-radius: 8px;
 }
