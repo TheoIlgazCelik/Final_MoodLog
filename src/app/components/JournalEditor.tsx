@@ -20,7 +20,11 @@ const QuillEditor = dynamic(
 );
 
 const RichTextEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
-  return <QuillEditor ref={ref} />;
+  return(
+    <div className={styles.myQuillWrapper}>
+      <QuillEditor ref={ref} />
+    </div>
+  );
 });
 
 RichTextEditor.displayName = 'RichTextEditor';
