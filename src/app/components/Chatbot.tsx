@@ -3,13 +3,22 @@ import { useState } from "react";
 import styles from "./Chatbot.module.css";
 
 export default function Chatbot() {
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState([ // Initial message
     { role: "assistant", content: "Hello! I’m your AI therapy companion. I’m here to provide support and listen to whatever is on your mind. How can I help you today?" },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-
   const [typingMessage, setTypingMessage] = useState(""); // For typewriter effect
+
+  // Reflection/Check-in prompts
+  const reflectionPrompts = [
+    "How has your day been so far?",
+    "What was one thing that made you smile today?",
+    "Is there anything that’s been weighing on your mind?",
+    "How are you feeling emotionally right now?",
+    "What’s one small thing you’re grateful for today?",
+  ];
+  const [promptIndex, setPromptIndex] = useState(0);
 
   const sendMessage = async () => {
     if (!input.trim()) return;
@@ -37,21 +46,39 @@ export default function Chatbot() {
 
        const interval = setInterval(() => {
         index++;
+        
         setMessages((prev) => {
-        const updated = [...prev];
-        updated[updated.length - 1].content = fullText.slice(0, index);
-        return updated;
-      });
+          const updated = [...prev];
+          // Only update the LAST assistant message in place
+          if (updated[updated.length - 1].role === "assistant") {
+           updated[updated.length - 1] = {
+            ...updated[updated.length - 1],
+            content: fullText.slice(0, index),
+         };
+}
+    return updated;
+  });
 
         if (index === fullText.length) {
           clearInterval(interval);
           setLoading(false);
-      }
-    }, 25);
-  } else {
-    setLoading(false);
-  }
-};
+
+          // ✅ Only after typing finishes, add reflection prompt
+          if (promptIndex < reflectionPrompts.length) {
+            setTimeout(() => {
+              setMessages((prev) => [
+                ...prev,
+                { role: "assistant", content: reflectionPrompts[promptIndex] },
+              ]);
+              setPromptIndex((prev) => prev + 1);
+            }, 500); // small delay feels natural
+          }
+        }
+      }, 25);
+    } else {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className={styles.container}>

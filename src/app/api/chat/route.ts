@@ -45,6 +45,7 @@ export async function POST(req: Request) {
       }
     }
 
+    // Call Groq API for chat completion (server-side)
     const completion = await groq.chat.completions.create({
       model: "llama-3.3-70b-versatile",
       messages,
@@ -53,7 +54,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       reply: completion.choices[0].message.content,
     });
-  } catch (error) {
+  } catch (error) { // Error handling
     if (error instanceof Groq.APIError) {
       console.error("Groq API error:", error);
       return NextResponse.json({ error: error.message }, { status: 500 });
