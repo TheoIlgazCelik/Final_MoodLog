@@ -168,7 +168,9 @@ export default function RelaxYourBodyPage() {
 
               <div
                 className={styles.cardsContainer}
-                ref={(el) => (scrollRefs.current[category] = el)}
+                ref={(el) => {
+                  scrollRefs.current[category] = el;
+                }}
               >
                 {filteredVideos.map((video, index) => (
                   <div key={index} className={styles.card}>
