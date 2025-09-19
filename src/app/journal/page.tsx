@@ -8,14 +8,20 @@ import { journalsTable } from "@/lib/schema";
 import { eq } from "drizzle-orm";
 import { getUser } from "@/lib/dal";
 
+type JournalEntry = {
+  id: number;
+  title: string;
+  text: string;
+  createdAt: string;
+}
 
 const JournalPage: React.FC = () => {
   const quillRef = useRef<RichTextEditorHandle>(null);
 
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
-  const [journals, setJournals] = useState<any[]>([]);
+  const [journals, setJournals] = useState<JournalEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentEntry, setCurrent] = useState<{id: number, title: string, content: string} | null>(null); 
+  const [currentEntry, setCurrent] = useState<JournalEntry | null>(null); 
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
@@ -26,7 +32,7 @@ const JournalPage: React.FC = () => {
             if(!res.ok){
                 throw new Error(`Error fetching journal entries: ${res.statusText}`);
             }
-            const data = await res.json();
+            const data: JournalEntry[] = await res.json();
             setJournals(data);
         } catch (err) {
             console.error(err);
@@ -74,7 +80,7 @@ const JournalPage: React.FC = () => {
 
   };
 
-  const loadEntry = async (entry: any) => {
+  const loadEntry = async (entry: JournalEntry) => {
     setCurrent(entry);
     quillRef.current?.setContent(entry.text);
     const titleInput = document.querySelector<HTMLInputElement>(`.${styles.titleInput}`);
@@ -99,7 +105,7 @@ const JournalPage: React.FC = () => {
   const formattedJournals = journals.map(entry => {
     const date = new Date(entry.createdAt);
     const formattedDate = date.toLocaleDateString("en-GB");
-    return { ...entry, createdAt: formattedDate };
+    return { ...entry, formattedDate };
   });
 
   return (
@@ -146,7 +152,7 @@ const JournalPage: React.FC = () => {
                   formattedJournals.map((entry) => (
                     <div key={entry.id} className={styles.entryItem} onClick={() => loadEntry(entry)}>
                       <h4>{entry.title || "Untitled"}</h4>
-                      <p>{entry.createdAt}</p>
+                      <p>{entry.formattedDate}</p>
                     </div>
                   ))
                 )}
