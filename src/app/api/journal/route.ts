@@ -10,11 +10,53 @@ export async function GET(req: NextRequest) {
   if (!user) return; // TODO: error 403 denied
 
   const rows = await db.query.journalsTable.findMany({
-    where: eq(journalsTable.id, user.id),
+    where: eq(journalsTable.userId, user.id),
     orderBy: (journals, { desc }) => [desc(journalsTable.createdAt)],
   });
 
   return NextResponse.json(rows);
+}
+
+export async function PUT(req: NextRequest) {
+    const user = await getUser();
+    if(!user) return; //TODO: error 403
+
+    if (req.headers.get("content-type") !== "application/json") {
+        return; // Return some kind of error.
+    }
+
+    try {
+        const body = await req.json();
+        const { id, title, content } = body;
+
+        console.log("ID: " + id);
+
+        const [updatedJournal] = await db
+            .update(journalsTable)
+            .set({
+                title: title,
+                text: content,
+            })
+            .where(eq(journalsTable.id, id))
+            .returning();
+        
+        return NextResponse.json({ success: true, entry: updatedJournal });
+    } catch (err: any) {
+        // Log full error details
+        console.error(
+            "Error updating journal entry:",
+            err.message,
+            err.detail,
+            err.code,
+        );
+        return NextResponse.json(
+            {
+                error: "Failed to update journal entry",
+                detail: err.message || err,
+            },
+            { status: 500 },
+        );
+    }
 }
 
 // NOTE: Vulnerable to csrf attacks

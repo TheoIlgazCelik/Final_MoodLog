@@ -1,23 +1,45 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import styles from "./JournalPage.module.css";
-import JournalEditor, {
-  RichTextEditorHandle,
-} from "../components/JournalEditor";
+import JournalEditor, {  RichTextEditorHandle, } from "../components/JournalEditor";
+import db from "@/lib/db";
+import { journalsTable } from "@/lib/schema";
+import { eq } from "drizzle-orm";
+import { getUser } from "@/lib/dal";
+
 
 const JournalPage: React.FC = () => {
   const quillRef = useRef<RichTextEditorHandle>(null);
 
-  const entries = [
-    { id: 1, title: "Test 1", date: "2024-10-01" },
-    { id: 2, title: "Test 2", date: "2024-10-02" },
-  ];
-
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
+  const [journals, setJournals] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [currentEntry, setCurrent] = useState<{id: number, title: string, content: string} | null>(null); 
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
+  useEffect(() => {
+    const fetchJournals = async () => {
+        try{
+            const res = await fetch("/api/journal")
+            if(!res.ok){
+                throw new Error(`Error fetching journal entries: ${res.statusText}`);
+            }
+            const data = await res.json();
+            setJournals(data);
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    fetchJournals();
+  }, []);
+
+  if(loading) return <p> Loading... </p>;
+  
   const saveEntry = async () => {
     const title =
       document.querySelector<HTMLInputElement>(`.${styles.titleInput}`)
@@ -25,9 +47,10 @@ const JournalPage: React.FC = () => {
     const content = quillRef.current?.getContent() ?? "";
 
     const res = await fetch("/api/journal", {
-      method: "POST",
+      method: currentEntry ? "PUT" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        id: currentEntry?.id,
         title: title,
         content,
       }),
@@ -35,12 +58,49 @@ const JournalPage: React.FC = () => {
 
     const data = await res.json();
     if (data.success) {
-      alert("Saved!");
-      // optionally refresh entries in sidebar
+        if (currentEntry) {
+            alert("Updated!");
+            setJournals(prev =>
+                prev.map(j => (j.id === data.entry.id ? data.entry : j))
+            );
+        } else {
+            alert("Saved!");
+            setJournals(prev => [data.entry, ...prev]);
+            setCurrent(data.entry);
+        }
     } else {
-      alert("Failed to save entry");
+        alert("Failed to save entry");
     }
+
   };
+
+  const loadEntry = async (entry: any) => {
+    setCurrent(entry);
+    quillRef.current?.setContent(entry.text);
+    const titleInput = document.querySelector<HTMLInputElement>(`.${styles.titleInput}`);
+    if (titleInput) titleInput.value = entry.title || "";
+  }
+
+  const newEntry = async () => {
+    const titleInput = document.querySelector<HTMLInputElement>(`.${styles.titleInput}`);
+    const content = (quillRef.current?.getContent() ?? "").trim();
+    const title = (titleInput?.value || "").trim();
+
+    if ( title || content ) {
+        await saveEntry();
+    }
+
+    if (titleInput) titleInput.value = "";
+    quillRef.current?.setContent("");
+    setCurrent(null)
+
+  }
+
+  const formattedJournals = journals.map(entry => {
+    const date = new Date(entry.createdAt);
+    const formattedDate = date.toLocaleDateString("en-GB");
+    return { ...entry, createdAt: formattedDate };
+  });
 
   return (
     <div className={styles.container}>
@@ -76,17 +136,17 @@ const JournalPage: React.FC = () => {
           {sidebarOpen && (
             <div className={styles.sidebarContent}>
               <div className={styles.sidebarHeader}>
-                <button className={styles.newEntryBtn}>New Entry</button>
+                <button className={styles.newEntryBtn} onClick={newEntry}>New Entry</button>
                 <h3>Entries</h3>
               </div>
               <div className={styles.entriesList}>
-                {entries.length === 0 ? (
+                {formattedJournals.length === 0 ? (
                   <p className={styles.noEntries}>No journal entries yet.</p>
                 ) : (
-                  entries.map((entry) => (
-                    <div key={entry.id} className={styles.entryItem}>
+                  formattedJournals.map((entry) => (
+                    <div key={entry.id} className={styles.entryItem} onClick={() => loadEntry(entry)}>
                       <h4>{entry.title || "Untitled"}</h4>
-                      <p>{entry.date}</p>
+                      <p>{entry.createdAt}</p>
                     </div>
                   ))
                 )}
