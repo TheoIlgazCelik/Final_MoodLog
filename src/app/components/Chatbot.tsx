@@ -10,16 +10,6 @@ export default function Chatbot() {
   const [loading, setLoading] = useState(false);
   const [typingMessage, setTypingMessage] = useState(""); // For typewriter effect
 
-  // Reflection/Check-in prompts
-  const reflectionPrompts = [
-    "How has your day been so far?",
-    "What was one thing that made you smile today?",
-    "Is there anything that’s been weighing on your mind?",
-    "How are you feeling emotionally right now?",
-    "What’s one small thing you’re grateful for today?",
-  ];
-  const [promptIndex, setPromptIndex] = useState(0);
-
   const sendMessage = async () => {
     if (!input.trim()) return;
     const newMessages = [...messages, { role: "user", content: input }];
@@ -62,17 +52,6 @@ export default function Chatbot() {
         if (index === fullText.length) {
           clearInterval(interval);
           setLoading(false);
-
-          // ✅ Only after typing finishes, add reflection prompt
-          if (promptIndex < reflectionPrompts.length) {
-            setTimeout(() => {
-              setMessages((prev) => [
-                ...prev,
-                { role: "assistant", content: reflectionPrompts[promptIndex] },
-              ]);
-              setPromptIndex((prev) => prev + 1);
-            }, 500); // small delay feels natural
-          }
         }
       }, 25);
     } else {
