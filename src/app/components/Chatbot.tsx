@@ -13,10 +13,10 @@ export default function Chatbot() {
   // Reflection/Check-in prompts
   const reflectionPrompts = [
     "How has your day been so far?",
-    "What was one thing that made you smile today?",
-    "Is there anything that’s been weighing on your mind?",
-    "How are you feeling emotionally right now?",
-    "What’s one small thing you’re grateful for today?",
+    // "What was one thing that made you smile today?",
+    // "Is there anything that’s been weighing on your mind?",
+    // "How are you feeling emotionally right now?",
+    // "What’s one small thing you’re grateful for today?",
   ];
   const [promptIndex, setPromptIndex] = useState(0);
 
