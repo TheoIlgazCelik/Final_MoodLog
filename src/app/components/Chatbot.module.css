@@ -57,31 +57,42 @@
   margin: 0 0.5rem;
   flex-shrink: 0;
 }
-
 /* Chat bubbles */
 .messages {
   flex: 1;                  
-  padding: 1rem;
-  overflow-y: auto;        
+  padding: 10px 15px;
+  overflow-y: auto;          /* allow vertical scrolling */
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
+/* Shared chat bubble styles */
+.user,
+.assistant {
+  display: inline-block;      /* shrink to fit text */
+  max-width: 70%;             /* prevent super wide bubbles */
+  padding: 0.8rem 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+}
+
+/* User */
 .user {
   background-color: #6366f1;
   color: white;
-  border-radius: 9999px;
-  padding: 0.8rem;
+  border-radius: 20px 20px 0 20px; 
+  align-self: flex-end;            /* push to right */
 }
 
+/* Assistant */
 .assistant {
   background-color: #f1f1f1;
   color: #333;
-  border-radius: 9999px;
-  padding: 0.8rem;
+  border-radius: 20px 20px 20px 0; 
+  align-self: flex-start;          /* push to left */
 }
-
 
 /* Input */
 .inputArea {
