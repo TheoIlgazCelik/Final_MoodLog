@@ -7,7 +7,9 @@ import { getUser } from "@/lib/dal";
 
 export async function GET(req: NextRequest) {
   const user = await getUser();
-  if (!user) return; // TODO: error 403 denied
+  if(!user) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const rows = await db.query.journalsTable.findMany({
     where: eq(journalsTable.userId, user.id),
@@ -19,10 +21,11 @@ export async function GET(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
     const user = await getUser();
-    if(!user) return; //TODO: error 403
-
+    if(!user) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
     if (req.headers.get("content-type") !== "application/json") {
-        return; // Return some kind of error.
+        return NextResponse.json({ error: "Content-Type must be application/json" }, { status: 400 });
     }
 
     try {
@@ -67,11 +70,13 @@ export async function POST(req: NextRequest) {
   // TODO: Check CORS headers.
 
   if (req.headers.get("content-type") !== "application/json") {
-    return; // Return some kind of error.
+    return NextResponse.json({ error: "Content-Type must be application/json" }, { status: 400 });
   }
 
   const user = await getUser();
-  if (!user) return; // TODO: error 403
+  if(!user) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   try {
     const body = await req.json();
@@ -102,6 +107,48 @@ export async function POST(req: NextRequest) {
       },
       { status: 500 },
       );
+    }
+    console.error("Unknown error:", err);
+    return NextResponse.json({ error: "Unexpected error" }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest){
+  const user = await getUser();
+  if(!user) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  if (req.headers.get("content-type") !== "application/json") {
+      return NextResponse.json({ error: "Content-Type must be application/json" }, { status: 400 });
+  }
+
+  try{
+    const body = await req.json();
+    const { id } = body;
+    const deleted = await db.delete(journalsTable)
+      .where(eq(journalsTable.id, id))
+      .returning();
+
+    if (deleted.length === 0) {
+      return NextResponse.json({ error: "Entry not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({success: true});
+  } catch (err: unknown) {
+    if(err instanceof Error){
+      console.error(
+        "Error deleting journal entry:",
+        err.message,
+      );
+      return NextResponse.json(
+        {
+          error: "Failed to delete journal entry",
+          detail: err.message || err,
+        },
+        { status: 500 },
+      );
+
     }
     console.error("Unknown error:", err);
     return NextResponse.json({ error: "Unexpected error" }, { status: 500 });

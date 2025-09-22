@@ -32,6 +32,19 @@
   width: 100%;
 }
 
+.deleteButton {
+  width: 20px;
+  height: 20px;
+  background-color: transparent;
+  border: none;
+  color:#9d9d9d;
+  margin-left: auto;
+}
+
+.deleteButton:hover {
+  cursor: pointer;
+}
+
 .menuButton {
   width: 20px;
   height: 20px;
@@ -65,13 +78,27 @@
   background-color: rgb(72, 72, 72);
 }
 
+.entryItem:hover .deleteButton {
+  display: block;
+}
+
+.entryItem .deleteButton {
+  display: none;
+}
+
 .entryItem {
-  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   border-bottom: 1px solid #ccc;
+}
+
+.entryDetails {
+  padding: 10px;
   cursor: pointer;
 }
 
-.entryItem p {
+.entryDetails p {
   font-style: italic;
   color: #9d9d9d;
 }
@@ -90,12 +117,30 @@
   flex-direction: column;
 }
 
-.journalEditor :global(.ql-editor) {
+.journalEditor .myQuillWrapper .quillEditor :global(.ql-editor) {
   flex: 1 1 auto;
   min-height: 0;    /* crucial to allow scrolling inside a flex layout */
   overflow-y: auto;
   outline: none;
 }
+
+.journalEditor .myQuillWrapper,
+.journalEditor .myQuillWrapper .quillEditor,
+.journalEditor :global(.ql-container) {
+  flex: 1 1 auto;
+  min-height: 0;   /* allows children to shrink instead of overflow */
+  display: flex;
+  flex-direction: column;
+}
+
+/* The actual text editor */
+.journalEditor :global(.ql-editor) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  outline: none;
+}
+
 
 .journalEditorHeader {
   display: flex;

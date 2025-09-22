@@ -102,6 +102,37 @@ const JournalPage: React.FC = () => {
 
   }
 
+  const deleteEntry = async (entryId: number) => {
+    const titleInput = document.querySelector<HTMLInputElement>(`.${styles.titleInput}`);
+
+    //if the entry to delete is the one you're currently editing, clear the editor and set current to null
+    if(currentEntry && currentEntry.id == entryId){
+      if (titleInput) titleInput.value = "";
+      quillRef.current?.setContent("");
+      setCurrent(null)
+    }
+
+    const res = await fetch('/api/journal', {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: entryId
+      }),
+    })
+
+    if(!res.ok){
+      throw new Error(`Error deleting entry: ${res.statusText}`);
+    } else {
+      console.log(`Deleted entry: ${entryId}`);
+    }
+
+    const data = await res.json();
+    if (data.success) {
+        setJournals((prev) => prev.filter((j) => j.id !== entryId));
+    }
+  }
+
+
   const formattedJournals = journals.map(entry => {
     const date = new Date(entry.createdAt);
     const formattedDate = date.toLocaleDateString("en-GB");
@@ -150,9 +181,21 @@ const JournalPage: React.FC = () => {
                   <p className={styles.noEntries}>No journal entries yet.</p>
                 ) : (
                   formattedJournals.map((entry) => (
-                    <div key={entry.id} className={styles.entryItem} onClick={() => loadEntry(entry)}>
-                      <h4>{entry.title || "Untitled"}</h4>
-                      <p>{entry.formattedDate}</p>
+                    <div key={entry.id} className={styles.entryItem}>
+                      <div className={styles.entryDetails} onClick={() => loadEntry(entry)}>
+                        <h4>{entry.title || "Untitled"}</h4>
+                        <p>{entry.formattedDate}</p>
+                      </div>
+                      <img
+                        src="/delete.png" 
+                        alt="del" 
+                        className={styles.deleteButton} 
+                        onClick={() => {
+                          if(window.confirm("Are you sure you want to delete this entry?")){
+                            deleteEntry(entry.id)
+                          }
+                        }}
+                      />
                     </div>
                   ))
                 )}
