@@ -3,6 +3,7 @@
 import styles from "./HomePage.module.css";
 import { getUser } from "@/lib/dal";
 import LogoutButton from "@/app/components/LogoutButton";
+import StreakTracker from "@/app/components/StreakTracker";
 import Link from "next/link";
 
 export default async function HomePage() {
@@ -23,10 +24,13 @@ export default async function HomePage() {
             <LogoutButton />
           </>
         ) : (
-          <Link href="/login" className={styles.loginLink}>Login</Link>
+          <Link href="/login" className={styles.loginLink}>
+            Login
+          </Link>
         )}
       </div>
 
+      {/*Is this needed??*/}
       {/* Navbar */}
       <nav className={styles.navbar}>
         {/* Your existing Navbar component */}
@@ -35,7 +39,9 @@ export default async function HomePage() {
       <main className={styles.main}>
         <section className={styles.hero}>
           <h1>Welcome to MoodLog</h1>
-          <p className={styles.tagline}>Track your mood quickly — simple, private, and useful.</p>
+          <p className={styles.tagline}>
+            Track your mood quickly — simple, private, and useful.
+          </p>
         </section>
 
         {user && (
@@ -43,6 +49,8 @@ export default async function HomePage() {
             Welcome, {user.firstName} {user.lastName}!
           </p>
         )}
+
+        {user && <StreakTracker />}
       </main>
     </div>
   );
