@@ -1,6 +1,8 @@
 import { pgTable } from "drizzle-orm/pg-core";
 import * as t from "drizzle-orm/pg-core";
 
+import { sql } from "drizzle-orm";
+
 export const usersTable = pgTable("users", {
   id: t.serial().notNull().primaryKey(),
   email: t.varchar({ length: 255 }).notNull().unique(),
@@ -65,15 +67,28 @@ export const goalsTable = pgTable("goals", {
   completed: t.boolean("completed").notNull().default(false),
 });
 
-export const checkInsTable = pgTable("check_ins", {
-  id: t.serial().notNull().primaryKey(),
-  userId: t
-    .serial("user_id")
-    .notNull()
-    .references(() => usersTable.id),
-  date: t.timestamp({ mode: "date" }).notNull(),
-  mood: t.integer().notNull(),
-});
+// This
+export const possibleMoods = [
+  "Happy",
+  "Sad",
+  "Anxious",
+  "Excited",
+  "Tired",
+] as const;
+export const moodsEnum = t.pgEnum("moods_enum", possibleMoods);
+export const checkInsTable = pgTable(
+  "check_ins",
+  {
+    id: t.serial().notNull().primaryKey(),
+    userId: t
+      .serial("user_id")
+      .notNull()
+      .references(() => usersTable.id),
+    date: t.date({ mode: "date" }).notNull(),
+    mood: moodsEnum("mood").notNull(),
+  },
+  (table) => [t.unique().on(table.userId, table.date)],
+);
 
 export const oneTimePasswordsTable = pgTable("one_time_passwords", {
   id: t.serial().notNull().primaryKey(),
