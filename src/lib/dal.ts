@@ -6,9 +6,9 @@ import { cache } from "react";
 import { decryptToken } from "@/lib/token";
 import { verifyToken } from "@/lib/session";
 
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import db from "@/lib/db";
-import { usersTable, sessionsTable } from "@/lib/schema";
+import { usersTable, sessionsTable, goalsTable } from "@/lib/schema";
 import { redirect } from "next/navigation";
 
 // Use react cache to avoid re-checking during a single render pass
@@ -46,5 +46,83 @@ export const getDetails = cache(
     if (!user.initComplete) redirect("/details");
 
     return user;
+  },
+);
+
+export const getGoalStreak = cache(
+  (user: typeof usersTable.$inferSelect): StreakInfo => {
+    let currentStreak = 0;
+    let currentStreakStarted = null;
+
+    if (
+      user.currentGoalStreakStarted != null &&
+      !isGoalStreakExpired(user.goalStreakLastUpdate)
+    ) {
+      currentStreak = user.currentGoalStreak;
+      currentStreakStarted = user.currentGoalStreakStarted;
+    }
+
+    return {
+      currentStreak: currentStreak,
+      currentStreakStarted: currentStreakStarted,
+      longestStreak: user.longestGoalStreak,
+    };
+  },
+);
+
+/*If the current streak is expired. Determined by when it was last updated. */
+export function isGoalStreakExpired(streakLastUpdated: null | Date): boolean {
+  if (streakLastUpdated == null) {
+    return true;
+  }
+
+  const now = new Date();
+  const timeDelta = now.getTime() - streakLastUpdated.getTime();
+  const hoursDelta = timeDelta / (60 * 60 * 1000);
+
+  return hoursDelta > 24;
+}
+
+type StreakInfo = {
+  currentStreak: number;
+  currentStreakStarted: null | Date;
+  longestStreak: number;
+};
+
+export const getMostRecentGoal = cache(
+  async (userId: number): Promise<typeof goalsTable.$inferSelect | null> => {
+    const rows = await db
+      .select()
+      .from(goalsTable)
+      .where(eq(goalsTable.userId, userId))
+      .orderBy(desc(goalsTable.createdAt))
+      .limit(1);
+
+    if (rows.length === 0) {
+      return null;
+    }
+
+    return rows[0];
+  },
+);
+
+/*gets the most recent goal and checks to ensure it was created today.*/
+export const getDailyGoal = cache(
+  async (userId: number): Promise<typeof goalsTable.$inferSelect | null> => {
+    const mostRecentGoal = await getMostRecentGoal(userId);
+    if (mostRecentGoal == null) return null;
+
+    const now = new Date();
+    const then = mostRecentGoal.createdAt;
+
+    if (
+      now.getDay() === then.getDay() &&
+      now.getMonth() === then.getMonth() &&
+      now.getFullYear() === then.getFullYear()
+    ) {
+      return mostRecentGoal;
+    }
+
+    return null;
   },
 );

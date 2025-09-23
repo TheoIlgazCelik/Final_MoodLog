@@ -1,0 +1,50 @@
+/* I can't do css */
+.roundedShadowBox {
+  background-color: #f0f0f0;
+  padding: 20px;
+  width: fit-content;
+  white-space: nowrap;
+  border-radius: 15px;
+  box-shadow: 5px 0px 10px rgba(0, 0, 0, 0.3);
+  text-align: start;
+}
+
+.progressBarOuter {
+  border-radius: 15px;
+}
+
+.progressBarInner {
+  border-radius: 15px;
+}
+
+.container {
+  gap: 20px;
+  display: flex;
+}
+
+.panel {
+  flex: 1;
+}
+
+.circleIndicator {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 0.5em;
+}
+
+.mainColor,
+.progressBarInner {
+  background-color: crimson;
+}
+
+.otherColor,
+.progressBarOuter {
+  background-color: lightgray;
+}
+
+.largeFont {
+  font-size: 32;
+}
