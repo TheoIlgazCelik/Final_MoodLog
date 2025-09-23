@@ -1,36 +1,75 @@
 .container {
-  padding: 2rem;
-  max-width: 1000px;
-  margin: 0 auto;
-  text-align: center;
-  font-family: Arial, sans-serif;
+padding: 20px;
+font-family: Arial, sans-serif;
 }
+
 
 .title {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
+text-align: center;
+font-size: 2rem;
+margin-bottom: 15px;
 }
 
-.subtitle {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
+
+.searchBar {
+display: block;
+margin: 0 auto 30px auto;
+padding: 8px 12px;
+width: 50%;
+font-size: 1rem;
+border-radius: 6px;
+border: 1px solid #ccc;
 }
 
-/* Grid layout for side-by-side cards */
-.soundGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+
+.categorySection {
+margin-bottom: 50px;
 }
 
-.soundCard {
-  padding: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+
+.categoryTitle {
+font-size: 1.25rem;
+margin-bottom: 12px;
 }
 
-.soundCard h2 {
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+
+.cardsWrapper {
+position: relative;
+}
+
+
+.cardsContainer {
+display: flex;
+gap: 20px;
+overflow-x: auto;
+scroll-behavior: smooth;
+padding-bottom: 10px;
+}
+
+
+.card {
+min-width: 300px;
+background-color: #f9f9f9;
+padding: 10px;
+border-radius: 10px;
+flex-shrink: 0;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+.cardTitle {
+font-size: 1rem;
+margin: 8px 0 0 0;
+}
+
+
+.arrow {
+position: absolute;
+top: 50%;
 }
