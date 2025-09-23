@@ -1,6 +1,6 @@
 "use server";
 
-import { getUser } from "@/lib/dal";
+import { getUser, getGoalStreak } from "@/lib/dal";
 import styles from "./StreakTracker.module.css";
 
 export default async function StreakTracker() {
@@ -9,9 +9,8 @@ export default async function StreakTracker() {
     return null;
   }
 
-  const currentStreak = 2;
-  const longestStreak = 10;
-  const streakStartDate = new Date();
+  const { currentStreak, currentStreakStarted, longestStreak } =
+    getGoalStreak(user);
 
   let percent: number;
   if (longestStreak === 0) {
@@ -25,7 +24,7 @@ export default async function StreakTracker() {
     width: percent * 100 + "%",
   };
 
-  const streakStartString = streakStartDate.toLocaleString(undefined, {
+  const streakStartString = currentStreakStarted?.toLocaleString(undefined, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -59,9 +58,11 @@ export default async function StreakTracker() {
         <div className={styles.progressBarInner} style={progressBarStyle}></div>
       </div>
 
-      <p>
-        Start Date <strong>{streakStartString}</strong>
-      </p>
+      {streakStartString && (
+        <p>
+          Start Date <strong>{streakStartString}</strong>
+        </p>
+      )}
     </div>
   );
 }

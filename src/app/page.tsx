@@ -4,6 +4,7 @@ import styles from "./HomePage.module.css";
 import { getUser } from "@/lib/dal";
 import LogoutButton from "@/app/components/LogoutButton";
 import StreakTracker from "@/app/components/StreakTracker";
+import GoalStatus from "@/app/components/GoalStatus";
 import Link from "next/link";
 
 export default async function HomePage() {
@@ -51,6 +52,7 @@ export default async function HomePage() {
         )}
 
         {user && <StreakTracker />}
+        {user && <GoalStatus />}
       </main>
     </div>
   );
