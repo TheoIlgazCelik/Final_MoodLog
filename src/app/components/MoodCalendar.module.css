@@ -1,6 +1,6 @@
 /*monday through sunday*/
 .container {
-  width: 350px;
+  width: 300px;
   margin: 0;
   padding: 10px 0;
   display: flex;
@@ -8,19 +8,40 @@
 }
 
 .container li {
+  list-style-type: none;
   display: inline-block;
   width: 13.6%;
   text-align: center;
 }
 
 .weekday {
-  list-style-type: none;
   background-color: #ddd;
+  padding: 5px 0;
 }
 
 .day {
-  list-style-type: none;
+  background-color: #f0f0f0;
   color: #777;
   font-size: 12px;
   padding: 5px 0;
+}
+
+.day[data-mood="Happy"] {
+  color: green;
+}
+
+.day[data-mood="Sad"] {
+  color: blue;
+}
+
+.day[data-mood="Anxious"] {
+  color: orange;
+}
+
+.day[data-mood="Excited"] {
+  color: gold;
+}
+
+.day[data-mood="Tired"] {
+  color: lightblue;
 }
