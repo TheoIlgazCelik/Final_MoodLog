@@ -6,9 +6,14 @@ import { cache } from "react";
 import { decryptToken } from "@/lib/token";
 import { verifyToken } from "@/lib/session";
 
-import { desc, eq } from "drizzle-orm";
+import { desc, and, eq } from "drizzle-orm";
 import db from "@/lib/db";
-import { usersTable, sessionsTable, goalsTable } from "@/lib/schema";
+import {
+  usersTable,
+  sessionsTable,
+  goalsTable,
+  checkInsTable,
+} from "@/lib/schema";
 import { redirect } from "next/navigation";
 
 // Use react cache to avoid re-checking during a single render pass
@@ -124,5 +129,22 @@ export const getDailyGoal = cache(
     }
 
     return null;
+  },
+);
+
+export const getCheckinOfDay = cache(
+  async (
+    userId: number,
+    date: Date,
+  ): Promise<typeof checkInsTable.$inferSelect | null> => {
+    const result = await db.query.checkInsTable.findFirst({
+      where: and(
+        eq(checkInsTable.date, date),
+        eq(checkInsTable.userId, userId),
+      ),
+    });
+
+    if (result == null) return null;
+    return result;
   },
 );

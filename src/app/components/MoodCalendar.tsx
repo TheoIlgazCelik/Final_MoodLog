@@ -1,10 +1,11 @@
-"use client";
+"use server";
 
 /*
   Note this is a particularly fragile implementation. 
   Might be possible to improve by using a grid.
 */
 
+import { getCheckinOfDay, getUser } from "@/lib/dal";
 import styles from "./MoodCalendar.module.css";
 
 function daysInMonth(): number {
@@ -14,24 +15,29 @@ function daysInMonth(): number {
 
 function startingDay(): number {
   const now = new Date();
+
   const firstDay = new Date(now.getFullYear(), now.getMonth());
 
   return firstDay.getDay();
 }
 
-function getDay(nthDayInMonth: number): number {
-  return nthDayInMonth - startingDay();
+function getDate(day: number): Date {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), day + 1);
 }
 
-function inMonth(day: number): boolean {
-  const startsAt = startingDay();
-  const dim = daysInMonth();
+export default async function MoodCalendar() {
+  const user = await getUser();
+  if (user == null) return;
 
-  return day - startsAt > 0 && day - startsAt <= dim;
-}
-
-export default function MoodCalendar() {
-  const days = Array.from({ length: 31 }, (_, i) => i + 1);
+  const padded = Array.from({ length: startingDay() }, (_, i) => i);
+  const days = await Array.fromAsync(
+    { length: daysInMonth() },
+    async (_, i) => [
+      i + 1,
+      (await getCheckinOfDay(user.id, getDate(i + 1)))?.mood,
+    ],
+  );
 
   return (
     <div className={styles.weekdays}>
@@ -45,14 +51,20 @@ export default function MoodCalendar() {
         <li className={styles.weekday}>Fri</li>
         <li className={styles.weekday}>Sat</li>
 
-        {days.map((nthDay) => (
+        {/* Avoid this visibility stuff by adding padded values here.  */}
+        {padded.map((i) => (
           <li
-            key={nthDay}
+            key={i}
             className={styles.day}
-            style={{ visibility: inMonth(nthDay) ? "visible" : "hidden" }}
-          >
+            style={{ visibility: "hidden" }}
+          ></li>
+        ))}
+
+        {days.map((day) => (
+          <li key={day[0]} className={styles.day}>
             {/* TODO: Retrieve the users mood on this day.*/}
-            {getDay(nthDay)}
+            {day[1] != null && day[1]}
+            {day[1] == null && day[0]}
           </li>
         ))}
       </ul>
