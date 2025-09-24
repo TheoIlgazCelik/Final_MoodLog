@@ -6,10 +6,25 @@ import LogoutButton from "@/app/components/LogoutButton";
 import StreakTracker from "@/app/components/StreakTracker";
 import GoalStatus from "@/app/components/GoalStatus";
 import MoodCalendar from "@/app/components/MoodCalendar";
+import ClientMoodChart from "@/app/components/ClientMoodChart";
 import Link from "next/link";
 
 export default async function HomePage() {
   const user = await getUser();
+
+  const now = new Date();
+  const data = Array.from({ length: 30 }, (_, i) => {
+    const n = new Date();
+    const a = now.getDate() + i;
+    n.setDate(n.getDate() + a);
+
+    const options = ["Happy", "Sad", "Anxious", "Tired", "Excited"];
+
+    return {
+      date: n,
+      value: options[Math.floor(Math.random() * options.length)],
+    };
+  });
 
   return (
     <div className={styles.container}>
@@ -56,6 +71,8 @@ export default async function HomePage() {
         {user && <GoalStatus />}
 
         {user && <MoodCalendar />}
+
+        <ClientMoodChart data={data} />
       </main>
     </div>
   );
