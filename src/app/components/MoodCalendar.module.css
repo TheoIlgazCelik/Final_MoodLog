@@ -12,6 +12,10 @@
   display: inline-block;
   width: 13.6%;
   text-align: center;
+  margin: 0;
+  padding: 0;
+  height: 24px;
+
 }
 
 .weekday {
