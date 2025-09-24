@@ -6,25 +6,11 @@ import LogoutButton from "@/app/components/LogoutButton";
 import StreakTracker from "@/app/components/StreakTracker";
 import GoalStatus from "@/app/components/GoalStatus";
 import MoodCalendar from "@/app/components/MoodCalendar";
-import ClientMoodChart from "@/app/components/ClientMoodChart";
+import ServerMoodChart from "@/app/components/ServerMoodChart";
 import Link from "next/link";
 
 export default async function HomePage() {
   const user = await getUser();
-
-  const now = new Date();
-  const data = Array.from({ length: 30 }, (_, i) => {
-    const n = new Date();
-    const a = now.getDate() + i;
-    n.setDate(n.getDate() + a);
-
-    const options = ["Happy", "Sad", "Anxious", "Tired", "Excited"];
-
-    return {
-      date: n,
-      value: options[Math.floor(Math.random() * options.length)],
-    };
-  });
 
   return (
     <div className={styles.container}>
@@ -47,12 +33,6 @@ export default async function HomePage() {
         )}
       </div>
 
-      {/*Is this needed??*/}
-      {/* Navbar */}
-      <nav className={styles.navbar}>
-        {/* Your existing Navbar component */}
-      </nav>
-
       <main className={styles.main}>
         <section className={styles.hero}>
           <h1>Welcome to MoodLog</h1>
@@ -60,19 +40,15 @@ export default async function HomePage() {
             Track your mood quickly — simple, private, and useful.
           </p>
         </section>
-
         {user && (
           <p className={styles.welcome}>
             Welcome, {user.firstName} {user.lastName}!
           </p>
         )}
-
         {user && <StreakTracker />}
         {user && <GoalStatus />}
-
         {user && <MoodCalendar />}
-
-        <ClientMoodChart data={data} />
+        {user && <ServerMoodChart />}
       </main>
     </div>
   );
