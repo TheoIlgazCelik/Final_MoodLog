@@ -1,0 +1,26 @@
+/*monday through sunday*/
+.container {
+  width: 350px;
+  margin: 0;
+  padding: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.container li {
+  display: inline-block;
+  width: 13.6%;
+  text-align: center;
+}
+
+.weekday {
+  list-style-type: none;
+  background-color: #ddd;
+}
+
+.day {
+  list-style-type: none;
+  color: #777;
+  font-size: 12px;
+  padding: 5px 0;
+}
