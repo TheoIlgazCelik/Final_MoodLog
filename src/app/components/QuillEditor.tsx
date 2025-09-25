@@ -19,10 +19,11 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
   const quillRef = useRef<Quill | null>(null);
 
   useEffect(() => {
-    if (editorRef.current && !quillRef.current) {
-      editorRef.current.innerHTML = ""; // Clear any existing content
+    const editorEl = editorRef.current;
+    if (editorEl && !quillRef.current) {
+      editorEl.innerHTML = ""; // Clear any existing content
 
-      quillRef.current = new Quill(editorRef.current, {
+      quillRef.current = new Quill(editorEl, {
         theme: "snow",
         modules: {
           toolbar: [
@@ -38,8 +39,8 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
     }
 
     return () => {
-      if (quillRef.current && editorRef.current) {
-        editorRef.current.innerHTML = "";
+      if (quillRef.current && editorEl) {
+        editorEl.innerHTML = "";
         quillRef.current = null;
       }
     };

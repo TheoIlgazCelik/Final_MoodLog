@@ -3,10 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import styles from "./JournalPage.module.css";
 import JournalEditor, {  RichTextEditorHandle, } from "../components/JournalEditor";
-import db from "@/lib/db";
-import { journalsTable } from "@/lib/schema";
-import { eq } from "drizzle-orm";
-import { getUser } from "@/lib/dal";
+import Image from 'next/image';
 
 type JournalEntry = {
   id: number;
@@ -156,14 +153,18 @@ const JournalPage: React.FC = () => {
               aria-label="Menu"
             >
               {sidebarOpen ? (
-                <img
+                <Image
                   src="/close-icon.svg"
+                  width={20}
+                  height={20}
                   alt=""
                   className={styles.hamburgerIcon}
                 />
               ) : (
-                <img
+                <Image
                   src="/Hamburger-icon.png"
+                  width={20}
+                  height={20}
                   alt=""
                   className={styles.hamburgerIcon}
                 />
@@ -186,9 +187,11 @@ const JournalPage: React.FC = () => {
                         <h4>{entry.title || "Untitled"}</h4>
                         <p>{entry.formattedDate}</p>
                       </div>
-                      <img
+                      <Image
                         src="/delete.png" 
                         alt="del" 
+                        width={20}
+                        height={20}
                         className={styles.deleteButton} 
                         onClick={() => {
                           if(window.confirm("Are you sure you want to delete this entry?")){

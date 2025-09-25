@@ -5,7 +5,7 @@ import { journalsTable } from "@/lib/schema";
 import { eq } from "drizzle-orm";
 import { getUser } from "@/lib/dal";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   const user = await getUser();
   if(!user) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });

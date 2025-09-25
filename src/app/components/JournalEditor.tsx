@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
+import React, { forwardRef } from 'react';
 import dynamic from 'next/dynamic';
 import styles from './JournalEditor.module.css';
 
