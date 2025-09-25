@@ -96,3 +96,35 @@
 .videoFrame {
   border-radius: 8px;
 }
+@media (max-width: 768px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .categoryTitle {
+    font-size: 1.2rem;
+  }
+
+  .card {
+    min-width: 180px;
+  }
+
+  .searchBar {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .card {
+    min-width: 150px;
+    padding: 8px;
+  }
+
+  .arrow {
+    display: none; /* Hide arrows on very small screens */
+  }
+}
