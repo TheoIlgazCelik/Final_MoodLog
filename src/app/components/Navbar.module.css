@@ -1,22 +1,105 @@
 .navbar {
-  background-color: #f0f0f0;
-  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 2rem;
+  background-color: #f5f7fa;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+  margin-bottom: 2rem;
+  flex-wrap: wrap; /* allows items to wrap on small screens */
 }
 
-.navbar ul {
+.left a {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #000000;
+  text-decoration: none;
+}
+
+.links {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
+  flex-wrap: wrap; /* lets tabs wrap to next line on small screens */
 }
 
-.navbar a {
+.links li a {
   text-decoration: none;
   color: #333;
   font-weight: 500;
+  background-color: #ffe5ec;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap; /* prevent text from breaking inside tab */
 }
 
-.navbar a:hover {
+/* Color each tab */
+.links li:nth-child(1) a { background-color: #ffe5ec; }
+.links li:nth-child(2) a { background-color: #e0f7fa; }
+.links li:nth-child(3) a { background-color: #fff0b3; }
+.links li:nth-child(4) a { background-color: #d7ffd9; }
+.links li:nth-child(5) a { background-color: #f0e0ff; }
+.links li:nth-child(6) a { background-color: #ffd9d9; }
+
+.links li a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   color: #0070f3;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap; /* right side also wraps if needed */
+}
+
+.right .welcome {
+  font-weight: 500;
+  color: #333;
+  background-color: #e0f0ff;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.right .link {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+}
+
+.right .link:hover {
+  text-decoration: underline;
+}
+
+/* MEDIA QUERY FOR SMALL SCREENS */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+
+  .links {
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .links li a {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .left a {
+    font-size: 1rem;
+  }
+
+  .right .welcome {
+    font-size: 0.85rem;
+    padding: 0.2rem 0.5rem;
+  }
 }
