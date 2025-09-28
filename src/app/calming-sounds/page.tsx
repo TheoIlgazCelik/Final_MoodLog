@@ -60,13 +60,6 @@ export default function CalmingSoundsPage() {
             <h2 className={styles.categoryTitle}>{category}</h2>
 
             <div className={styles.cardsWrapper}>
-              <button
-                aria-label={`Scroll ${category} left`}
-                className={`${styles.arrow} ${styles.arrowLeft}`}
-                onClick={() => scrollCards(category, -320)}
-              >
-                ‹
-              </button>
 
               <div
                 className={styles.cardsContainer}
@@ -91,13 +84,7 @@ export default function CalmingSoundsPage() {
                 ))}
               </div>
 
-              <button
-                aria-label={`Scroll ${category} right`}
-                className={`${styles.arrow} ${styles.arrowRight}`}
-                onClick={() => scrollCards(category, 320)}
-              >
-                ›
-              </button>
+              
             </div>
           </section>
         );
