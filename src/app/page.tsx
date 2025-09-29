@@ -46,7 +46,7 @@ export default async function HomePage() {
           </p>
         </section>
 
-        {user && (
+        {user?.firstName && user?.lastName && (
           <p className={styles.welcome}>
             Welcome, {user.firstName} {user.lastName}!
           </p>
