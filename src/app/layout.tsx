@@ -30,9 +30,12 @@
 //     </html>
 //   );
 // }
+
+
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import HelpButton from "./components/HelpButton";
 
 export const metadata: Metadata = {
   title: "MoodLog",
@@ -50,6 +53,7 @@ export default function RootLayout({
         {/* Navbar will show on all pages */}
         <Navbar />
         <main>{children}</main>
+        <HelpButton />
       </body>
     </html>
   );
