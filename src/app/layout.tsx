@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import Navbar from "./components/Navbar";
-import { getUser } from "@/lib/dal";
-import "./globals.css";
+import { getUser } from '@/lib/dal';
+import type { Metadata } from 'next';
+import waveGif from './assets/wave.gif';
+import Navbar from './components/Navbar';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "MoodLog",
-  description: "Track your mood easily",
+  title: 'MoodLog',
+  description: 'Track your mood easily',
 };
 
 export default async function RootLayout({
@@ -23,6 +23,7 @@ export default async function RootLayout({
         {user && (
           <div className="welcomeAboveNav">
             Welcome, {user.firstName}
+            <img src={waveGif.src} alt="wave" className="welcome-gif" />
           </div>
         )}
 
@@ -34,4 +35,3 @@ export default async function RootLayout({
     </html>
   );
 }
-
