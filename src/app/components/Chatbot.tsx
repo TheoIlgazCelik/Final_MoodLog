@@ -67,7 +67,7 @@ export default function Chatbot() {
           clearInterval(interval);
           setLoading(false);
         }
-      }, 25);
+      }, 15);
     } else {
       setLoading(false);
     }

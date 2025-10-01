@@ -20,6 +20,15 @@ export default async function HomePage() {
           </p>
         </section>
 
+<<<<<<< HEAD
+=======
+        {user?.firstName && user?.lastName && (
+          <p className={styles.welcome}>
+            Welcome, {user.firstName} {user.lastName}!
+          </p>
+        )}
+
+>>>>>>> 0ac2fe499bcb7a6e0dce2563ef1d8545bd320014
         {user && <StreakTracker />}
         {user && <GoalStatus />}
         {user && <MoodCalendar />}
