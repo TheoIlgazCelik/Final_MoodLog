@@ -3,14 +3,16 @@
 import React, { useActionState, useState } from "react";
 import styles from "./LoginPage.module.css";
 
-import { login, requestOneTimePassword } from "@/app/actions/auth";
+import Link from "next/link";
+
+import { login } from "@/app/actions/auth";
 
 export default function LoginPage() {
   // state: result of login action
   const [state, loginAction] = useActionState(login, null);
 
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
+  const [password, setPassword] = useState("");
 
   return (
     <div className={styles.card}>
@@ -50,8 +52,8 @@ export default function LoginPage() {
         </div>
 
         <div className={styles.inputGroup}>
-          <label htmlFor="otp" className={styles.label}>
-            One Time Password
+          <label htmlFor="password" className={styles.label}>
+            Password
           </label>
           <div className={styles.inputWrapper}>
             <span className={styles.icon}>
@@ -63,33 +65,33 @@ export default function LoginPage() {
               </svg>
             </span>
             <input
-              id="otp"
-              name="otp"
-              type="text"
-              placeholder="Enter your one time password"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               className={styles.inputField}
             />
           </div>
-          {!!state?.errors.otp && (
+          {!!state?.errors.password && (
             <ul className={styles.error}>
-              {state.errors.otp.map((err, idx) => (
+              {state.errors.password.map((err, idx) => (
                 <li key={idx}>{err}</li>
               ))}
             </ul>
           )}
         </div>
 
-        <button formAction={requestOneTimePassword} className={styles.button}>
-          Request OTP
-        </button>
         <button type="submit" className={styles.button}>
           Log In <span className={styles.arrow}>&rarr;</span>
         </button>
       </form>
+
+      <p>
+        Don't have an account?
+        <Link href="/signup">Signup</Link>
+      </p>
     </div>
   );
 }
-
-// {error && <div className={styles.error}>{error}</div>}
