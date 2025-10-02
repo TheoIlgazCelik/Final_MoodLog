@@ -1,16 +1,14 @@
-// Navbar.tsx (server component)
 import Link from "next/link";
 import { getUser } from "@/lib/dal";
-import LogoutButton from "./LogoutButton";
 import styles from "./Navbar.module.css";
+import NavbarClient from "./NavbarClient";
 
 export default async function Navbar() {
-  const user = await getUser(); // allowed in server component
+  const user = await getUser();
 
   return (
     <nav className={styles.navbar}>
       <div className={styles.left}>
-        <Link href="/">MoodLog</Link>
       </div>
 
       <ul className={styles.links}>
@@ -22,16 +20,14 @@ export default async function Navbar() {
         <li><Link href="/mood-log">Mood Log</Link></li>
       </ul>
 
-      <div className={styles.right}>
-        {user ? (
-          <>
-            <Link href="/details" className={styles.link}>Edit Name</Link>
-            <LogoutButton />
-          </>
-        ) : (
+      {user ? (
+        // Only show 3-dot menu
+        <NavbarClient />
+      ) : (
+        <div className={styles.right}>
           <Link href="/login" className={styles.link}>Login</Link>
-        )}
-      </div>
+        </div>
+      )}
     </nav>
   );
 }
