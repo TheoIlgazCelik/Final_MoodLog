@@ -2,7 +2,6 @@
 
 import { redirect } from "next/navigation";
 
-import { createOTP, verifyOTP, OTP_DIGITS } from "@/lib/otp";
 import { initSession, terminateSession } from "@/lib/session";
 
 import { z } from "zod";
@@ -11,17 +10,26 @@ import { eq } from "drizzle-orm";
 import db from "@/lib/db";
 import { usersTable } from "@/lib/schema";
 
-async function loginDev(form: FormData): Promise<void> {
-  const result = RequestOTPSchema.safeParse({
+import * as argon2 from "argon2";
+
+export async function signup(
+  state: LoginState,
+  form: FormData,
+): Promise<LoginState> {
+  const result = LoginSchema.safeParse({
     email: form.get("email"),
+    password: form.get("password"),
   });
 
   if (!result.success) {
-    return;
+    return { errors: z.flattenError(result.error).fieldErrors };
   }
 
-  const user = await getOrCreateUser(result.data.email);
-  if (!user) return;
+  const fields = result.data;
+
+  const user = await createUser(fields.email, fields.password);
+  if (!user)
+    return { errors: { email: ["User with this email already exists"] } };
 
   await terminateSession(); // If the user was already logged in.
   await initSession(user.id);
@@ -29,33 +37,14 @@ async function loginDev(form: FormData): Promise<void> {
   redirect("/");
 }
 
-// Request an OTP to be sent to the user's email
-export async function requestOneTimePassword(form: FormData): Promise<void> {
-  const result = RequestOTPSchema.safeParse({
-    email: form.get("email"),
-  });
-
-  if (!result.success) {
-    return; // stop if validation fails
-  }
-
-  const email = result.data.email;
-  await createOTP(email);
-}
-
 export async function login(
   state: LoginState,
   form: FormData,
 ): Promise<LoginState> {
-  if (process.env.NODE_ENV == "development") {
-    await loginDev(form);
-    return null;
-  }
-
   // Parse and validate form
   const result = LoginSchema.safeParse({
     email: form.get("email"),
-    otp: form.get("otp"),
+    password: form.get("password"),
   });
 
   // Check for error
@@ -65,12 +54,7 @@ export async function login(
 
   const fields = result.data;
 
-  // OTP check
-  if (!(await verifyOTP(fields.email, fields.otp))) {
-    return { errors: { otp: ["Invalid one time password."] } };
-  }
-
-  const user = await getOrCreateUser(fields.email);
+  const user = await checkUserCredentials(fields.email, fields.password);
   if (!user) return;
 
   await terminateSession(); // If the user was already logged in.
@@ -83,36 +67,59 @@ export async function logout() {
   await terminateSession();
 }
 
-// Gets or creates a user in the backend.
-async function getOrCreateUser(
+export async function checkUserCredentials(
   email: string,
-): Promise<typeof usersTable.$inferSelect | undefined> {
-  try {
-    // Try insert
-    const inserted = await db
-      .insert(usersTable)
-      .values({ email })
-      .onConflictDoNothing({ target: usersTable.email })
-      .returning();
+  password: string,
+): Promise<typeof usersTable.$inferSelect | null> {
+  const user = await db.query.usersTable.findFirst({
+    where: eq(usersTable.email, email),
+  });
 
-    if (inserted.length > 0) return inserted[0];
+  if (user == null) return null;
 
-    // Otherwise fetch existing
-    return await db.query.usersTable.findFirst({
-      where: eq(usersTable.email, email),
-    });
-  } catch (err) {
-    console.error("Database error while fetching/creating user:", err);
-    return undefined;
+  if (await argon2.verify(user.password, password)) {
+    return user;
   }
+
+  return null;
 }
 
-const RequestOTPSchema = z.object({
-  email: z.email(),
-});
+// Gets or creates a user in the backend.
+async function createUser(
+  email: string,
+  password: string,
+): Promise<typeof usersTable.$inferSelect | null> {
+  const hash = await argon2.hash(password);
 
-const LoginSchema = RequestOTPSchema.extend({
-  otp: z.string().length(OTP_DIGITS),
+  // Try insert
+  const inserted = await db
+    .insert(usersTable)
+    .values({ email, password: hash })
+    .returning()
+    .onConflictDoNothing({ target: usersTable.email });
+
+  if (inserted.length > 0) return inserted[0];
+  return null;
+}
+
+const LoginSchema = z.object({
+  email: z.email(),
+  password: z
+    .string()
+    .min(8, { message: "password must be at least 8 characters" })
+    .max(100, { message: "password cannot exceed 100 characters" })
+    .refine((p) => /[A-Z]/.test(p), {
+      message: "password must contain at least 1 uppercase letter",
+    })
+    .refine((p) => /[a-z]/.test(p), {
+      message: "password must contain at least 1 lowercase letter",
+    })
+    .refine((p) => /[0-9]/.test(p), {
+      message: "password must contain at least one digit",
+    })
+    .refine((p) => /[!@#$%^&*]/.test(p), {
+      message: "password must contain at least 1 special character",
+    }),
 });
 
 // State type for form error handling

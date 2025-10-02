@@ -49,7 +49,5 @@ npx playwright test --ui
 
 ### Environment Variables
 1. DATABASE_URL
-2. GMAIL_USERNAME
-3. GOOGLE_APP_PASSWORD
-4. SESSION_SECRET
-5. GROQ_API_KEY
+2. SESSION_SECRET
+3. GROQ_API_KEY
