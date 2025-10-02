@@ -3,7 +3,7 @@ import { NextResponse, NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { decryptToken } from "@/lib/token";
 
-const publicRoutes = ["/login", "/"];
+const publicRoutes = ["/login", "/", "/signup"];
 
 // Optimistic sesssion check. (Does not check if session exists in backend)
 // Needs to run on edge runtime.
