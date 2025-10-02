@@ -1,12 +1,28 @@
 /* Global container */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
-.container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 2rem; /* reduced top padding */
-  font-family: 'Inter', sans-serif; /* use Inter globally */
+/* Main layout container */
+.main-layout {
+  display: flex;
+  flex-direction: row;          /* place children side by side */
+  align-items: flex-start;      /* align top edges */
+  gap: 2rem;                    /* spacing between streak and hero */
+  padding: 2rem;
 }
+
+/* Streak tracker (left) */
+.streak-container {
+  flex: 0 0 400px;              /* fixed width for streak tracker */
+}
+
+/* Hero message (center) */
+.hero-container {
+  flex: 1;                      /* take remaining space */
+  display: flex;
+  justify-content: center;      /* center hero horizontally */
+  align-items: flex-start;      /* align to top */
+}
+
 
 /* Navbar spacing */
 .navbar {

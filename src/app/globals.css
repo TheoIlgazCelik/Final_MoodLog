@@ -1,17 +1,18 @@
 
 :root {
-  --background: #ffffff;
+  --background: #fbfcf7;
   --text-primary: #000000;
   --text-secondary: #4a4a4a;
   --link-color: #0066cc;
   /* Added for better link visibility */
 }
+
 .welcomeAboveNav {
   display: flex;        /* puts text and gif in a row */
   align-items: center;  /* vertically aligns them */
   gap: 0.5rem;          /* space between username and gif */
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 1.5rem;
   margin: 1rem 2rem;
 }
 

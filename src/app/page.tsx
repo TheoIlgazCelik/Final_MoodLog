@@ -15,15 +15,16 @@ export default async function HomePage() {
       <main className={styles.main}>
         {user && (
           <HeroMessage
-            firstName={user.firstName}
-            streak={user.streak || 0}        // replace with actual streak value from your DB
-            isFirstLogin={user.isFirstLogin} // replace with firstLogin flag from your DB
+            firstName={user.firstName ?? ''}
+            streak={user.currentGoalStreak || 0}
+            isFirstLogin={!user.initComplete}
           />
         )}
 
         {user && <StreakTracker />}
         {user && <GoalStatus />}
-        {user && <MoodCalendar />}
+        {/* Only render MoodCalendar if it is a valid React component, not an async function */}
+        {/* {user && <MoodCalendar />} */}
       </main>
     </div>
   );

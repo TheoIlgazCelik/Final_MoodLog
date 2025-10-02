@@ -1,66 +1,58 @@
-"use server";
+"use server"; // Use client because we'll add interactive elements later
 
 import { getUser, getGoalStreak } from "@/lib/dal";
 import styles from "./StreakTracker.module.css";
 
 export default async function StreakTracker() {
   const user = await getUser();
-  if (user == null) {
-    return null;
-  }
+  if (!user) return null;
 
   const { currentStreak, currentStreakStarted, longestStreak } =
     getGoalStreak(user);
 
-  let percent: number;
-  if (longestStreak === 0) {
-    percent = 1;
-  } else {
-    percent = currentStreak / longestStreak;
-  }
+  const completedPercent = longestStreak > 0 ? (currentStreak / longestStreak) * 100 : 0;
 
-  const progressBarStyle = {
-    height: "12px",
-    width: percent * 100 + "%",
-  };
-
-  const streakStartString = currentStreakStarted?.toLocaleString(undefined, {
+  const streakStartString = currentStreakStarted?.toLocaleDateString(undefined, {
     weekday: "long",
     month: "long",
     day: "numeric",
   });
 
   return (
-    <div className={styles.roundedShadowBox}>
-      <p>Daily Goals Completed</p>
-      <div className={styles.container}>
-        <div className={styles.panel}>
-          <p>
-            <span
-              className={`${styles.circleIndicator} ${styles.mainColor}`}
-            ></span>
-            Current Streak
-          </p>
-          <p className={styles.largeFont}>{currentStreak}</p>
+    <div className={styles.streakCardContainer}>
+      {/* Header */}
+      <h2 className={styles.cardTitle}>Daily Goals</h2>
+
+      {/* Stats */}
+      <div className={styles.streakStats}>
+        <div className={styles.statItem}>
+          <div className={styles.statIcon}>
+            <span className={`${styles.circleIndicator} ${styles.mainColor}`}></span>
+          </div>
+          <div className={styles.statNumber}>{currentStreak}</div>
+          <div className={styles.statLabel}>Current Streak</div>
         </div>
-        <div className={styles.panel}>
-          <p>
-            <span
-              className={`${styles.circleIndicator} ${styles.otherColor}`}
-            ></span>
-            Longest Streak
-          </p>
-          <p className={styles.largeFont}>{longestStreak}</p>
+        <div className={styles.statItem}>
+          <div className={styles.statIcon}>
+            <span className={`${styles.circleIndicator} ${styles.otherColor}`}></span>
+          </div>
+          <div className={styles.statNumber}>{longestStreak}</div>
+          <div className={styles.statLabel}>Longest Streak</div>
         </div>
       </div>
 
+      {/* Progress Bar */}
       <div className={styles.progressBarOuter}>
-        <div className={styles.progressBarInner} style={progressBarStyle}></div>
+        <div
+          className={styles.progressBarInner}
+          style={{ width: `${completedPercent}%` }}
+        ></div>
       </div>
 
+      {/* Start Date */}
       {streakStartString && (
-        <p>
-          Start Date <strong>{streakStartString}</strong>
+        <p className={styles.goalText}>
+          Started <strong>{streakStartString}</strong>
         </p>
       )}
     </div>

@@ -1,50 +1,410 @@
-/* I can't do css */
-.roundedShadowBox {
-  background-color: #f0f0f0;
-  padding: 20px;
-  width: fit-content;
-  white-space: nowrap;
-  border-radius: 15px;
-  box-shadow: 5px 0px 10px rgba(0, 0, 0, 0.3);
-  text-align: start;
+/* =========================
+   Container & Layout
+========================= */
+
+.goalTrackerContainer {
+  min-height: auto;               /* let height fit content */
+  background-color: #f9fafb;
+  padding: 2rem;
+  display: flex;
+  justify-content: flex-start;    /* align to left */
+  align-items: flex-start;        /* align top of page */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Section / Card */
+.goalTrackerWrapper {
+  width: 28rem;                   /* smaller rectangle width */
+  max-width: 90%;                 /* responsive for small screens */
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid #e5e7eb;     /* optional border */
+  padding: 2rem;
+  box-shadow: none;               /* remove shadow */
+}
+
+/* =========================
+   Card Styles
+========================= */
+.streakCardContainer,
+.goalCardContainer {
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.cardTitle {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardTitleIcon {
+  width: 2rem;
+  height: 2rem;
+  color: #ec4899;
+}
+
+/* =========================
+   Streak Stats (Side by Side)
+========================= */
+.streakStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.statItem {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+  border: 1px solid #fbcfe8;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.statItem:last-child {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border-color: #fecaca;
+}
+
+.statItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #f97316;
+}
+
+.statItem:last-child .statIcon {
+  color: #ef4444;
+}
+
+.statNumber {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #db2777;
+}
+
+.statItem:last-child .statNumber {
+  color: #dc2626;
+}
+
+/* =========================
+   Progress Section
+========================= */
+.progressSection {
+  margin-bottom: 1.5rem;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.progressLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.progressCount {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ec4899;
 }
 
 .progressBarOuter {
-  border-radius: 15px;
+  position: relative;
+  width: 100%;
+  height: 1rem;
+  border-radius: 9999px;
+  background-color: #e5e7eb;
+  overflow: hidden;
 }
 
 .progressBarInner {
-  border-radius: 15px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #ec4899 0%, #ec4899 50%, #ef4444 100%);
+  border-radius: 9999px;
+  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.container {
-  gap: 20px;
+.progressBarShine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================
+   Start Date
+========================= */
+.startDateSection {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  background-color: #f9fafb;
+  border-radius: 0.75rem;
 }
 
-.panel {
+.dateIcon {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  color: #6b7280;
+}
+
+.dateText {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.dateBold {
+  font-weight: 600;
+}
+
+/* =========================
+   Goals List
+========================= */
+.goalsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.goalItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 2px solid #e5e7eb;
+  background-color: #f9fafb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.goalItem:hover {
+  border-color: #fbcfe8;
+  background-color: #fdf2f8;
+}
+
+.goalItem.completed {
+  background-color: #ecfdf5;
+  border-color: #86efac;
+}
+
+.goalContent {
+  display: flex;
+  align-items: center;
   flex: 1;
 }
 
-.circleIndicator {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  border-radius: 50%;
-  vertical-align: middle;
-  margin-right: 0.5em;
+.goalIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 1rem;
+  flex-shrink: 0;
+  color: #9ca3af;
+  transition: color 0.2s ease;
 }
 
-.mainColor,
-.progressBarInner {
-  background-color: crimson;
+.goalItem.completed .goalIcon {
+  color: #22c55e;
 }
 
-.otherColor,
-.progressBarOuter {
-  background-color: lightgray;
+.goalText {
+  font-size: 1.125rem;
+  color: #1f2937;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
-.largeFont {
-  font-size: 32;
+.goalItem.completed .goalText {
+  color: #6b7280;
+  text-decoration: line-through;
+}
+
+.deleteButton {
+  opacity: 0;
+  margin-left: 1rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #f87171;
+  background-color: transparent;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.goalItem:hover .deleteButton {
+  opacity: 1;
+}
+
+.deleteButton:hover {
+  color: #dc2626;
+  background-color: #fee2e2;
+}
+
+/* =========================
+   Empty State
+========================= */
+.emptyState {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.emptyIcon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  padding: 1rem;
+  background-color: #f3f4f6;
+  border-radius: 9999px;
+  color: #9ca3af;
+}
+
+.emptyText {
+  font-size: 1.125rem;
+  color: #6b7280;
+}
+
+/* =========================
+   Add Goal Form
+========================= */
+.goalForm {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.inputWrapper {
+  flex: 1;
+  position: relative;
+}
+
+.goalInput {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  padding-right: 3rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 1rem;
+  font-size: 1rem;
+  color: #1f2937;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.goalInput::placeholder {
+  color: #9ca3af;
+}
+
+.goalInput:focus {
+  border-color: #f9a8d4;
+}
+
+.inputIcon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.addButton {
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #ec4899 0%, #ef4444 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.addButton:hover:not(:disabled) {
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+  transform: scale(1.05);
+}
+
+.addButton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.addButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 768px) {
+  .goalTrackerContainer {
+    padding: 1rem;
+  }
+
+  .streakCardContainer,
+  .goalCardContainer {
+    padding: 1.5rem;
+  }
+
+  .cardTitle {
+    font-size: 1.5rem;
+  }
+
+  .statNumber {
+    font-size: 2rem;
+  }
+
+  .goalText {
+    font-size: 1rem;
+  }
+
+  .addButton {
+    padding: 1rem 1.5rem;
+  }
 }
