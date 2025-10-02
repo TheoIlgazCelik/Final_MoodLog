@@ -1,82 +1,61 @@
+/* Global container */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
 .container {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 1rem 2rem;
-  font-family: Arial, sans-serif;
+  padding: 0 2rem; /* reduced top padding */
+  font-family: 'Inter', sans-serif; /* use Inter globally */
 }
 
-.topBar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.userName {
-  font-weight: 500;
-  color: #333;
-}
-
-.editButton {
-  text-decoration: none;
-  color: #0070f3;
-  font-weight: 500;
-  border: 1px solid #0070f3;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  transition: background 0.2s, color 0.2s;
-}
-
-.editButton:hover {
-  background: #0070f3;
-  color: #fff;
-}
-
-.loginLink {
-  text-decoration: none;
-  color: #0070f3;
-  font-weight: 500;
-}
-
-.loginLink:hover {
-  text-decoration: underline;
-}
-
+/* Navbar spacing */
 .navbar {
-  margin-bottom: 2rem;
-  /* your navbar styles or import your Navbar component here */
+  margin-bottom: 0; /* remove extra space below navbar */
 }
 
+/* Main content alignment */
 .main {
   text-align: center;
 }
 
-.welcomeMessage {
-  font-size: 1.5rem;
-  font-weight: bold;
-  text-align: center;
-  margin: 1rem 0;
-  color: #333;
-}
-
+/* Hero message styling */
 .hero {
   text-align: center;
-  padding: 3rem 1rem;
-  background: linear-gradient(180deg, rgba(0,112,243,0.06), transparent);
-  border-radius: 12px;
-  margin-bottom: 1.5rem;
+  padding: 0.5rem 1rem;
+  margin: 0 auto 1.5rem auto;
+  max-width: 800px;
+  background: transparent;
+  color: #333;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .hero h1 {
-  font-size: 2rem;
+  font-size: 1.6rem;
   margin-bottom: 0.25rem;
-  color: #000000;
+  font-weight: 400; /* removed bold */
+  color: #333;
 }
 
-.tagline {
+.hero p {
+  font-size: 1.1rem;
+  margin: 0 auto;
+  max-width: 650px;
   color: #555;
-  font-size: 1rem;
-  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 1rem 1rem;
+    margin: 0.3rem auto 1rem auto;
+  }
+
+  .hero h1 {
+    font-size: 1.4rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
 }
