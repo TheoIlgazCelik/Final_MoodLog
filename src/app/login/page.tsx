@@ -72,6 +72,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={styles.inputField}
+              required
             />
           </div>
           {!!state?.errors.password && (
@@ -89,7 +90,7 @@ export default function LoginPage() {
       </form>
 
       <p>
-        Don't have an account?
+        Don&apos;t have an account?
         <Link href="/signup">Signup</Link>
       </p>
     </div>

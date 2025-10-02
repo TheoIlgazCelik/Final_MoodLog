@@ -3,6 +3,8 @@
 import React, { useActionState, useState } from "react";
 import styles from "./SignupPage.module.css";
 
+import Link from "next/link";
+
 import { signup } from "@/app/actions/auth";
 
 export default function SignupPage() {
@@ -64,11 +66,12 @@ export default function SignupPage() {
             <input
               id="password"
               name="password"
-              type="text"
+              type="password"
               placeholder="Enter your one time password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={styles.inputField}
+              required
             />
           </div>
           {!!state?.errors.password && (
@@ -84,8 +87,10 @@ export default function SignupPage() {
           Create Account<span className={styles.arrow}>&rarr;</span>
         </button>
       </form>
+
+      <p>
+        Have an account already? <Link href="/login">Login</Link>
+      </p>
     </div>
   );
 }
-
-// {error && <div className={styles.error}>{error}</div>}
