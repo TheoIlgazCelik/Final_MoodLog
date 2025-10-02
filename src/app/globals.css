@@ -1,9 +1,24 @@
+
 :root {
   --background: #ffffff;
   --text-primary: #000000;
   --text-secondary: #4a4a4a;
   --link-color: #0066cc;
   /* Added for better link visibility */
+}
+.welcomeAboveNav {
+  display: flex;        /* puts text and gif in a row */
+  align-items: center;  /* vertically aligns them */
+  gap: 0.5rem;          /* space between username and gif */
+  font-weight: 500;
+  font-size: 1rem;
+  margin: 1rem 2rem;
+}
+
+.welcome-gif {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
 }
 
 @media (prefers-color-scheme: light) {
@@ -49,3 +64,20 @@ a:hover {
     color-scheme: light;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121212;
+    --foreground: #e0e0e0;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --link-color: #3399ff;
+    /* Changed for better visibility in dark mode */
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+
