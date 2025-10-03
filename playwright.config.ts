@@ -9,9 +9,6 @@ import dotenv from "dotenv";
 import path from "path";
 dotenv.config({ path: path.resolve(__dirname, ".env") });
 
-// HACK: Can't think of a better way to use MAILDEV instead of GMAIL
-process.env.USE_MAILDEV = "YES";
-
 /**
  * See https://playwright.dev/docs/test-configuration.
  */

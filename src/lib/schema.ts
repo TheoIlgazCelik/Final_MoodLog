@@ -1,8 +1,6 @@
 import { pgTable } from "drizzle-orm/pg-core";
 import * as t from "drizzle-orm/pg-core";
 
-import { sql } from "drizzle-orm";
-
 export const usersTable = pgTable("users", {
   id: t.serial().notNull().primaryKey(),
   email: t.varchar({ length: 255 }).notNull().unique(),
@@ -19,6 +17,7 @@ export const usersTable = pgTable("users", {
     mode: "date",
   }),
   longestGoalStreak: t.integer("longest_goal_streak").notNull().default(0),
+  password: t.varchar({ length: 255 }).notNull(),
 });
 
 export const hobbiesTable = pgTable("hobbies", {
