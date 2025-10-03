@@ -1,0 +1,17 @@
+.finishSetupPrompt {
+  display: inline;       /* make it behave like text instead of block */
+  margin: 0;             /* remove default margin */
+  padding: 0;            /* optional: remove padding */
+  border: none;          /* optional: remove border */
+  background: none;      /* optional: remove background */
+  color: blue;           /* style the text color like a link */
+  cursor: pointer;       /* show pointer on hover */
+  text-decoration: underline; /* optional: make it look like a link */
+  font: inherit;         /* match surrounding font */
+}
+
+.profileBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
