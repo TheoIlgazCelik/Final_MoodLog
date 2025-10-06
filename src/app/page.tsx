@@ -22,9 +22,10 @@ export default async function HomePage() {
           />
         )}
 
+        {user && <Affirmation />}
         {user && <StreakTracker />}
         {user && <GoalStatus />}
-        {user && <Affirmation />}
+
         {/* Only render MoodCalendar if it is a valid React component, not an async function */}
         {/* {user && <MoodCalendar />} */}
       </main>
