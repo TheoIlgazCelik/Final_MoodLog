@@ -1,0 +1,15 @@
+.quoteContainer {
+  padding: 1.5rem;
+  margin: 1rem 0;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.quote {
+  font-size: 1.1rem;
+  color: #2c3e50;
+  font-style: italic;
+  margin: 0;
+  text-align: center;
+}
