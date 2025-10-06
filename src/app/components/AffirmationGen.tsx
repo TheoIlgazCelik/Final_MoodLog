@@ -38,12 +38,13 @@ export default function AffirmationGen() {
     fetchQuote();
   }, []); // Empty dependency array means this runs once on component mount
 
-  return (
+   return (
     <div className={styles.quoteContainer}>
+      <div className={styles.header}>Daily Reminder</div>
       {loading ? (
-        <p>Loading daily quote...</p>
+        <p className={styles.quote}>Loading your daily inspiration...</p>
       ) : (
-        <blockquote className={styles.quote}>{quote}</blockquote>
+        <p className={styles.quote}>{quote}</p>
       )}
     </div>
   );
