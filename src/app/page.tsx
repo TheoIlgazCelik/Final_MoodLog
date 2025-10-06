@@ -6,6 +6,7 @@ import StreakTracker from '@/app/components/StreakTracker';
 import { getUser } from '@/lib/dal';
 import styles from './HomePage.module.css';
 import HeroMessage from './HeroMessage';
+import Affirmation from './components/AffirmationGen';
 
 export default async function HomePage() {
   const user = await getUser();
@@ -23,6 +24,7 @@ export default async function HomePage() {
 
         {user && <StreakTracker />}
         {user && <GoalStatus />}
+        {user && <Affirmation />}
         {/* Only render MoodCalendar if it is a valid React component, not an async function */}
         {/* {user && <MoodCalendar />} */}
       </main>
