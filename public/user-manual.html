@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Help & User Guide - Mood Journal</title>
   <link rel="stylesheet" href="help.css">
 </head>
+
 <body>
   <h1>Help & User Guide</h1>
-  <p>Welcome to <strong>MoodLog</strong>! This app helps you track your mental wellbeing and chat with an AI companion. 
-  Please note: this is <strong>not a substitute for professional therapy</strong>.</p>
+  <p>Welcome to <strong>MoodLog</strong>! This app helps you track your mental wellbeing and chat with an AI companion.
+    Please note: this is <strong>not a substitute for professional therapy</strong>.</p>
 
   <h2>Getting Started</h2>
   <ul>
@@ -23,16 +25,169 @@
 
   <div class="notice">
     <h2>Important Notice</h2>
-    <p>The AI is here to support you, but it is <strong>not a licensed therapist</strong>. 
-    If you need professional help, please reach out to a healthcare provider.</p>
+    <p>The AI is here to support you, but it is <strong>not a licensed therapist</strong>.
+      If you need professional help, please reach out to a healthcare provider.</p>
   </div>
 
   <div class="crisis">
     <h2>Crisis Resources</h2>
-    <p><strong>If you are in immediate danger or feeling like you may harm yourself, 
-    please call your local emergency number.</strong></p>
+    <p><strong>If you are in immediate danger or feeling like you may harm yourself,
+        please call your local emergency number.</strong></p>
     <p>
       New Zealand: Free call/text <strong>1737</strong> to talk to a trained counselor.<br>
       Lifeline: <strong>0800 543 354</strong><br>
     </p>
   </div>
+
+  <!-- Home / Dashboard -->
+<section id="home-dashboard" class="manual-section">
+  <h2>Home / Dashboard</h2>
+
+  <h3>Purpose</h3>
+  <p>A quick, friendly landing page that welcomes users, shows a daily reminder, and summarizes daily goals and streaks.</p>
+
+  <h3>How to use (quick steps)</h3>
+  <ol>
+    <li>Use the top navigation to jump to another section.</li>
+    <li>Read the daily reminder for a short motivational prompt.</li>
+    <li>Add a goal in <strong>Today's Goals</strong> by typing into the input and pressing <strong>Add Goal</strong>.</li>
+    <li>Open the profile menu (⋮) to edit your display name or log out.</li>
+  </ol>
+
+  <aside>
+    <h4>Tips</h4>
+    <ul>
+      <li>The streak cards update when you log a mood or complete daily goals.</li>
+      <li>Keep daily goals short and actionable (one sentence).</li>
+    </ul>
+  </aside>
+
+<!-- Relax Your Body -->
+<section id="relax-your-body" class="manual-section">
+  <h2>Relax Your Body</h2>
+
+  <h3>Purpose</h3>
+  <p>A library of short video exercises (breathing, calming, yoga, guided meditations, quick breaks) to help users physically relax.</p>
+
+  <h3>How to use (steps)</h3>
+  <ol>
+    <li>Type keywords (e.g., “breath”) in the search bar to narrow videos.</li>
+    <li>Use the left/right arrows to scroll a category’s cards.</li>
+    <li>Click play inside a card’s embedded player to start the video.</li>
+    <li>Use category headings to switch between Breathing, Yoga, Guided Meditations, etc.</li>
+  </ol>
+
+  <aside>
+    <h4>Tips</h4>
+    <ul>
+      <li>Try a 5-minute “Quick Break” when you need an immediate reset.</li>
+      <li>Favor guided meditations at bedtime or after a stressful meeting.</li>
+    </ul>
+  </aside>
+
+</section>
+
+<!-- Journal -->
+<section id="journal" class="manual-section">
+  <h2>Journal (MoodLog Journal)</h2>
+
+  <h3>Purpose</h3>
+  <p>A private rich-text journal for reflection. Create, save, load, edit and delete entries.</p>
+
+  <h3>How to use (steps)</h3>
+  <ol>
+    <li>Click <strong>New Entry</strong> to start a fresh note.</li>
+    <li>Fill the <strong>Title</strong> and write in the rich-text editor.</li>
+    <li>Click <strong>Save</strong> to create or update the entry.</li>
+    <li>Click an existing entry in the sidebar to load it for editing.</li>
+    <li>Use the trash icon to delete an entry (confirmation appears).</li>
+  </ol>
+
+  <aside>
+    <h4>Tips</h4>
+    <ul>
+      <li>Save frequently; automatic saves aren’t shown in this UI (explicit Save is required).</li>
+      <li>Use the editor to paste reflective prompts or coping plans you can reuse.</li>
+    </ul>
+  </aside>
+
+</section>
+
+<!-- Calming Sounds -->
+<section id="calming-sounds" class="manual-section">
+  <h2>Calming Sounds</h2>
+
+  <h3>Purpose</h3>
+  <p>Collections of ambient and relaxing audio (nature, ambient, instrumentals, ASMR) with play/pause/volume controls and single-player behavior.</p>
+
+  <h3>How to use (steps)</h3>
+  <ol>
+    <li>Enter a search term to find a specific sound.</li>
+    <li>Click <strong>Play</strong> on a track card to start audio — any other playing track will pause automatically.</li>
+    <li>Adjust the <strong>Volume</strong> slider or press <strong>Mute</strong>/<strong>Unmute</strong> as needed.</li>
+    <li>Use arrow buttons to scroll through tracks in a category.</li>
+  </ol>
+
+  <aside>
+    <h4>Tips</h4>
+    <ul>
+      <li>Start with a mid-range volume (30–50) for background listening while working or winding down.</li>
+      <li>Use binaural/meditation tracks for focused meditation sessions with headphones.</li>
+    </ul>
+  </aside>
+
+</section>
+
+<!-- Mood Log -->
+<section id="mood-log" class="manual-section">
+  <h2>Mood Log</h2>
+
+  <h3>Purpose</h3>
+  <p>A simple daily mood tracker to quickly record how the user feels.</p>
+
+  <h3>How to use (steps)</h3>
+  <ol>
+    <li>Choose your mood from the dropdown.</li>
+    <li>Optionally add a short note.</li>
+    <li>Click <strong>Log Mood</strong> to record today’s mood.</li>
+  </ol>
+
+  <aside>
+    <h4>Tips</h4>
+    <ul>
+      <li>Use brief notes (1–2 sentences) to capture triggers or wins.</li>
+      <li>Consistent daily logging builds better streak & insight trends.</li>
+    </ul>
+  </aside>
+
+</section>
+
+<!-- AI Buddy / Therapy Companion -->
+<section id="ai-buddy" class="manual-section">
+  <h2>AI Buddy (AI Therapy Companion)</h2>
+
+  <h3>Purpose</h3>
+  <p>A conversational AI interface for supportive, reflective dialogues (NOT a replacement for professional therapy).</p>
+
+  <h3>How to use (steps)</h3>
+  <ol>
+    <li>Click into the input box and type a question, feeling, or reflection.</li>
+    <li>Press <strong>Enter</strong> or click the Send arrow to send the message.</li>
+    <li>Read the assistant’s reply — follow prompts or ask for a specific technique.</li>
+    <li>Use the top profile menu to return to other parts of the app.</li>
+  </ol>
+
+  <aside>
+    <h4>Tips & safety notes</h4>
+    <ul>
+      <li>Include a short context sentence (e.g., “I’m feeling anxious because…”) to get more targeted support.</li>
+      <li>The AI is for support and reflection only. If you are in crisis, use local emergency resources (see the Help & User Guide notice).</li>
+    </ul>
+  </aside>
+
+</section>
+
+
+</body>
+
+</html>
