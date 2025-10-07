@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import React, { useActionState, useState } from "react";
 import { updateDetails } from "@/app/details/actions";
 import styles from "./ProfilePage.module.css";
 import Image from 'next/image';
@@ -56,6 +56,8 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
     setHobbies((prev) => prev.filter((_, i) => i !== index));
   };
 
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <form action={updateDetailsAction}>
       <h1 className={styles.profileHeader}>Edit Profile</h1>
@@ -98,18 +100,23 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
           Password
         </label>
         <div className={styles.inputWrapper}>
-          <span className={styles.icon}>
-            <svg width="20" height="20" fill="none">
-              <path
-                d="M5 8V6a5 5 0 0 1 10 0v2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zm2-2a3 3 0 0 1 6 0v2H7V6zm-2 4v6h10v-6H5zm5 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"
-                fill="#888"
+          <div className={styles.eyeIcon}>
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              <Image
+                src={showPassword ? "eye-closed-icon.svg" : "/eye-icon.svg"}
+                alt="toggle show password"
+                width={20}
+                height={20}
               />
-            </svg>
-          </span>
+            </button>
+          </div>
           <input
             id="password"
             name="password"
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
