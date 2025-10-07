@@ -10,6 +10,8 @@ import { eq } from "drizzle-orm";
 import db from "@/lib/db";
 import { usersTable, hobbiesTable } from "@/lib/schema";
 
+import * as argon2 from "argon2";
+
 export async function updateDetails(
   state: UpdateDetailsState,
   form: FormData,
@@ -21,6 +23,7 @@ export async function updateDetails(
     firstName: form.get("firstName"),
     lastName: form.get("lastName"),
     hobbies: form.getAll("hobbies[]").map((h) => h || null),
+    password: form.get("password"),
   });
 
   if (!result.success) {
@@ -37,12 +40,21 @@ async function updateUserDetails(
   user: typeof usersTable.$inferSelect,
   details: Details,
 ) {
+  //create object containing insertion data
+  const updateData: Partial<typeof usersTable.$inferInsert> = {
+    firstName: details.firstName,
+    lastName: details.lastName,
+  }
+
+  //conditionally add password to insertion data if password is being updated
+  const password = details.password
+  if(password && password.trim() !== ""){
+    updateData.password = await argon2.hash(password);
+  }
+
   await db
     .update(usersTable)
-    .set({
-      firstName: details.firstName,
-      lastName: details.lastName,
-    })
+    .set(updateData)
     .where(eq(usersTable.id, user.id));
 
   if (details.hobbies) {
@@ -80,6 +92,24 @@ const DetailsSchema = z.object({
   firstName: z.string().min(1, ""),
   lastName: z.string().min(1, ""),
   hobbies: z.array(z.string().nullable()).max(5).optional(),
+  password: z
+    .string()
+    .min(8, { message: "password must be at least 8 characters" })
+    .max(100, { message: "password cannot exceed 100 characters" })
+    .refine((p) => /[A-Z]/.test(p), {
+      message: "password must contain at least 1 uppercase letter",
+    })
+    .refine((p) => /[a-z]/.test(p), {
+      message: "password must contain at least 1 lowercase letter",
+    })
+    .refine((p) => /[0-9]/.test(p), {
+      message: "password must contain at least one digit",
+    })
+    .refine((p) => /[!@#$%^&*]/.test(p), {
+      message: "password must contain at least 1 special character",
+    })
+    .optional()         //make password optional when updating
+    .or(z.literal("")), //allows no change when ""
 });
 
 type Details = z.infer<typeof DetailsSchema>;

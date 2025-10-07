@@ -9,6 +9,7 @@ interface User {
   firstName: string | null;
   lastName: string | null;
   email: string | null;
+  password: string | null;
 }
 
 interface Hobbies {
@@ -24,14 +25,16 @@ interface ClientComponentProps {
   hobbies: Hobbies | null | undefined;
 }
 
-function EditProfileForm({ user, firstName, lastName, setFirstName, setLastName, hobbies, setHobbies }: {
+function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbies, setHobbies, password, setPassword }: {
   user: User | null | undefined;
   firstName: string;
   lastName: string;
   setFirstName: React.Dispatch<React.SetStateAction<string>>;
   setLastName: React.Dispatch<React.SetStateAction<string>>;
   hobbies: string[];
-  setHobbies: React.Dispatch<React.SetStateAction<string[]>>
+  setHobbies: React.Dispatch<React.SetStateAction<string[]>>;
+  password: string;
+  setPassword: React.Dispatch<React.SetStateAction<string>>;
 }) {
   const [state, updateDetailsAction] = useActionState(updateDetails, null);
 
@@ -89,6 +92,39 @@ function EditProfileForm({ user, firstName, lastName, setFirstName, setLastName,
           ))}
         </ul>
       )}
+
+      <div className={styles.inputGroup}>
+        <label htmlFor="password" className={styles.label}>
+          Password
+        </label>
+        <div className={styles.inputWrapper}>
+          <span className={styles.icon}>
+            <svg width="20" height="20" fill="none">
+              <path
+                d="M5 8V6a5 5 0 0 1 10 0v2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zm2-2a3 3 0 0 1 6 0v2H7V6zm-2 4v6h10v-6H5zm5 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"
+                fill="#888"
+              />
+            </svg>
+          </span>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className={styles.inputField}
+            required
+          />
+        </div>
+        {!!state?.errors.password && (
+          <ul className={styles.error}>
+            {state.errors.password.map((err, idx) => (
+              <li key={idx}>{err}</li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <p className={styles.detailName}>Hobbies</p>
       {hobbies.map((hobby, index) => (
@@ -168,11 +204,12 @@ export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
   const [editing, setEditing] = useState(false);
   const [firstName, setFirstName] = useState(user?.firstName ?? "");
   const [lastName, setLastName] = useState(user?.lastName ?? "");
+  const [password, setPassword] = useState(user?.password ?? "");
 
   const [hobbiesState, setHobbiesState] = useState<string[]>(
     hobbies
       ? Object.entries(hobbies)
-        .filter(([key]) => key.startsWith("hobby")) // only keys "hobby1..5"
+        .filter(([key]) => key.startsWith("hobby"))
         .map(([_, value]) => value)
         .filter((h): h is string => !!h)
       : []
@@ -190,7 +227,7 @@ export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
         )}
       </div>
       {editing ? (
-        <EditProfileForm user={user} firstName={firstName} lastName={lastName} setFirstName={setFirstName} setLastName={setLastName} hobbies={hobbiesState} setHobbies={setHobbiesState}/>
+        <EditProfileForm user={user} firstName={firstName} lastName={lastName} setFirstName={setFirstName} setLastName={setLastName} hobbies={hobbiesState} setHobbies={setHobbiesState} password={password} setPassword={setPassword}/>
       ) : (
         <ViewProfileForm user={user} firstName={firstName} lastName={lastName} hobbies={hobbiesState} setEditing={setEditing}/>
       )}
