@@ -25,7 +25,7 @@ interface ClientComponentProps {
   hobbies: Hobbies | null | undefined;
 }
 
-function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbies, setHobbies, password, setPassword }: {
+function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbies, setHobbies, newPassword, setPassword, verifyOldPassword }: {
   user: User | null | undefined;
   firstName: string;
   lastName: string;
@@ -33,8 +33,10 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
   setLastName: React.Dispatch<React.SetStateAction<string>>;
   hobbies: string[];
   setHobbies: React.Dispatch<React.SetStateAction<string[]>>;
-  password: string;
+  newPassword: string;
   setPassword: React.Dispatch<React.SetStateAction<string>>;
+  oldPassword: string;
+  verifyOldPassword: React.Dispatch<React.SetStateAction<string>>;
 }) {
   const [state, updateDetailsAction] = useActionState(updateDetails, null);
 
@@ -57,6 +59,7 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
   };
 
   const [showPassword, setShowPassword] = useState(false);
+  const [changePassword, setChangePassword] = useState(false);
 
   return (
     <form action={updateDetailsAction}>
@@ -95,44 +98,6 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
         </ul>
       )}
 
-      <div className={styles.inputGroup}>
-        <label htmlFor="password" className={styles.label}>
-          Password
-        </label>
-        <div className={styles.inputWrapper}>
-          <div className={styles.eyeIcon}>
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              <Image
-                src={showPassword ? "eye-closed-icon.svg" : "/eye-icon.svg"}
-                alt="toggle show password"
-                width={20}
-                height={20}
-              />
-            </button>
-          </div>
-          <input
-            id="password"
-            name="password"
-            type={showPassword ? "text" : "password"}
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={styles.inputField}
-            required
-          />
-        </div>
-        {!!state?.errors.password && (
-          <ul className={styles.error}>
-            {state.errors.password.map((err, idx) => (
-              <li key={idx}>{err}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-
       <p className={styles.detailName}>Hobbies</p>
       {hobbies.map((hobby, index) => (
         <div key={index}>
@@ -161,6 +126,57 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
         </button>
       )}
 
+      <p className={styles.changePasswordP} onClick={() => setChangePassword(prev => !prev)}>Change Password</p>
+      {changePassword && (
+        <div className={styles.changePasswordWrapper}>
+          <label className={styles.detailName} htmlFor="oldPassword">Enter Old Password</label>
+          <input
+            id="oldPassword"
+            name="oldPassword"
+            type={showPassword ? "text" : "password"}
+            onChange={(e) => verifyOldPassword(e.target.value)}
+          />
+          {!!state?.errors.oldPassword && (
+            <ul className={styles.error}>
+              {state.errors.oldPassword.map((err, idx) => (
+                <li key={idx}>{err}</li>
+              ))}
+            </ul>
+          )}
+          <label className={styles.detailName} htmlFor="newPassword">Enter New Password</label>
+          <div className={styles.newPasswordWrapper}>
+            <div className={styles.eyeIcon}>
+              <button
+                className={styles.showPasswordButton}
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                <Image
+                  src={showPassword ? "eye-closed-icon.svg" : "/eye-icon.svg"}
+                  alt="toggle show password"
+                  width={20}
+                  height={20}
+                />
+              </button>
+            </div>
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              onChange={(e) => setPassword(e.target.value)}
+              className={styles.inputField}
+              required
+            />
+          </div>
+          {!!state?.errors.password && (
+            <ul className={styles.error}>
+              {state.errors.password.map((err, idx) => (
+                <li key={idx}>{err}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       <button type="submit">Save</button>
     </form>
   );
@@ -211,7 +227,8 @@ export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
   const [editing, setEditing] = useState(false);
   const [firstName, setFirstName] = useState(user?.firstName ?? "");
   const [lastName, setLastName] = useState(user?.lastName ?? "");
-  const [password, setPassword] = useState(user?.password ?? "");
+  const [newPassword, setPassword] = useState(user?.password ?? "");
+  const [oldPassword, verifyOldPassword] = useState(user?.password ?? "");
 
   const [hobbiesState, setHobbiesState] = useState<string[]>(
     hobbies
@@ -234,7 +251,7 @@ export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
         )}
       </div>
       {editing ? (
-        <EditProfileForm user={user} firstName={firstName} lastName={lastName} setFirstName={setFirstName} setLastName={setLastName} hobbies={hobbiesState} setHobbies={setHobbiesState} password={password} setPassword={setPassword}/>
+        <EditProfileForm user={user} firstName={firstName} lastName={lastName} setFirstName={setFirstName} setLastName={setLastName} hobbies={hobbiesState} setHobbies={setHobbiesState} newPassword={newPassword} setPassword={setPassword} oldPassword={oldPassword} verifyOldPassword={verifyOldPassword}/>
       ) : (
         <ViewProfileForm user={user} firstName={firstName} lastName={lastName} hobbies={hobbiesState} setEditing={setEditing}/>
       )}

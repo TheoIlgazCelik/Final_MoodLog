@@ -24,13 +24,17 @@ export async function updateDetails(
     lastName: form.get("lastName"),
     hobbies: form.getAll("hobbies[]").map((h) => h || null),
     password: form.get("password"),
+    oldPassword: form.get("oldPassword"),
   });
 
   if (!result.success) {
     return { errors: z.flattenError(result.error).fieldErrors };
   }
 
-  await updateUserDetails(user, result.data);
+  const updateResult = await updateUserDetails(user, result.data);
+  if(updateResult?.errors) {
+    return updateResult;
+  }
 
   // redirect("/");
   return null;
@@ -46,10 +50,21 @@ async function updateUserDetails(
     lastName: details.lastName,
   }
 
-  //conditionally add password to insertion data if password is being updated
+  //conditionally add password to insertion data if password is being updated, and if it matches the 
   const password = details.password
+  const oldPassword = details.oldPassword;
+  if(password && password.trim() !== "" && oldPassword && oldPassword.trim() !== ""){
+    if(await argon2.verify(user.password, oldPassword)){ //verify old password matches current before updating new password
+      updateData.password = await argon2.hash(password);
+    }else{
+      return { errors: { oldPassword: ["Old password is incorrect"] } };
+    }
+  }
+
   if(password && password.trim() !== ""){
-    updateData.password = await argon2.hash(password);
+    if(!oldPassword || oldPassword.trim() == ""){
+      return { errors: {oldPassword: ["Enter old password to update password"] } };
+    }
   }
 
   await db
@@ -110,6 +125,7 @@ const DetailsSchema = z.object({
     })
     .optional()         //make password optional when updating
     .or(z.literal("")), //allows no change when ""
+  oldPassword: z.string().min(1, "").optional(),
 });
 
 type Details = z.infer<typeof DetailsSchema>;
