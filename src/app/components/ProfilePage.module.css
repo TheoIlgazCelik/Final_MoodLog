@@ -10,6 +10,12 @@
   transition: all 0.2s ease-in-out;
 }
 
+.changePasswordWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+}
+
 /* Header */
 .profileHeader {
   font-size: 1.8rem;
@@ -26,12 +32,24 @@
   margin-top: 15px;
   margin-bottom: 6px;
   font-weight: 500;
-  font-size: 0.95rem;
   color: #444;
 }
 
-.profileBox input[type="text"],
-.profileBox input[type="password"] {
+.changePasswordP {
+  display: block;
+  margin-top: 30px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: blue;
+  border-top: 1px solid #ccc;
+  padding-top: 25px;
+}
+
+.changePasswordP:hover {
+  cursor: pointer;
+}
+
+.detailInput {
   width: 100%;
   padding: 10px 12px;
   font-size: 0.95rem;
@@ -41,8 +59,7 @@
   transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
-.profileBox input[type="text"]:focus,
-.profileBox input[type="password"]:focus {
+.detailInput:focus {
   border-color: #0070f3;
   box-shadow: 0 0 0 2px rgba(0, 112, 243, 0.15);
 }
@@ -98,6 +115,14 @@
   padding-right: 40px;
 }
 
+/* Hobby input spacing */
+.passwordInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .eyeIcon {
   position: absolute;
   top: 50%;
@@ -133,7 +158,7 @@
 }
 
 /* Hobby input spacing */
-.profileBox form > div {
+.hobbyInput {
   display: flex;
   align-items: center;
   gap: 8px;

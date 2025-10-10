@@ -58,7 +58,8 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
     setHobbies((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const [showPassword, setShowPassword] = useState(false);
+  const [showOldPassword, setShowOldPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [changePassword, setChangePassword] = useState(false);
 
   return (
@@ -66,6 +67,7 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
       <h1 className={styles.profileHeader}>Edit Profile</h1>
       <label className={styles.detailName} htmlFor="firstName">First Name</label>
       <input
+        className={styles.detailInput}
         id="firstName"
         name="firstName"
         type="text"
@@ -83,6 +85,7 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
 
       <label className={styles.detailName} htmlFor="lastName">Last Name</label>
       <input
+        className={styles.detailInput}
         id="lastName"
         name="lastName"
         type="text"
@@ -100,8 +103,9 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
 
       <p className={styles.detailName}>Hobbies</p>
       {hobbies.map((hobby, index) => (
-        <div key={index}>
+        <div key={index} className={styles.hobbyInput}>
           <input
+            className={styles.detailInput}
             type="text"
             name="hobbies[]"
             value={hobby}
@@ -126,16 +130,27 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
         </button>
       )}
 
-      <p className={styles.changePasswordP} onClick={() => setChangePassword(prev => !prev)}>Change Password</p>
+      <p className={styles.changePasswordP} onClick={() => setChangePassword(prev => !prev)}>{!changePassword ? "Change Password" : "Cancel"}</p>
       {changePassword && (
         <div className={styles.changePasswordWrapper}>
           <label className={styles.detailName} htmlFor="oldPassword">Enter Old Password</label>
-          <input
-            id="oldPassword"
-            name="oldPassword"
-            type={showPassword ? "text" : "password"}
-            onChange={(e) => verifyOldPassword(e.target.value)}
-          />
+          <div className={styles.passwordInputWrapper}>
+            <input
+              className={styles.detailInput}
+              id="oldPassword"
+              name="oldPassword"
+              type={showOldPassword ? "text" : "password"}
+              onChange={(e) => verifyOldPassword(e.target.value)}
+            />
+            <Image
+              src={showOldPassword ? "eye-closed-icon.svg" : "/eye-icon.svg"}
+              alt="toggle show password"
+              width={20}
+              height={20}
+              onClick={() => setShowOldPassword(prev => !prev)}
+            />
+          </div>
+          
           {!!state?.errors.oldPassword && (
             <ul className={styles.error}>
               {state.errors.oldPassword.map((err, idx) => (
@@ -144,30 +159,24 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
             </ul>
           )}
           <label className={styles.detailName} htmlFor="newPassword">Enter New Password</label>
-          <div className={styles.newPasswordWrapper}>
-            <div className={styles.eyeIcon}>
-              <button
-                className={styles.showPasswordButton}
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                <Image
-                  src={showPassword ? "eye-closed-icon.svg" : "/eye-icon.svg"}
-                  alt="toggle show password"
-                  width={20}
-                  height={20}
-                />
-              </button>
-            </div>
+          <div className={styles.passwordInputWrapper}>
             <input
+              className={styles.detailInput}
               id="password"
               name="password"
-              type={showPassword ? "text" : "password"}
+              type={showNewPassword ? "text" : "password"}
               onChange={(e) => setPassword(e.target.value)}
-              className={styles.inputField}
               required
             />
+            <Image
+              src={showNewPassword ? "eye-closed-icon.svg" : "/eye-icon.svg"}
+              alt="toggle show password"
+              width={20}
+              height={20}
+              onClick={() => setShowNewPassword(prev => !prev)}
+            />
           </div>
+          
           {!!state?.errors.password && (
             <ul className={styles.error}>
               {state.errors.password.map((err, idx) => (

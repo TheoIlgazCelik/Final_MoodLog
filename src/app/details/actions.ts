@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import { getUser } from "@/lib/dal";
 
-import { eq } from "drizzle-orm";
+import { ConsoleLogWriter, eq } from "drizzle-orm";
 import db from "@/lib/db";
 import { usersTable, hobbiesTable } from "@/lib/schema";
 
@@ -20,19 +20,21 @@ export async function updateDetails(
   if (!user) redirect("/login");
 
   const result = DetailsSchema.safeParse({
-    firstName: form.get("firstName"),
-    lastName: form.get("lastName"),
+    firstName: form.get("firstName") ?? "",
+    lastName: form.get("lastName") ?? "",
     hobbies: form.getAll("hobbies[]").map((h) => h || null),
-    password: form.get("password"),
-    oldPassword: form.get("oldPassword"),
+    password: form.get("password") ?? "",
+    oldPassword: form.get("oldPassword") ?? "",
   });
 
   if (!result.success) {
+    console.log("error here1")
     return { errors: z.flattenError(result.error).fieldErrors };
   }
 
   const updateResult = await updateUserDetails(user, result.data);
   if(updateResult?.errors) {
+    console.log("error here")
     return updateResult;
   }
 
@@ -125,7 +127,7 @@ const DetailsSchema = z.object({
     })
     .optional()         //make password optional when updating
     .or(z.literal("")), //allows no change when ""
-  oldPassword: z.string().min(1, "").optional(),
+  oldPassword: z.string().optional().or(z.literal("")),
 });
 
 type Details = z.infer<typeof DetailsSchema>;
