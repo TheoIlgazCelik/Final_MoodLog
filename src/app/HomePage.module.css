@@ -1,26 +1,22 @@
 /* Global container */
+/*css for homepage"*/
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
 /* Main layout container */
-.main-layout {
+.mainLayout {
   display: flex;
-  flex-direction: row;          /* place children side by side */
-  align-items: flex-start;      /* align top edges */
-  gap: 2rem;                    /* spacing between streak and hero */
-  padding: 2rem;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 2rem;
 }
 
-/* Streak tracker (left) */
-.streak-container {
-  flex: 0 0 400px;              /* fixed width for streak tracker */
+.streakContainer {
+  flex: 0 0 400px;  /* fixed width for streak section */
 }
 
-/* Hero message (center) */
-.hero-container {
-  flex: 1;                      /* take remaining space */
-  display: flex;
-  justify-content: center;      /* center hero horizontally */
-  align-items: flex-start;      /* align to top */
+.heroContainer {
+  flex: 1;          /* take remaining horizontal space */
 }
 
 
@@ -73,5 +69,22 @@
 
   .hero p {
     font-size: 1rem;
+  }
+}
+.goalTrackerWrapper {
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  gap: 1.5rem;           /* spacing between cards */
+  width: 28rem;          /* fixed width */
+  position: sticky;      /* stays visible on scroll */
+  top: 2rem;             /* spacing from top */
+  align-self: flex-start; /* top-left alignment */
+}
+
+/* Optional responsive tweak */
+@media (max-width: 768px) {
+  .goalTrackerWrapper {
+    width: 90%;
+    align-self: center;
   }
 }
