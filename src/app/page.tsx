@@ -35,11 +35,12 @@ export default async function HomePage() {
 
           <div className={styles.todoWrapper}>
             <ToDoList />
+             {/* Mood Calendar below everything */}
+        <MoodCalendar />
           </div>
         </div>
 
-        {/* Mood Calendar below everything */}
-        <MoodCalendar />
+       
       </main>
     </div>
   );
