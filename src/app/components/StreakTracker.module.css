@@ -1,26 +1,20 @@
 /* =========================
    Container & Layout
 ========================= */
-
 .goalTrackerContainer {
-  min-height: auto;               /* let height fit content */
-  background-color: #f9fafb;
-  padding: 2rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 2rem auto;
   display: flex;
-  justify-content: flex-start;    /* align to left */
-  align-items: flex-start;        /* align top of page */
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  flex-direction: column;
+  gap: 2rem;
+  font-family: 'Inter', sans-serif;
 }
 
-/* Section / Card */
 .goalTrackerWrapper {
-  width: 28rem;                   /* smaller rectangle width */
-  max-width: 90%;                 /* responsive for small screens */
-  background-color: #ffffff;
-  border-radius: 1.5rem;
-  border: 1px solid #e5e7eb;     /* optional border */
-  padding: 2rem;
-  box-shadow: none;               /* remove shadow */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 /* =========================
@@ -28,64 +22,56 @@
 ========================= */
 .streakCardContainer,
 .goalCardContainer {
-  background-color: #ffffff;
-  border-radius: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e5e7eb;
-  padding: 2rem;
-  margin-bottom: 1.5rem;
-  transition: all 0.2s ease;
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.streakCardContainer:hover,
+.goalCardContainer:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
 }
 
 .cardTitle {
-  font-size: 1.875rem;
+  font-size: 1.75rem;
   font-weight: 700;
   color: #1f2937;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-}
-
-.cardTitleIcon {
-  width: 2rem;
-  height: 2rem;
-  color: #ec4899;
+  align-items: center;
 }
 
 /* =========================
-   Streak Stats (Side by Side)
+   Streak Stats
 ========================= */
 .streakStats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .statItem {
-  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-  border: 1px solid #fbcfe8;
-  border-radius: 1rem;
-  padding: 1.25rem;
-  transition: all 0.2s ease;
-}
-
-.statItem:last-child {
-  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-  border-color: #fecaca;
+  flex: 1;
+  background: linear-gradient(135deg,#fdf2f8,#fce7f3);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s ease;
 }
 
 .statItem:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.statHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
+.statNumber {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #db2777;
+  margin-bottom: 0.25rem;
 }
 
 .statLabel {
@@ -93,131 +79,39 @@
   font-weight: 500;
   color: #4b5563;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.statIcon {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: #f97316;
-}
-
-.statItem:last-child .statIcon {
-  color: #ef4444;
-}
-
-.statNumber {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: #db2777;
-}
-
-.statItem:last-child .statNumber {
-  color: #dc2626;
 }
 
 /* =========================
-   Progress Section
+   Progress Bar
 ========================= */
-.progressSection {
-  margin-bottom: 1.5rem;
-}
-
-.progressHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.progressBarOuter {
+  width: 100%;
+  height: 0.75rem;
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
   margin-bottom: 0.75rem;
 }
 
-.progressLabel {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #374151;
-}
-
-.progressCount {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #ec4899;
-}
-
-.progressBarOuter {
-  position: relative;
-  width: 100%;
-  height: 1rem;
-  border-radius: 9999px;
-  background-color: #e5e7eb;
-  overflow: hidden;
-}
-
 .progressBarInner {
-  position: absolute;
-  top: 0;
-  left: 0;
   height: 100%;
-  background: linear-gradient(90deg, #ec4899 0%, #ec4899 50%, #ef4444 100%);
+  background: linear-gradient(90deg, #ec4899 0%, #ef4444 100%);
   border-radius: 9999px;
-  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.progressBarShine {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  background-color: rgba(255, 255, 255, 0.3);
-  border-radius: 9999px;
-  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* =========================
-   Start Date
-========================= */
-.startDateSection {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1rem;
-  background-color: #f9fafb;
-  border-radius: 0.75rem;
-}
-
-.dateIcon {
-  width: 1rem;
-  height: 1rem;
-  margin-right: 0.5rem;
-  color: #6b7280;
-}
-
-.dateText {
-  font-size: 0.875rem;
-  color: #4b5563;
-}
-
-.dateBold {
-  font-weight: 600;
+  transition: width 0.7s ease-in-out;
 }
 
 /* =========================
    Goals List
 ========================= */
-.goalsList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
 .goalItem {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 1rem;
   border-radius: 1rem;
   border: 2px solid #e5e7eb;
   background-color: #f9fafb;
-  cursor: pointer;
   transition: all 0.2s ease;
 }
 
@@ -231,29 +125,11 @@
   border-color: #86efac;
 }
 
-.goalContent {
-  display: flex;
-  align-items: center;
-  flex: 1;
-}
-
-.goalIcon {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-right: 1rem;
-  flex-shrink: 0;
-  color: #9ca3af;
-  transition: color 0.2s ease;
-}
-
-.goalItem.completed .goalIcon {
-  color: #22c55e;
-}
-
 .goalText {
+  flex: 1;
   font-size: 1.125rem;
-  color: #1f2937;
   font-weight: 500;
+  color: #1f2937;
   transition: all 0.2s ease;
 }
 
@@ -262,50 +138,32 @@
   text-decoration: line-through;
 }
 
+.completeButton,
 .deleteButton {
-  opacity: 0;
-  margin-left: 1rem;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #f87171;
-  background-color: transparent;
-  border: none;
-  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  border: none;
 }
 
-.goalItem:hover .deleteButton {
-  opacity: 1;
+.completeButton {
+  background: #22c55e;
+  color: white;
+}
+
+.completeButton:hover {
+  background: #16a34a;
+}
+
+.deleteButton {
+  background: #f87171;
+  color: white;
 }
 
 .deleteButton:hover {
-  color: #dc2626;
-  background-color: #fee2e2;
-}
-
-/* =========================
-   Empty State
-========================= */
-.emptyState {
-  text-align: center;
-  padding: 3rem 0;
-}
-
-.emptyIcon {
-  width: 4rem;
-  height: 4rem;
-  margin: 0 auto 1rem;
-  padding: 1rem;
-  background-color: #f3f4f6;
-  border-radius: 9999px;
-  color: #9ca3af;
-}
-
-.emptyText {
-  font-size: 1.125rem;
-  color: #6b7280;
+  background: #dc2626;
 }
 
 /* =========================
@@ -313,98 +171,53 @@
 ========================= */
 .goalForm {
   display: flex;
-  gap: 0.75rem;
-}
-
-.inputWrapper {
-  flex: 1;
-  position: relative;
+  gap: 0.5rem;
 }
 
 .goalInput {
-  width: 100%;
-  padding: 1rem 1.25rem;
-  padding-right: 3rem;
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
   border: 2px solid #e5e7eb;
-  border-radius: 1rem;
-  font-size: 1rem;
-  color: #1f2937;
   outline: none;
+  font-size: 1rem;
   transition: all 0.2s ease;
-}
-
-.goalInput::placeholder {
-  color: #9ca3af;
 }
 
 .goalInput:focus {
   border-color: #f9a8d4;
 }
 
-.inputIcon {
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1.25rem;
-  height: 1.25rem;
-  color: #9ca3af;
-  pointer-events: none;
-}
-
 .addButton {
-  padding: 1rem 2rem;
+  padding: 0.75rem 1.5rem;
   background: linear-gradient(90deg, #ec4899 0%, #ef4444 100%);
-  color: white;
+  color: #fff;
+  border-radius: 0.75rem;
   font-weight: 600;
-  font-size: 1rem;
-  border: none;
-  border-radius: 1rem;
   cursor: pointer;
   transition: all 0.2s ease;
-  white-space: nowrap;
 }
 
-.addButton:hover:not(:disabled) {
-  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+.addButton:hover {
   transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(236,72,153,0.25);
 }
 
-.addButton:active:not(:disabled) {
-  transform: scale(0.95);
-}
-
-.addButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* =========================
-   Responsive Design
-========================= */
 @media (max-width: 768px) {
   .goalTrackerContainer {
-    padding: 1rem;
-  }
-
-  .streakCardContainer,
-  .goalCardContainer {
-    padding: 1.5rem;
+    width: 90%;
+    margin: 1rem auto;
   }
 
   .cardTitle {
     font-size: 1.5rem;
   }
 
-  .statNumber {
-    font-size: 2rem;
-  }
-
   .goalText {
     font-size: 1rem;
   }
 
-  .addButton {
-    padding: 1rem 1.5rem;
+  .statNumber {
+    font-size: 1.75rem;
   }
 }
