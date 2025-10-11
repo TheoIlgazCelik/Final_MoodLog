@@ -1,15 +1,14 @@
-
-
-import type { Metadata } from "next";
-import "./globals.css";
-import Navbar from "./components/Navbar";
-import { getUser } from "@/lib/dal";         
-import HelpButton from "./components/HelpButton"; 
-import waveGif from "./assets/wave.gif";
+import { getUser } from '@/lib/dal';
+import type { Metadata } from 'next';
+import waveGif from './assets/wave.gif';
+import HelpButton from './components/HelpButton';
+import Navbar from './components/Navbar';
+import './globals.css';
+import AffirmationGen from './components/AffirmationGen';
 
 export const metadata: Metadata = {
-  title: "MoodLog",
-  description: "Track your mood easily",
+  title: 'MoodLog',
+  description: 'Track your mood easily',
 };
 
 export default async function RootLayout({

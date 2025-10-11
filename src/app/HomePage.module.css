@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: 2rem;
+  gap: 1rem; /* reduced gap to bring streak + todo closer */
 }
 
 .streakContainer {
@@ -71,6 +71,7 @@
     font-size: 1rem;
   }
 }
+/* Streak + Goal Tracker */
 .goalTrackerWrapper {
   display: flex;
   flex-direction: column; /* stack vertically */
@@ -81,9 +82,26 @@
   align-self: flex-start; /* top-left alignment */
 }
 
-/* Optional responsive tweak */
-@media (max-width: 768px) {
-  .goalTrackerWrapper {
+/* To-Do List wrapper */
+.todoWrapper {
+  flex: 0 0 350px;       /* fixed width close to streak container */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0;         /* aligned with streak container */
+  align-self: flex-start; /* top alignment */
+}
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .mainLayout {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .goalTrackerWrapper,
+  .todoWrapper {
     width: 90%;
     align-self: center;
   }
