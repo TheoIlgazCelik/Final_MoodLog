@@ -98,7 +98,7 @@ export default async function MoodCalendar() {
   const user = await getUser();
   if (user == null) return;
 
-  const padded = Array.from({ length: startingDay() }, (_, i) => i);
+  // const padded = Array.from({ length: startingDay() }, (_, i) => i);
   // const days = await Array.fromAsync(
   //   { length: daysInMonth() },
   //   async (_, i) => [
@@ -107,30 +107,36 @@ export default async function MoodCalendar() {
   //   ],
   // );
 
-  // return (
-  //   <div className={styles.weekdays}>
-  //     <ul className={styles.container}>
-  //       {/*Note: Aligned with date.getDay() indices*/}
-  //       <li className={styles.weekday}>Sun</li>
-  //       <li className={styles.weekday}>Mon</li>
-  //       <li className={styles.weekday}>Tue</li>
-  //       <li className={styles.weekday}>Wed</li>
-  //       <li className={styles.weekday}>Thu</li>
-  //       <li className={styles.weekday}>Fri</li>
-  //       <li className={styles.weekday}>Sat</li>
+  const padded = Array.from({ length: startingDay() }, (_, i) => i);
+  const day = Array.from({ length: daysInMonth() });
+  for (let i = 0; i < daysInMonth(); i++) {
+    day[i] = [i + 1, (await getCheckinOfDay(user.id, getDate(i + 1)))?.mood];
+  }
 
-  //       {/* Avoid this visibility stuff by adding padded values here.  */}
-  //       {padded.map((i) => (
-  //         <li key={i} className={styles.day}></li>
-  //       ))}
+  return (
+    <div className={styles.weekdays}>
+      <ul className={styles.container}>
+        {/*Note: Aligned with date.getDay() indices*/}
+        <li className={styles.weekday}>Sun</li>
+        <li className={styles.weekday}>Mon</li>
+        <li className={styles.weekday}>Tue</li>
+        <li className={styles.weekday}>Wed</li>
+        <li className={styles.weekday}>Thu</li>
+        <li className={styles.weekday}>Fri</li>
+        <li className={styles.weekday}>Sat</li>
 
-  //       {days.map((day) => (
-  //         <li key={day[0]} className={styles.day} data-mood={day[1]}>
-  //           {day[1] != null && getSvg(day[1])}
-  //           {day[1] == null && day[0]}
-  //         </li>
-  //       ))}
-  //     </ul>
-  //   </div>
-  // );
+        {/* Avoid this visibility stuff by adding padded values here.  */}
+        {padded.map((i) => (
+          <li key={i} className={styles.day}></li>
+        ))}
+
+        {day.map((day) => (
+          <li key={day[0]} className={styles.day} data-mood={day[1]}>
+            {day[1] != null && getSvg(day[1])}
+            {day[1] == null && day[0]}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
