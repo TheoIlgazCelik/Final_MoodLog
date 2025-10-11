@@ -1,8 +1,8 @@
 'use server';
 
 import { createDailyGoal } from '@/app/actions/goals';
-import { getDailyGoal, getUser } from '@/lib/dal';
 import CompleteGoalButton from '@/app/components/CompleteGoalButton';
+import { getDailyGoal, getUser } from '@/lib/dal';
 import styles from './StreakTracker.module.css';
 
 export default async function GoalStatus() {
@@ -20,17 +20,17 @@ export default async function GoalStatus() {
           {/* Empty State - Shows when no goal exists */}
           <div className={styles.emptyState}>
             <div className={styles.emptyIcon}>
-              <svg 
-                fill="none" 
-                stroke="currentColor" 
+              <svg
+                fill="none"
+                stroke="currentColor"
                 viewBox="0 0 24 24"
                 style={{ width: '2rem', height: '2rem' }}
               >
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  strokeWidth={2} 
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" 
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
               </svg>
             </div>
@@ -47,17 +47,17 @@ export default async function GoalStatus() {
                 className={styles.goalInput}
                 required
               />
-              <svg 
-                className={styles.inputIcon} 
-                fill="none" 
-                stroke="currentColor" 
+              <svg
+                className={styles.inputIcon}
+                fill="none"
+                stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  strokeWidth={2} 
-                  d="M12 4v16m8-8H4" 
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 4v16m8-8H4"
                 />
               </svg>
             </div>
@@ -69,21 +69,23 @@ export default async function GoalStatus() {
       ) : (
         // Goal Display - Shows the goal when it exists
         <div className={styles.goalsList}>
-          <div className={`${styles.goalItem} ${goal.completed ? styles.completed : ''}`}>
+          <div
+            className={`${styles.goalItem} ${goal.completed ? styles.completed : ''}`}
+          >
             <div className={styles.goalContent}>
               {/* Icon changes based on completion state */}
-              <svg 
-                className={styles.goalIcon} 
-                fill={goal.completed ? "currentColor" : "none"}
-                stroke="currentColor" 
+              <svg
+                className={styles.goalIcon}
+                fill={goal.completed ? 'currentColor' : 'none'}
+                stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 {goal.completed ? (
                   // Filled check circle when completed
-                  <path 
-                    fillRule="evenodd" 
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" 
-                    clipRule="evenodd" 
+                  <path
+                    fillRule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clipRule="evenodd"
                   />
                 ) : (
                   // Empty circle when not completed
