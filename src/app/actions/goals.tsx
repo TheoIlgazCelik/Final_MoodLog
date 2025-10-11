@@ -1,24 +1,24 @@
-"use server";
+'use server';
 
-import { redirect } from "next/navigation";
+import { redirect } from 'next/navigation';
 
 import {
-  getUser,
   getDailyGoal,
   getGoalStreak,
+  getUser,
   isGoalStreakExpired,
-} from "@/lib/dal";
-import db from "@/lib/db";
-import { goalsTable, usersTable } from "@/lib/schema";
+} from '@/lib/dal';
+import db from '@/lib/db';
+import { goalsTable, usersTable } from '@/lib/schema';
 
-import { z } from "zod";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, sql } from 'drizzle-orm';
+import { z } from 'zod';
 
 /* creates the daily goal for a user */
 export async function createDailyGoal(form: FormData): Promise<void> {
   // Parse the input and check for correctness.
   const result = GoalSchema.safeParse({
-    text: form.get("text"),
+    text: form.get('text'),
   });
 
   if (!result.success) return;
@@ -36,7 +36,7 @@ export async function createDailyGoal(form: FormData): Promise<void> {
     text: result.data.text,
   });
 
-  redirect("/");
+  redirect('/');
 }
 
 const GoalSchema = z.object({
@@ -47,7 +47,7 @@ export async function completeGoal(form: FormData): Promise<void> {
   const now = new Date();
 
   const result = CompleteGoalSchema.safeParse({
-    goalId: form.get("goalId"),
+    goalId: form.get('goalId'),
   });
   if (!result.success) return;
 
@@ -65,8 +65,8 @@ export async function completeGoal(form: FormData): Promise<void> {
       .where(
         and(
           eq(goalsTable.userId, user.id), // Ensure that the user has this permission
-          eq(goalsTable.id, result.data.goalId),
-        ),
+          eq(goalsTable.id, result.data.goalId)
+        )
       );
 
     if (updated.rowCount == 0) return;
@@ -83,10 +83,33 @@ export async function completeGoal(form: FormData): Promise<void> {
       .where(eq(usersTable.id, user.id));
   });
 
-  redirect("/");
+  redirect('/');
 }
 
 const CompleteGoalSchema = z.object({
+  goalId: z.coerce
+    .string()
+    .nonempty()
+    .transform((str) => parseInt(str, 10)),
+});
+
+/*deletes the daily goal */
+export async function deleteDailyGoal(form: FormData): Promise<void> {
+  const result = DeleteGoalSchema.safeParse({
+    goalId: form.get('goalId'),
+  });
+  if (!result.success) return;
+  const user = await getUser();
+  if (user == null) return;
+  await db.delete(goalsTable).where(
+    and(
+      eq(goalsTable.userId, user.id), // Ensure that the user has this permission
+      eq(goalsTable.id, result.data.goalId)
+    )
+  );
+  redirect('/');
+}
+const DeleteGoalSchema = z.object({
   goalId: z.coerce
     .string()
     .nonempty()
