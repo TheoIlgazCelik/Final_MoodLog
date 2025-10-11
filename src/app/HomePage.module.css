@@ -3,6 +3,22 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
+/* Center the top hero + affirmation section */
+.topSection {
+  text-align: center;
+  margin: 0 auto 1.5rem auto;
+  width: 100%;
+}
+
+/* Ensure the layout below stays centered horizontally */
+.mainLayout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 1200px; /* keeps it nicely centered and not stretched */
+}
 /* Main layout container */
 .mainLayout {
   display: flex;

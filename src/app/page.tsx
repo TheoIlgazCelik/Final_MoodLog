@@ -16,7 +16,6 @@ export default async function HomePage() {
   return (
     <div className={styles.container}>
       <main className={styles.main}>
-        {/* Hero + Affirmation directly under navbar */}
         <div className={styles.topSection}>
           <HeroMessage
             firstName={user.firstName ?? ""}
@@ -26,21 +25,20 @@ export default async function HomePage() {
           <Affirmation />
         </div>
 
-        {/* Streak + Goal side-by-side below hero */}
         <div className={styles.mainLayout}>
-          <div className={styles.goalTrackerWrapper}>
+          <div className={styles.streakContainer}>
             <StreakTracker />
             <GoalStatus />
           </div>
 
           <div className={styles.todoWrapper}>
             <ToDoList />
-             {/* Mood Calendar below everything */}
-        <MoodCalendar />
+          </div>
+
+          <div className={styles.moodWrapper}>
+            <MoodCalendar />
           </div>
         </div>
-
-       
       </main>
     </div>
   );
