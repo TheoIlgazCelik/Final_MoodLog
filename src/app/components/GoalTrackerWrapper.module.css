@@ -1,0 +1,27 @@
+.goalTrackerWrapper {
+  display: flex;
+  flex-direction: column; /* vertical stack */
+  gap: 1.5rem;           /* spacing between cards */
+  width: 28rem;          /* fixed width for both */
+  position: sticky;      /* stay visible when scrolling */
+  top: 2rem;             /* spacing from top */
+  align-self: flex-start; /* top-left alignment */
+}
+
+.streakCardContainer,
+.goalCardContainer {
+  width: 100%;           /* match wrapper width */
+  margin-bottom: 0;      /* spacing handled by wrapper */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 1rem;
+  background-color: white;
+}
+
+/* Optional: responsive tweaks */
+@media (max-width: 768px) {
+  .goalTrackerWrapper {
+    width: 90%;          /* shrink on mobile */
+    align-self: center;  /* center for smaller screens */
+  }
+}
