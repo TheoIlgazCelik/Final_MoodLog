@@ -1,15 +1,12 @@
 'use server';
-
+// this is the homepage 
 import GoalStatus from '@/app/components/GoalStatus';
 import MoodCalendar from '@/app/components/MoodCalendar';
 import StreakTracker from '@/app/components/StreakTracker';
 import { getUser } from '@/lib/dal';
 import HeroMessage from './HeroMessage';
-<<<<<<< HEAD
 import styles from './HomePage.module.css';
-=======
 import Affirmation from './components/AffirmationGen';
->>>>>>> 1e0f4bdad6da99b1c2248dea69bdd90a41ccb3bc
 
 export default async function HomePage() {
   const user = await getUser();
@@ -18,18 +15,26 @@ export default async function HomePage() {
     <div className={styles.container}>
       <main className={styles.main}>
         {user && (
-          <HeroMessage
-            firstName={user.firstName ?? ''}
-            streak={user.currentGoalStreak || 0}
-            isFirstLogin={!user.initComplete}
-          />
+          <div className={styles.mainLayout}>
+            {/* Streak + Goal stacked */}
+            <div className={styles.goalTrackerWrapper}>
+              <StreakTracker />
+              <GoalStatus />
+            </div>
+
+            {/* Hero Message Section */}
+            <div className={styles.heroContainer}>
+              <HeroMessage
+                firstName={user.firstName ?? ''}
+                streak={user.currentGoalStreak || 0}
+                isFirstLogin={!user.initComplete}
+              />
+              <Affirmation />
+            </div>
+          </div>
         )}
 
-        {user && <Affirmation />}
-        {user && <StreakTracker />}
-        {user && <GoalStatus />}
-
-        {/* Only render MoodCalendar if it is a valid React component, not an async function */}
+        {/* Mood Calendar Section */}
         {user && <MoodCalendar />}
       </main>
     </div>
