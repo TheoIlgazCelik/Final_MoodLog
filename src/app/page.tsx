@@ -1,4 +1,4 @@
-'use server';
+"use server";
 
 import GoalStatus from '@/app/components/GoalStatus';
 import MoodCalendar from '@/app/components/MoodCalendar';
@@ -19,7 +19,7 @@ export default async function HomePage() {
         {/* Hero + Affirmation directly under navbar */}
         <div className={styles.topSection}>
           <HeroMessage
-            firstName={user.firstName ?? ''}
+            firstName={user.firstName ?? ""}
             streak={user.currentGoalStreak || 0}
             isFirstLogin={!user.initComplete}
           />
