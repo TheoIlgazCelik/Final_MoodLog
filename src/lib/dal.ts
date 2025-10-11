@@ -110,7 +110,12 @@ export const getMostRecentGoal = cache(
     return rows[0];
   },
 );
-
+/*goal gets deleted  */
+export const deleteDailyGoal = cache(
+  async (goalId: number): Promise<void> => {
+    await db.delete(goalsTable).where(eq(goalsTable.id, goalId));
+  }
+);
 /*gets the most recent goal and checks to ensure it was created today.*/
 export const getDailyGoal = cache(
   async (userId: number): Promise<typeof goalsTable.$inferSelect | null> => {
