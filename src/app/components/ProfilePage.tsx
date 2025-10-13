@@ -203,7 +203,7 @@ function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
       <h1 className={styles.profileHeader}>Your Profile</h1>
       {firstName && lastName ? (
         <div className={styles.nameView}>
-          <p>Name: {firstName} {lastName}</p>
+          <p className={styles.detailName}>Name: {firstName} {lastName}</p>
         </div>
       ) : (
         <div className={styles.noNameView}>
@@ -217,7 +217,7 @@ function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
           </div>
         </div>
       )}
-      <p>Email: {user?.email}</p>
+      <p className={styles.detailName}>Email: {user?.email}</p>
       <p className={styles.detailName}>Hobbies</p>
       {hobbies.length > 0 ? (
         <ul>
