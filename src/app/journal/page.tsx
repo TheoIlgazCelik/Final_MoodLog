@@ -43,7 +43,7 @@ const JournalPage: React.FC = () => {
 
   if(loading) return <p> Loading... </p>;
   
-  const saveEntry = async () => {
+  const saveEntry = async (fromNew: boolean) => {
     const title =
       document.querySelector<HTMLInputElement>(`.${styles.titleInput}`)
         ?.value ?? "";
@@ -67,7 +67,9 @@ const JournalPage: React.FC = () => {
                 prev.map(j => (j.id === data.entry.id ? data.entry : j))
             );
         } else {
-            alert("Saved!");
+            if(!fromNew){
+              alert("Saved!");
+            }
             setJournals(prev => [data.entry, ...prev]);
             setCurrent(data.entry);
         }
@@ -90,7 +92,7 @@ const JournalPage: React.FC = () => {
     const title = (titleInput?.value || "").trim();
 
     if ( title || content ) {
-        await saveEntry();
+        await saveEntry(true);
     }
 
     if (titleInput) titleInput.value = "";
@@ -212,7 +214,7 @@ const JournalPage: React.FC = () => {
           <div className={styles.journalEditor}>
             <div className={styles.journalEditorHeader}>
               <textarea placeholder="Title" className={styles.titleInput} />
-              <button className={styles.saveBtn} onClick={saveEntry}>
+              <button className={styles.saveBtn} onClick={() => saveEntry(false)}>
                 Save
               </button>
             </div>

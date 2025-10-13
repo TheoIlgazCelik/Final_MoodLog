@@ -45,6 +45,7 @@ export async function PUT(req: NextRequest) {
         
         return NextResponse.json({ success: true, entry: updatedJournal });
     } catch (err: unknown) {
+      
       // Log full error details
       if(err instanceof Error){
         console.error(
@@ -65,9 +66,7 @@ export async function PUT(req: NextRequest) {
     }
 }
 
-// NOTE: Vulnerable to csrf attacks
 export async function POST(req: NextRequest) {
-  // TODO: Check CORS headers.
 
   if (req.headers.get("content-type") !== "application/json") {
     return NextResponse.json({ error: "Content-Type must be application/json" }, { status: 400 });

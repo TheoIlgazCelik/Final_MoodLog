@@ -1,6 +1,6 @@
 'use client';
 
-import React, { forwardRef } from 'react';
+import React, { forwardRef, memo } from 'react';
 import dynamic from 'next/dynamic';
 import styles from './JournalEditor.module.css';
 
@@ -19,10 +19,12 @@ const QuillEditor = dynamic(
   }
 );
 
+const MemoizedQuillEditor = memo(QuillEditor);
+
 const RichTextEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
   return(
     <div className={styles.myQuillWrapper}>
-      <QuillEditor ref={ref} />
+      <MemoizedQuillEditor ref={ref} />
     </div>
   );
 });
