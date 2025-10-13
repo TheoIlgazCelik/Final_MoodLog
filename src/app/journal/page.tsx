@@ -19,6 +19,19 @@ const JournalPage: React.FC = () => {
   const [journals, setJournals] = useState<JournalEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentEntry, setCurrent] = useState<JournalEntry | null>(null); 
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const formattedJournals = journals.map(entry => {
+    const date = new Date(entry.createdAt);
+    const formattedDate = date.toLocaleDateString("en-GB");
+    return { ...entry, formattedDate };
+  });
+
+  const entriesPerPage = 6;
+  const totalPages = Math.ceil(formattedJournals.length / entriesPerPage);
+  const startIndex = (currentPage - 1) * entriesPerPage;
+  const endIndex = startIndex + entriesPerPage;
+  const currentEntries = formattedJournals.slice(startIndex, endIndex);
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
@@ -62,7 +75,9 @@ const JournalPage: React.FC = () => {
     const data = await res.json();
     if (data.success) {
         if (currentEntry) {
-            alert("Updated!");
+            if(!fromNew){
+              alert("Updated!");
+            }
             setJournals(prev =>
                 prev.map(j => (j.id === data.entry.id ? data.entry : j))
             );
@@ -131,12 +146,16 @@ const JournalPage: React.FC = () => {
     }
   }
 
+  const nextPage = () => {
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+  };
 
-  const formattedJournals = journals.map(entry => {
-    const date = new Date(entry.createdAt);
-    const formattedDate = date.toLocaleDateString("en-GB");
-    return { ...entry, formattedDate };
-  });
+  const prevPage = () => {
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
+  };
+
+
+  
 
   return (
     <div className={styles.container}>
@@ -180,10 +199,10 @@ const JournalPage: React.FC = () => {
                 <h3>Entries</h3>
               </div>
               <div className={styles.entriesList}>
-                {formattedJournals.length === 0 ? (
+                {currentEntries.length === 0 ? (
                   <p className={styles.noEntries}>No journal entries yet.</p>
                 ) : (
-                  formattedJournals.map((entry) => (
+                  currentEntries.map((entry) => (
                     <div key={entry.id} className={styles.entryItem}>
                       <div className={styles.entryDetails} onClick={() => loadEntry(entry)}>
                         <h4>{entry.title || "Untitled"}</h4>
@@ -204,6 +223,33 @@ const JournalPage: React.FC = () => {
                     </div>
                   ))
                 )}
+              </div>
+              <div className={styles.pagination}>
+                <button
+                  onClick={prevPage}
+                  disabled={currentPage === 1}
+                  className={styles.pageButton}
+                >
+                  <Image 
+                    src="/left-arrow.png"
+                    alt="left arrow"
+                    width={20}
+                    height={20}
+                  />
+                </button>
+                <span className={styles.pageNumber}>{currentPage} / {totalPages}</span>
+                <button
+                  onClick={nextPage}
+                  disabled={currentPage === totalPages}
+                  className={styles.pageButton}
+                >
+                  <Image 
+                    src="/right-arrow.png"
+                    alt="right arrow"
+                    width={20}
+                    height={20}
+                  />
+                </button>
               </div>
             </div>
           )}
