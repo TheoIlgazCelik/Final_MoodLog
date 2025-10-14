@@ -1,0 +1,113 @@
+/* ========================= Card Styles ========================= */
+.cardContainer {
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  margin: 0 auto;
+  max-width: 1057px;
+}
+
+/* ========================= Header ========================= */
+.cardTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========================= Mood selection area ========================= */
+.selectionArea {
+  flex: 1;
+  background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.promptLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4b5563;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* ========================= Mood buttons ========================= */
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Each mood option wrapper */
+.moodOption {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 500;
+  color: #333;
+  background-color: #ffe5ec; /* default */
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.moodOption svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.moodOption:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  color: #000;
+}
+
+.moods form:nth-child(1) .moodOption {
+  background-color: #fff0b3; /* Happy */
+}
+.moods form:nth-child(2) .moodOption {
+  background-color: #ffe5ec; /* Excited */
+}
+.moods form:nth-child(3) .moodOption {
+  background-color: #e0f7fa; /* Sad */
+}
+.moods form:nth-child(4) .moodOption {
+  background-color: #d7ffd9; /* Anxious */
+}
+.moods form:nth-child(5) .moodOption {
+  background-color: #f0e0ff; /* Tired */
+}
+
+/* ========================= Responsive tweaks ========================= */
+@media (max-width: 768px) {
+  .cardContainer {
+    padding: 1rem;
+  }
+
+  .moods {
+    gap: 0.5rem;
+  }
+
+  .moodOption {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .cardTitle {
+    font-size: 1.4rem;
+  }
+}

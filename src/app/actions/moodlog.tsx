@@ -25,10 +25,13 @@ export async function logMood(
   const user = await getUser();
   if (user == null) return;
 
+  const now = new Date();
+  now.setHours(0,0,0,0);
+
   try {
     await db.insert(checkInsTable).values({
       userId: user.id,
-      date: new Date(),
+      date: now,
       mood: result.data.mood,
     });
   } catch (err) {
