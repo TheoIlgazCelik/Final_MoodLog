@@ -165,3 +165,14 @@ export const getCheckinOfDay = cache(
     return result;
   },
 );
+
+export const hasCheckedInToday = cache(async (userId: number) => {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const result = await db
+    .select()
+    .from(checkInsTable)
+    .where(and(eq(checkInsTable.userId, userId), eq(checkInsTable.date, today)))
+    .limit(1);
+  return result.length > 0;
+});

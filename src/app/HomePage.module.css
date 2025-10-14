@@ -10,8 +10,23 @@
   width: 100%;
 }
 
-/* Ensure the layout below stays centered horizontally */
 .mainLayout {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkinWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* Ensure the layout below stays centered horizontally */
+.mainLayout2 {
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -19,8 +34,9 @@
   margin: 0 auto;
   max-width: 1200px; /* keeps it nicely centered and not stretched */
 }
+
 /* Main layout container */
-.mainLayout {
+.mainLayout2 {
   display: flex;
   flex-direction: row;
   align-items: flex-start;

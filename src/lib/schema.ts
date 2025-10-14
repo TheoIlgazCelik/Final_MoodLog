@@ -79,7 +79,6 @@ export const goalsTable = pgTable("goals", {
   completed: t.boolean("completed").notNull().default(false),
 });
 
-// This
 export const possibleMoods = [
   "Happy",
   "Sad",
@@ -87,7 +86,9 @@ export const possibleMoods = [
   "Excited",
   "Tired",
 ] as const;
+
 export const moodsEnum = t.pgEnum("moods_enum", possibleMoods);
+
 export const checkInsTable = pgTable(
   "check_ins",
   {
