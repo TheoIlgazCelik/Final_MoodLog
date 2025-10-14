@@ -1,0 +1,56 @@
+.profileBox {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  font-family: "Inter", system-ui, sans-serif;
+  color: #333;
+  transition: all 0.2s ease-in-out;
+}
+
+.profileHeader {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #222;
+  text-align: center;
+}
+
+.savedDate {
+  font-style: italic;
+  color: #9d9d9d;
+}
+
+.editButton {
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+.profileBox ul {
+  list-style-type: disc;
+  margin: 5px 0 0 20px;
+  padding: 0;
+}
+
+.profileBox ul li {
+  margin: 4px 0;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .profileBox {
+    padding: 20px;
+  }
+
+  .profileHeader {
+    font-size: 1.5rem;
+  }
+
+  .profileBox button {
+    width: 100%;
+  }
+}

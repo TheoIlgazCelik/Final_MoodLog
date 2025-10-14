@@ -4,6 +4,7 @@ import React, { useActionState, useState } from "react";
 import { updateDetails } from "@/app/details/actions";
 import styles from "./ProfilePage.module.css";
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface User {
   firstName: string | null;
@@ -25,7 +26,7 @@ interface ClientComponentProps {
   hobbies: Hobbies | null | undefined;
 }
 
-function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbies, setHobbies, newPassword, setPassword, verifyOldPassword }: {
+function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbies, setHobbies, setPassword, verifyOldPassword }: {
   user: User | null | undefined;
   firstName: string;
   lastName: string;
@@ -201,7 +202,7 @@ function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
   return (
     <div>
       <h1 className={styles.profileHeader}>Your Profile</h1>
-      {firstName && lastName ? (
+      {firstName ? (
         <div className={styles.nameView}>
           <p className={styles.detailName}>Name: {firstName} {lastName}</p>
         </div>
@@ -210,10 +211,10 @@ function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
           <div className={styles.setupIncompleteNotice}>
             <p>
               Account set up incomplete... 
-              <button className={styles.finishSetupPrompt} onClick={() => setEditing(true)}>
-                finish setting up?
-              </button>
             </p>
+            <button className={styles.finishSetupPrompt} onClick={() => setEditing(true)}>
+              finish setting up?
+            </button>
           </div>
         </div>
       )}
@@ -228,6 +229,7 @@ function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
       ) : (
         <p>No hobbies yet</p>
       )}
+      <Link href='/savedAffirmations' className={styles.detailNameLink}>View Saved Affirmations →</Link>
     </div>
   );
 }

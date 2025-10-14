@@ -35,6 +35,14 @@
   color: #444;
 }
 
+.detailNameLink {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--link-color);
+}
+
 .changePasswordP {
   display: block;
   margin-top: 30px;
@@ -170,7 +178,6 @@
 }
 
 /* Profile viewing styles */
-.nameView,
 .noNameView {
   background: #f8f9fb;
   padding: 15px;

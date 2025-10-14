@@ -106,8 +106,8 @@ async function updateUserDetails(
 }
 
 const DetailsSchema = z.object({
-  firstName: z.string().min(1, ""),
-  lastName: z.string().min(1, ""),
+  firstName: z.string().min(1, { message: "please enter your first name" }),
+  lastName: z.string().optional().or(z.literal("")),
   hobbies: z.array(z.string().nullable()).max(5).optional(),
   password: z
     .string()

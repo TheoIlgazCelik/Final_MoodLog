@@ -28,3 +28,12 @@
   line-height: 1.6;
   max-width: 900px;
 }
+
+.saveAffirmationButton {
+  border: none;
+  padding-top: 15px;
+}
+
+.saveAffirmationButton:hover {
+  cursor: pointer;
+}
