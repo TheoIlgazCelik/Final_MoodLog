@@ -19,7 +19,7 @@ export default function NavbarClient() {
 
         {open && (
           <div className={styles.dropdownContent}>
-            <Link href="/details">Edit Name</Link>
+            <Link href="/details">Profile</Link>
             <LogoutButton />
           </div>
         )}

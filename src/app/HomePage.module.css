@@ -1,26 +1,38 @@
 /* Global container */
+/*css for homepage"*/
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
+/* Center the top hero + affirmation section */
+.topSection {
+  text-align: center;
+  margin: 0 auto 1.5rem auto;
+  width: 100%;
+}
+
+/* Ensure the layout below stays centered horizontally */
+.mainLayout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 1200px; /* keeps it nicely centered and not stretched */
+}
 /* Main layout container */
-.main-layout {
+.mainLayout {
   display: flex;
-  flex-direction: row;          /* place children side by side */
-  align-items: flex-start;      /* align top edges */
-  gap: 2rem;                    /* spacing between streak and hero */
-  padding: 2rem;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem; /* reduced gap to bring streak + todo closer */
 }
 
-/* Streak tracker (left) */
-.streak-container {
-  flex: 0 0 400px;              /* fixed width for streak tracker */
+.streakContainer {
+  flex: 0 0 400px;  /* fixed width for streak section */
 }
 
-/* Hero message (center) */
-.hero-container {
-  flex: 1;                      /* take remaining space */
-  display: flex;
-  justify-content: center;      /* center hero horizontally */
-  align-items: flex-start;      /* align to top */
+.heroContainer {
+  flex: 1;          /* take remaining horizontal space */
 }
 
 
@@ -73,5 +85,40 @@
 
   .hero p {
     font-size: 1rem;
+  }
+}
+/* Streak + Goal Tracker */
+.goalTrackerWrapper {
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  gap: 1.5rem;           /* spacing between cards */
+  width: 28rem;          /* fixed width */
+  position: sticky;      /* stays visible on scroll */
+  top: 2rem;             /* spacing from top */
+  align-self: flex-start; /* top-left alignment */
+}
+
+/* To-Do List wrapper */
+.todoWrapper {
+  flex: 0 0 350px;       /* fixed width close to streak container */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0;         /* aligned with streak container */
+  align-self: flex-start; /* top alignment */
+}
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .mainLayout {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .goalTrackerWrapper,
+  .todoWrapper {
+    width: 90%;
+    align-self: center;
   }
 }
