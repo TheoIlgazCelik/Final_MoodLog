@@ -1,5 +1,4 @@
 .todoContainer {
-  background: linear-gradient(135deg, #e8f5ff 0%, #f0faff 50%, #e8f5ff 100%);
   border-radius: 0 0 4px 4px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1),
               0 1px 3px rgba(0, 0, 0, 0.05),
@@ -40,10 +39,9 @@
 .title {
   text-align: center;
   font-size: 1.8rem;
-  color: #2a7aea;
+  color: #5a6ac4;
   margin-bottom: 2rem;
-  font-weight: 700;
-  font-family: 'Comic Sans MS', 'Marker Felt', cursive;
+  font-weight: 350;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -60,26 +58,26 @@
   flex: 1;
   padding: 0.75rem 1rem;
   border: none;
-  border-bottom: 2px dashed #2a7aea;
+  border-bottom: 2px dashed #5a6ac4;
   outline: none;
   font-size: 1rem;
   background: transparent;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  color: #2a7aea;
+  color: #5a6ac4;
   transition: border-color 0.3s ease;
 }
 
 .input:focus {
-  border-bottom-color: #2a7aea;
+  border-bottom-color: #5a6ac4;
 }
 
 .input::placeholder {
-  color: #2a7aea;
+  color: #5a6ac4;
   font-style: italic;
 }
 
 .addBtn {
-  background: linear-gradient(135deg, #4286e6 0%, #4286e6 100%);
+  background: #5a6ac4;
   color: #fcfcfc;
   border: none;
   border-radius: 50%;
