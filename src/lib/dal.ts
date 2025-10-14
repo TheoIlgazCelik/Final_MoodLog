@@ -13,6 +13,7 @@ import {
   sessionsTable,
   goalsTable,
   checkInsTable,
+  hobbiesTable,
 } from "@/lib/schema";
 import { redirect } from "next/navigation";
 
@@ -53,6 +54,17 @@ export const getDetails = cache(
     return user;
   },
 );
+
+export const getHobbies = cache(
+  async (): Promise<undefined | typeof hobbiesTable.$inferSelect> => {
+    const user = await getUser();
+    if(!user) redirect("/details");
+    
+    return db.query.hobbiesTable.findFirst({
+      where: eq(hobbiesTable.userId, user.id)
+    })
+  },
+)
 
 export const getGoalStreak = cache(
   (user: typeof usersTable.$inferSelect): StreakInfo => {
