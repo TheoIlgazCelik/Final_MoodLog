@@ -10,11 +10,16 @@ import Quill from "quill";
 import "quill/dist/quill.snow.css";
 import styles from "./QuillEditor.module.css";
 
+/* Define a type for the public methods of the editor */
 export type RichTextEditorHandle = {
   getContent: () => string;
   setContent: (delta: string) => void;
 };
 
+/* 
+  Quill editor component, wraps the Quill editor
+  uses forwardRef so that the parent can interact with the quill instance
+*/
 const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const quillRef = useRef<Quill | null>(null);
@@ -31,6 +36,7 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
     container.innerHTML = '<div></div>';
     const editorDiv = container.firstChild as HTMLDivElement;
 
+    // Define the elements and style of the Quill Editor
     quillRef.current = new Quill(editorDiv, {
       theme: "snow",
       modules: {
@@ -48,11 +54,15 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
     initializedRef.current = true;
 
     return () => {
-      // Don't clean up on unmount in dev mode (StrictMode)
-      // The ref check will prevent re-initialization
+
     };
   }, []);
 
+  /* 
+    Expose specific methods to the parent component via the ref.
+    useImperativeHandle() lets parent components call ref.current.getContent() or setContent()
+    directly
+  */
   useImperativeHandle(ref, () => ({
     getContent: () => {
       if (quillRef.current) {

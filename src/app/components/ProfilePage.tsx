@@ -6,6 +6,7 @@ import styles from "./ProfilePage.module.css";
 import Image from 'next/image';
 import Link from 'next/link';
 
+/* interface for user object */
 interface User {
   firstName: string | null;
   lastName: string | null;
@@ -13,6 +14,7 @@ interface User {
   password: string | null;
 }
 
+/* interface for hobbies object */
 interface Hobbies {
   hobby1: string | null;
   hobby2: string | null;
@@ -21,11 +23,13 @@ interface Hobbies {
   hobby5: string | null;
 }
 
+/* Props expected by the client component */
 interface ClientComponentProps {
   user: User | null | undefined;
   hobbies: Hobbies | null | undefined;
 }
 
+/* Form for the user to edit their profile details */
 function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbies, setHobbies, setPassword, verifyOldPassword }: {
   user: User | null | undefined;
   firstName: string;
@@ -55,6 +59,7 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
     }
   };
 
+  // Function to delete a hobby
   const deleteHobby = (index: number) => {
     setHobbies((prev) => prev.filter((_, i) => i !== index));
   };
@@ -192,6 +197,7 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
   );
 }
 
+/* Form for the user to view their details */ 
 function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
   user: User | null | undefined;
   firstName: string;
@@ -234,6 +240,7 @@ function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
   );
 }
 
+/* Default form that renders the editing or view forms conditionally */
 export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
   const [editing, setEditing] = useState(false);
   const [firstName, setFirstName] = useState(user?.firstName ?? "");
@@ -244,8 +251,8 @@ export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
   const [hobbiesState, setHobbiesState] = useState<string[]>(
     hobbies
       ? Object.entries(hobbies)
-        .filter(([key]) => key.startsWith("hobby"))
-        .map(([_, value]) => value)
+        .filter(([key]) => key.startsWith("hobby")) // Only map the hobbies attributes that start with "hobby" (not userId etc.)
+        .map(([, value]) => value)
         .filter((h): h is string => !!h)
       : []
 
@@ -261,6 +268,7 @@ export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
           <button onClick={() => setEditing(false)}>Back</button>
         )}
       </div>
+      {/* conditionally render the edit or view form */}
       {editing ? (
         <EditProfileForm user={user} firstName={firstName} lastName={lastName} setFirstName={setFirstName} setLastName={setLastName} hobbies={hobbiesState} setHobbies={setHobbiesState} newPassword={newPassword} setPassword={setPassword} oldPassword={oldPassword} verifyOldPassword={verifyOldPassword}/>
       ) : (

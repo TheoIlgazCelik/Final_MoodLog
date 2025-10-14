@@ -16,7 +16,6 @@
   align-items: left;
 }
 
-/* Header */
 .profileHeader {
   font-size: 1.8rem;
   font-weight: 600;
@@ -25,7 +24,6 @@
   text-align: center;
 }
 
-/* Input + Label styling */
 .detailName,
 .label {
   display: block;
@@ -213,7 +211,6 @@
   text-decoration: underline;
 }
 
-/* Hobby list */
 .profileBox ul {
   list-style-type: disc;
   margin: 5px 0 0 20px;

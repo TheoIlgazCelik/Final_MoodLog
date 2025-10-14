@@ -4,11 +4,13 @@ import { useState, useEffect } from 'react';
 import styles from './AffirmationGen.module.css';
 import Image from 'next/image';
 
+/* AI generated daily affirmation */ 
 export default function AffirmationGen() {
   const [affirmation, setAffirmation] = useState('');
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
 
+  /* Function to add/remove the affirmation to/from the users favourite affirmations */
   const saveAffirmation = async (affirmation: string) => {
     setSaved(prev => !prev);
     if(saved){
@@ -53,6 +55,7 @@ export default function AffirmationGen() {
     }
   };
 
+  // When component first loads, get AI to generate it and set the local state
   useEffect(() => {
     const fetchAffirmation = async () => {
       try {

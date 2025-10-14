@@ -19,6 +19,7 @@ const QuillEditor = dynamic(
   }
 );
 
+// Memoize QuillEditor to prevent re-renders when parent components update
 const MemoizedQuillEditor = memo(QuillEditor);
 
 const RichTextEditor = forwardRef<RichTextEditorHandle>((_, ref) => {

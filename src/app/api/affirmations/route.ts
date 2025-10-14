@@ -5,6 +5,7 @@ import { affirmationsTable, favouriteAffirmationsTable } from "@/lib/schema";
 import { eq, and } from "drizzle-orm";
 import { getUser } from "@/lib/dal";
 
+/* POST meethod to add a new affirmation to the db and save it to the user's favourites */
 export async function POST(req: Request) {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -33,7 +34,7 @@ export async function POST(req: Request) {
   return NextResponse.json({ message: 'Affirmation saved!' });
 }
 
-//delete the 
+/* DELETE method to remove an affirmation from favourites */
 export async function DELETE(req: Request) {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

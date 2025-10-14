@@ -12,6 +12,7 @@ type JournalEntry = {
   createdAt: string;
 }
 
+/* Journal page, uses the Quill rich text editor */
 const JournalPage: React.FC = () => {
   const quillRef = useRef<RichTextEditorHandle>(null);
 
@@ -35,6 +36,7 @@ const JournalPage: React.FC = () => {
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
+  /* Run when page first mounts to fetch the users existing journal entries */
   useEffect(() => {
     const fetchJournals = async () => {
         try{
@@ -56,6 +58,7 @@ const JournalPage: React.FC = () => {
 
   if(loading) return <p> Loading... </p>;
   
+  /* Function to save a journal entry */
   const saveEntry = async (fromNew: boolean) => {
     const title =
       document.querySelector<HTMLInputElement>(`.${styles.titleInput}`)
@@ -94,6 +97,7 @@ const JournalPage: React.FC = () => {
 
   };
 
+  /* Function to load an existing journal entry into the text editor */
   const loadEntry = async (entry: JournalEntry) => {
     setCurrent(entry);
     quillRef.current?.setContent(entry.text);
@@ -101,6 +105,7 @@ const JournalPage: React.FC = () => {
     if (titleInput) titleInput.value = entry.title || "";
   }
 
+  /* Function to create a new journal entry */
   const newEntry = async () => {
     const titleInput = document.querySelector<HTMLInputElement>(`.${styles.titleInput}`);
     const content = (quillRef.current?.getContent() ?? "").trim();
@@ -116,6 +121,7 @@ const JournalPage: React.FC = () => {
 
   }
 
+  /* Function to delete a journal entry */
   const deleteEntry = async (entryId: number) => {
     const titleInput = document.querySelector<HTMLInputElement>(`.${styles.titleInput}`);
 
@@ -146,6 +152,7 @@ const JournalPage: React.FC = () => {
     }
   }
 
+  /* Page browsing functions for pagination */
   const nextPage = () => {
     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
   };
@@ -154,9 +161,6 @@ const JournalPage: React.FC = () => {
     if (currentPage > 1) setCurrentPage(currentPage - 1);
   };
 
-
-  
-
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -164,6 +168,8 @@ const JournalPage: React.FC = () => {
       </header>
 
       <div className={styles.journalContent}>
+
+        {/* Sidebar containing all of the users journal entries */}
         <aside
           className={`${styles.journalSidebar} ${sidebarOpen ? "" : styles.closed}`}
         >
@@ -254,6 +260,8 @@ const JournalPage: React.FC = () => {
             </div>
           )}
         </aside>
+
+        {/* The journal main area, loads JournalEditor for the text editor */}
         <main className={styles.main}>
           <h2>Your Journal</h2>
           <p>Reflect on your day and track your mood</p>

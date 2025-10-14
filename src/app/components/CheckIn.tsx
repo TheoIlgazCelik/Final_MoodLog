@@ -4,6 +4,7 @@ import styles from "./CheckIn.module.css";
 import { logMood } from "@/app/actions/moodlog";
 import { useActionState } from "react";
 
+/* Check in for user to log their daily mood */
 export default function CheckIn () {
   const [state, logMoodAction] = useActionState(logMood, null);
 
@@ -13,7 +14,7 @@ export default function CheckIn () {
       <h2 className={styles.cardTitle}>Daily Check-In</h2>
 
       {/* Moods */}
-      <div className={styles.streakStats}>
+      <div>
         <div className={styles.selectionArea}>
           <div className={styles.promptLabel}>How are you feeling today?</div>
           {/* moods */}

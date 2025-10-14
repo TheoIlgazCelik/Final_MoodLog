@@ -6,6 +6,7 @@ import Link from "next/link";
 import styles from "./SavedAffirmations.module.css";
 import { redirect } from "next/navigation";
 
+/* Page for the user to view their saved affirmations */
 export default async function SavedAffirmationsPage() {
   const user = await getUser();
 
@@ -13,6 +14,7 @@ export default async function SavedAffirmationsPage() {
     redirect('/login');
   }
 
+  // Retrieve the users saved affirmations from the db
   const savedAffirmations = await db
     .select({
       id: affirmationsTable.id,
