@@ -62,7 +62,7 @@ export default function SavedAffirmationsClient({
                     if(window.confirm("Are you sure you want to delete this affirmation?")){
                         deleteAffirmation(a.text)
                     }
-                 }}
+                  }}
                 />
               </div>
             </li>

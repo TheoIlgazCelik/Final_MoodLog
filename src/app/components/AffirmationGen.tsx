@@ -103,6 +103,24 @@ export default function AffirmationGen() {
     fetchAffirmation();
   }, []); // Empty dependency array means this runs once on component mount
 
+  useEffect(() => {
+    const isSaved = async () => {
+      try {
+        const res = await fetch(`/api/affirmations/check?text=${encodeURIComponent(affirmation)}`);
+        if(!res.ok){ // if affirmation not in the user's saved affirmations, set saved to false
+          return;
+        } 
+        const data = await res.json();
+        setSaved(data.saved);// set the saved value to whatever the endpoint returns
+      } catch (err) {
+        console.error("Error checking saved status: ", err);
+      }
+      
+    }
+
+    isSaved();
+  }, [affirmation])
+
    return (
     <div className={styles.quoteContainer}>
       <div className={styles.header}>Daily Reminder</div>
