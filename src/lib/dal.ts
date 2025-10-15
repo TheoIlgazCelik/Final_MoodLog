@@ -16,6 +16,8 @@ import {
 } from "@/lib/schema";
 import { redirect } from "next/navigation";
 
+import { getCurrentRun, findLongestRun, findRuns } from "@/lib/runs";
+
 // Use react cache to avoid re-checking during a single render pass
 export const verifySession = cache(
   async (): Promise<undefined | typeof sessionsTable.$inferSelect> => {
@@ -53,46 +55,6 @@ export const getDetails = cache(
     return user;
   },
 );
-
-export const getGoalStreak = cache(
-  (user: typeof usersTable.$inferSelect): StreakInfo => {
-    let currentStreak = 0;
-    let currentStreakStarted = null;
-
-    if (
-      user.currentGoalStreakStarted != null &&
-      !isGoalStreakExpired(user.goalStreakLastUpdate)
-    ) {
-      currentStreak = user.currentGoalStreak;
-      currentStreakStarted = user.currentGoalStreakStarted;
-    }
-
-    return {
-      currentStreak: currentStreak,
-      currentStreakStarted: currentStreakStarted,
-      longestStreak: user.longestGoalStreak,
-    };
-  },
-);
-
-/*If the current streak is expired. Determined by when it was last updated. */
-export function isGoalStreakExpired(streakLastUpdated: null | Date): boolean {
-  if (streakLastUpdated == null) {
-    return true;
-  }
-
-  const now = new Date();
-  const timeDelta = now.getTime() - streakLastUpdated.getTime();
-  const hoursDelta = timeDelta / (60 * 60 * 1000);
-
-  return hoursDelta > 24;
-}
-
-type StreakInfo = {
-  currentStreak: number;
-  currentStreakStarted: null | Date;
-  longestStreak: number;
-};
 
 export const getMostRecentGoal = cache(
   async (userId: number): Promise<typeof goalsTable.$inferSelect | null> => {
@@ -148,3 +110,25 @@ export const getCheckinOfDay = cache(
     return result;
   },
 );
+
+interface Streak {
+  started: Date | null;
+  current: number;
+  longest: number;
+}
+
+export const getGoalStreak = cache(async (userId: number): Promise<Streak> => {
+  const completedGoals = await db.query.goalsTable.findMany({
+    where: and(eq(goalsTable.userId, userId), eq(goalsTable.completed, true)),
+  });
+  const goalCompletions = completedGoals.map((goal) => goal.createdAt);
+
+  const runs = findRuns(goalCompletions);
+  const currentRun = getCurrentRun(runs, new Date());
+
+  return {
+    longest: findLongestRun(runs),
+    started: currentRun > 0 ? runs[runs.length - 1].start : null,
+    current: currentRun,
+  };
+});

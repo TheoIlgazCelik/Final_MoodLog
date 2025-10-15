@@ -2,12 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-import {
-  getUser,
-  getDailyGoal,
-  getGoalStreak,
-  isGoalStreakExpired,
-} from "@/lib/dal";
+import { getUser, getDailyGoal, getGoalStreak } from "@/lib/dal";
 import db from "@/lib/db";
 import { goalsTable, usersTable } from "@/lib/schema";
 
@@ -54,34 +49,15 @@ export async function completeGoal(form: FormData): Promise<void> {
   const user = await getUser();
   if (user == null) return;
 
-  const startOfStreak = isGoalStreakExpired(user.goalStreakLastUpdate);
-
-  const { currentStreak } = getGoalStreak(user);
-
-  await db.transaction(async (tx) => {
-    const updated = await tx
-      .update(goalsTable)
-      .set({ completed: true })
-      .where(
-        and(
-          eq(goalsTable.userId, user.id), // Ensure that the user has this permission
-          eq(goalsTable.id, result.data.goalId),
-        ),
-      );
-
-    if (updated.rowCount == 0) return;
-    const newStreak = currentStreak + 1;
-
-    await tx
-      .update(usersTable)
-      .set({
-        currentGoalStreak: newStreak,
-        goalStreakLastUpdate: now,
-        longestGoalStreak: sql`GREATEST(${usersTable.longestGoalStreak}, ${newStreak})`,
-        ...(startOfStreak && { currentGoalStreakStarted: now }),
-      })
-      .where(eq(usersTable.id, user.id));
-  });
+  await db
+    .update(goalsTable)
+    .set({ completed: true })
+    .where(
+      and(
+        eq(goalsTable.userId, user.id),
+        eq(goalsTable.id, result.data.goalId),
+      ),
+    );
 
   redirect("/");
 }
