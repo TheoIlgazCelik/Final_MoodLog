@@ -39,11 +39,28 @@ See the [open issues](https://isgb.otago.ac.nz/cosc345/ramsh721/Group_16/issues)
 ## Development
 ### Environment Variables
 The project uses certain environment variables to configure various secrets and settings. A copy of the variables used for development is on taiga.
-| env-var          | description |
-|-|- |
-| `DATABASE_URL`   | used for connecting with a postgres database. has the format ```postgresql://[user[:password]@][netloc][:port][/dbname][?param1=value1&...]```|
-| `SESSION_SECRET` | used to generate secure user sessions. Can be securely generated via openssl: ```openssl rand -base64 32``` |
-| `GROQ_API_KEY`   | Used to communicate to the groq llm. |
+
+<table>
+   <tr>
+   <td>Variable</td>
+   <td>Description</td>
+   </tr>
+   <tr>
+      <td>`DATABASE_URL`</td>
+      <td>used for connecting with a postgres database. has the format `postgresql://[user[:password]@][netloc][:port][/dbname][?param1=value1&...]`</td>
+   </tr>
+   <tr>
+      <td>`SESSION_SECRET`</td>
+      <td>used to generate secure user sessions. Can be securely generated via openssl:
+      ```shell
+      openssl rand -base64 32
+      ```</td>
+   </tr>
+   <tr>
+      <td>`GROQ_API`</td>
+      <td>Used to communicate with the groq large language model</td>
+   </tr>
+</table>
 
 ### Running Locally
 First install the required dependencies
