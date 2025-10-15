@@ -37,8 +37,8 @@ export default async function RootLayout({
           </div>
         )}
 
-        {/* Navbar below the welcome */}
-        <Navbar />
+          {/* Only show Navbar if user is logged in */}
+        {user ? <Navbar /> : null}
 
         <main>{children}</main>
         <HelpButton />
