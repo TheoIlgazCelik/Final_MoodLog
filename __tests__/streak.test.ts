@@ -21,6 +21,22 @@ describe("findRuns", () => {
     const result = findRuns(input);
     expect(expected).toEqual(result);
   });
+
+  it("for dates more than 24hours apart but on sequential days to be part of the same run", () => {
+    const input = [
+      new Date("2025-10-11T08:30:00Z"), // 8:30 AM 10/10/2025
+      new Date("2025-10-12T20:30:00Z"), // 8:30 PM 12/10/2025
+    ];
+    const expected = [
+      {
+        start: new Date("2025-10-11T08:30:00Z"),
+        end: new Date("2025-10-12T20:30:00Z"),
+      },
+    ];
+
+    const result = findRuns(input);
+    expect(expected).toEqual(result);
+  });
 });
 
 describe("findLongestRun", () => {
@@ -33,5 +49,12 @@ describe("findLongestRun", () => {
     const expected = 5;
 
     expect(expected).toStrictEqual(findLongestRun(input));
+  });
+  it("the longest run of a span where end and start are the same is 1", () => {
+    const input = [
+      { start: new Date("2025-01-01"), end: new Date("2025-01-01") },
+    ];
+
+    expect(1).toStrictEqual(findLongestRun(input));
   });
 });
