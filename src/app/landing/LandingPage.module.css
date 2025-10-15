@@ -3,7 +3,7 @@
   height: 100vh;
 
   /* Use the SVG as a full-screen background */
-  background-image: url('/frontPage.svg');
+  background-image: url('/front2.svg');
   background-size: cover;       /* fills the whole container */
   background-position: center;  /* centers the image */
   background-repeat: no-repeat; /* prevents tiling */
