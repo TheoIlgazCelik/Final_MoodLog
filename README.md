@@ -36,7 +36,7 @@ It's purpose is to serve as a tool for people to better track and understand the
 
 See the [open issues](https://isgb.otago.ac.nz/cosc345/ramsh721/Group_16/issues) for a list of known issues.
 
-## Usage
+## Development
 ### Environment Variables
 The project uses certain environment variables to configure various secrets and settings. A copy of the variables used for development is on taiga.
 | env-var          | description |
@@ -45,7 +45,7 @@ The project uses certain environment variables to configure various secrets and 
 | `SESSION_SECRET` | used to generate secure user sessions. Can be securely generated via openssl: ```openssl rand -base64 32``` |
 | `GROQ_API_KEY`   | Used to communicate to the groq llm. |
 
-### Development Environment
+### Running Locally
 First install the required dependencies
 ```
 npm i .
