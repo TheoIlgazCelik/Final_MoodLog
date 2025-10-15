@@ -17,7 +17,6 @@ export default async function Navbar() {
         <li><Link href="/chatbot">AI Buddy</Link></li>
         <li><Link href="/journal">Journal Entry</Link></li>
         <li><Link href="/calming-sounds">Calming Sounds</Link></li>
-        <li><Link href="/mood-log">Mood Log</Link></li>
       </ul>
 
       {user ? (

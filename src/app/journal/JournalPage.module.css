@@ -1,7 +1,7 @@
 .journalContent {
   display: flex;
   flex-direction: row;
-  align-items: stretch; /* make children (sidebar + main) equal height */
+  align-items: stretch; 
 }
 
 .journalSidebar {
@@ -10,17 +10,22 @@
   border: 1px solid #ccc;
   display: flex;
   flex-direction: column;
-  max-height: 100%; /* don’t overflow container */
-  overflow: hidden; /* cut off child overflow */
+  max-height: 100%; 
+  overflow: hidden; 
   margin-right: 30px;
 }
 
 .entriesList {
-  flex: 1 1 auto;     /* take up leftover space */
-  overflow-y: auto;   /* scroll only this part */
-  min-height: 0;      /* required for flex scrolling */
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
 }
 
+.sidebarContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 
 .journalSidebar.closed {
   border: none;;
@@ -42,6 +47,29 @@
 }
 
 .deleteButton:hover {
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  align-content: center;
+  padding-top: 15px;
+  margin-top: auto;
+}
+
+.pageNumber {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.pageButton {
+  width: 20px;
+  height: 20px;
+  background-color: transparent;
+  border: none;
+}
+
+.pageButton:hover {
   cursor: pointer;
 }
 

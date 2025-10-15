@@ -1,7 +1,7 @@
 :root {
   --background: #fbfcf7;
-  --text-primary: #000000;
-  --text-secondary: #4a4a4a;
+  /* --text-primary: #000000;
+  --text-secondary: #4a4a4a; */
   --link-color: #0066cc;
   /* Added for better link visibility */
 }
@@ -27,7 +27,7 @@
 @media (prefers-color-scheme: light) {
   :root {
     --background: #ffffff;
-    --foreground: #171717;
+    /* --foreground: #171717; */
   }
 }
 

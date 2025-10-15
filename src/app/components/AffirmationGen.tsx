@@ -2,11 +2,60 @@
 
 import { useState, useEffect } from 'react';
 import styles from './AffirmationGen.module.css';
+import Image from 'next/image';
 
+/* AI generated daily affirmation */ 
 export default function AffirmationGen() {
   const [affirmation, setAffirmation] = useState('');
   const [loading, setLoading] = useState(true);
+  const [saved, setSaved] = useState(false);
 
+  /* Function to add/remove the affirmation to/from the users favourite affirmations */
+  const saveAffirmation = async (affirmation: string) => {
+    setSaved(prev => !prev);
+    if(saved){
+      // add affirmation to the affirmations table
+      try {
+        const response = await fetch('/api/affirmations', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ text: affirmation}),
+        });
+
+        if (!response.ok) {
+          console.error('Failed to save affirmation');
+        } else {
+          alert("Saved!")
+        }
+      } catch (err) {
+        console.error('Error saving affirmation:', err);
+      }
+      
+    } else {
+      // remove affirmation from the affirmations table where the text = affirmations...
+      try {
+        const response = await fetch('/api/affirmations', {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ text: affirmation})
+        });
+
+        if(!response.ok){
+          console.error('Failed to remove affirmation');
+        } else {
+          alert("removed")
+        }
+      } catch (err) {
+        console.error('Error deleting affirmation:', err);
+      }
+    }
+  };
+
+  // When component first loads, get AI to generate it and set the local state
   useEffect(() => {
     const fetchAffirmation = async () => {
       try {
@@ -59,7 +108,18 @@ export default function AffirmationGen() {
       {loading ? (
         <p className={styles.quote}>Loading your daily inspiration...</p>
       ) : (
+        <div className={styles.quoteWrapper}>
         <p className={styles.quote}>{affirmation}</p>
+        <button className={styles.saveAffirmationButton} onClick={() => saveAffirmation(affirmation)}>
+          <Image 
+            className={styles.saveIcon}
+            src={saved ? "/save-icon.png" : "/saved-icon.png"}
+            alt={saved ? "unsave" : "save" }
+            width={20}
+            height={20}
+          />
+        </button>
+        </div>
       )}
     </div>
   );

@@ -1,11 +1,11 @@
-
-
+import { getUser } from "@/lib/dal";
 import type { Metadata } from "next";
-import "./globals.css";
-import Navbar from "./components/Navbar";
-import { getUser } from "@/lib/dal";         
-import HelpButton from "./components/HelpButton"; 
 import waveGif from "./assets/wave.gif";
+import HelpButton from "./components/HelpButton";
+import Navbar from "./components/Navbar";
+import "./globals.css";
+import AffirmationGen from "./components/AffirmationGen";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "MoodLog",
@@ -25,8 +25,15 @@ export default async function RootLayout({
         {/* Welcome message ABOVE navbar */}
         {user && (
           <div className="welcomeAboveNav">
-            Welcome, {user.firstName}
-            <img src={waveGif.src} alt="wave" className="welcome-gif" />
+            Welcome{user.firstName ? `, ${user.firstName}` : ""}
+            <Image
+              src={waveGif.src}
+              alt="wave"
+              unoptimized
+              className="welcome-gif"
+              width={200}
+              height={200}
+            />
           </div>
         )}
 

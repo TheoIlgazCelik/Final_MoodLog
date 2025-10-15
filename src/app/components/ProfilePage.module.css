@@ -1,0 +1,237 @@
+.profileBox {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  font-family: "Inter", system-ui, sans-serif;
+  color: #333;
+  transition: all 0.2s ease-in-out;
+}
+
+.changePasswordWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+}
+
+.profileHeader {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #222;
+  text-align: center;
+}
+
+.detailName,
+.label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #444;
+}
+
+.detailNameLink {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--link-color);
+}
+
+.changePasswordP {
+  display: block;
+  margin-top: 30px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: blue;
+  border-top: 1px solid #ccc;
+  padding-top: 25px;
+}
+
+.changePasswordP:hover {
+  cursor: pointer;
+}
+
+.detailInput {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.detailInput:focus {
+  border-color: #0070f3;
+  box-shadow: 0 0 0 2px rgba(0, 112, 243, 0.15);
+}
+
+/* Buttons */
+.profileBox button {
+  background-color: #0070f3;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-top: 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.profileBox button:hover {
+  background-color: #0059c9;
+  transform: translateY(-1px);
+}
+
+.profileBox button:active {
+  transform: translateY(0);
+}
+
+/* Edit/Back buttons */
+.editButton {
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+.editButton button {
+  background-color: #444;
+}
+
+.editButton button:hover {
+  background-color: #000;
+}
+
+/* Password field */
+.inputGroup {
+  position: relative;
+  margin-top: 15px;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.inputField {
+  width: 100%;
+  padding-right: 40px;
+}
+
+/* Hobby input spacing */
+.passwordInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.eyeIcon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+}
+
+.showPasswordButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Error messages */
+.error {
+  color: #d93025;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  list-style-type: none;
+}
+
+/* Hobbies section */
+.deleteButton {
+  margin-left: 10px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: transform 0.2s ease;
+}
+
+.deleteButton:hover {
+  transform: scale(1.1);
+}
+
+/* Hobby input spacing */
+.hobbyInput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.profileBox form > div input {
+  flex: 1;
+}
+
+/* Profile viewing styles */
+.noNameView {
+  background: #f8f9fb;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.nameView p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.noNameView p {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+.setupIncompleteNotice {
+  text-align: center;
+}
+
+.finishSetupPrompt {
+  background: none;
+  color: #0070f3;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.finishSetupPrompt:hover {
+  text-decoration: underline;
+}
+
+.profileBox ul {
+  list-style-type: disc;
+  margin: 5px 0 0 20px;
+  padding: 0;
+}
+
+.profileBox ul li {
+  margin: 4px 0;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .profileBox {
+    padding: 20px;
+  }
+
+  .profileHeader {
+    font-size: 1.5rem;
+  }
+
+  .profileBox button {
+    width: 100%;
+  }
+}

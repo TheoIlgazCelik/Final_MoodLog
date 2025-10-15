@@ -11,6 +11,19 @@ export const usersTable = pgTable("users", {
   password: t.varchar({ length: 255 }).notNull(),
 });
 
+export const hobbiesTable = pgTable("hobbies", {
+  id: t.serial().notNull().primaryKey(),
+  hobby1: t.varchar({ length: 255 }),
+  hobby2: t.varchar({ length: 255 }),
+  hobby3: t.varchar({ length: 255 }),
+  hobby4: t.varchar({ length: 255 }),
+  hobby5: t.varchar({ length: 255 }),
+  userId: t
+      .serial("user_id")
+      .notNull()
+      .references(() => usersTable.id),
+})
+
 export const affirmationsTable = pgTable("affirmations", {
   id: t.serial().notNull().primaryKey(),
   text: t.varchar({ length: 255 }),
@@ -57,7 +70,6 @@ export const goalsTable = pgTable("goals", {
   completed: t.boolean("completed").notNull().default(false),
 });
 
-// This
 export const possibleMoods = [
   "Happy",
   "Sad",
@@ -65,7 +77,9 @@ export const possibleMoods = [
   "Excited",
   "Tired",
 ] as const;
+
 export const moodsEnum = t.pgEnum("moods_enum", possibleMoods);
+
 export const checkInsTable = pgTable(
   "check_ins",
   {

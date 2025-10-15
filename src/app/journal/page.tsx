@@ -12,6 +12,7 @@ type JournalEntry = {
   createdAt: string;
 }
 
+/* Journal page, uses the Quill rich text editor */
 const JournalPage: React.FC = () => {
   const quillRef = useRef<RichTextEditorHandle>(null);
 
@@ -19,9 +20,23 @@ const JournalPage: React.FC = () => {
   const [journals, setJournals] = useState<JournalEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentEntry, setCurrent] = useState<JournalEntry | null>(null); 
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const formattedJournals = journals.map(entry => {
+    const date = new Date(entry.createdAt);
+    const formattedDate = date.toLocaleDateString("en-GB");
+    return { ...entry, formattedDate };
+  });
+
+  const entriesPerPage = 6;
+  const totalPages = Math.ceil(formattedJournals.length / entriesPerPage);
+  const startIndex = (currentPage - 1) * entriesPerPage;
+  const endIndex = startIndex + entriesPerPage;
+  const currentEntries = formattedJournals.slice(startIndex, endIndex);
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
+  /* Run when page first mounts to fetch the users existing journal entries */
   useEffect(() => {
     const fetchJournals = async () => {
         try{
@@ -43,7 +58,8 @@ const JournalPage: React.FC = () => {
 
   if(loading) return <p> Loading... </p>;
   
-  const saveEntry = async () => {
+  /* Function to save a journal entry */
+  const saveEntry = async (fromNew: boolean) => {
     const title =
       document.querySelector<HTMLInputElement>(`.${styles.titleInput}`)
         ?.value ?? "";
@@ -62,12 +78,16 @@ const JournalPage: React.FC = () => {
     const data = await res.json();
     if (data.success) {
         if (currentEntry) {
-            alert("Updated!");
+            if(!fromNew){
+              alert("Updated!");
+            }
             setJournals(prev =>
                 prev.map(j => (j.id === data.entry.id ? data.entry : j))
             );
         } else {
-            alert("Saved!");
+            if(!fromNew){
+              alert("Saved!");
+            }
             setJournals(prev => [data.entry, ...prev]);
             setCurrent(data.entry);
         }
@@ -77,6 +97,7 @@ const JournalPage: React.FC = () => {
 
   };
 
+  /* Function to load an existing journal entry into the text editor */
   const loadEntry = async (entry: JournalEntry) => {
     setCurrent(entry);
     quillRef.current?.setContent(entry.text);
@@ -84,13 +105,14 @@ const JournalPage: React.FC = () => {
     if (titleInput) titleInput.value = entry.title || "";
   }
 
+  /* Function to create a new journal entry */
   const newEntry = async () => {
     const titleInput = document.querySelector<HTMLInputElement>(`.${styles.titleInput}`);
     const content = (quillRef.current?.getContent() ?? "").trim();
     const title = (titleInput?.value || "").trim();
 
     if ( title || content ) {
-        await saveEntry();
+        await saveEntry(true);
     }
 
     if (titleInput) titleInput.value = "";
@@ -99,6 +121,7 @@ const JournalPage: React.FC = () => {
 
   }
 
+  /* Function to delete a journal entry */
   const deleteEntry = async (entryId: number) => {
     const titleInput = document.querySelector<HTMLInputElement>(`.${styles.titleInput}`);
 
@@ -129,12 +152,14 @@ const JournalPage: React.FC = () => {
     }
   }
 
+  /* Page browsing functions for pagination */
+  const nextPage = () => {
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+  };
 
-  const formattedJournals = journals.map(entry => {
-    const date = new Date(entry.createdAt);
-    const formattedDate = date.toLocaleDateString("en-GB");
-    return { ...entry, formattedDate };
-  });
+  const prevPage = () => {
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
+  };
 
   return (
     <div className={styles.container}>
@@ -143,6 +168,8 @@ const JournalPage: React.FC = () => {
       </header>
 
       <div className={styles.journalContent}>
+
+        {/* Sidebar containing all of the users journal entries */}
         <aside
           className={`${styles.journalSidebar} ${sidebarOpen ? "" : styles.closed}`}
         >
@@ -178,10 +205,10 @@ const JournalPage: React.FC = () => {
                 <h3>Entries</h3>
               </div>
               <div className={styles.entriesList}>
-                {formattedJournals.length === 0 ? (
+                {currentEntries.length === 0 ? (
                   <p className={styles.noEntries}>No journal entries yet.</p>
                 ) : (
-                  formattedJournals.map((entry) => (
+                  currentEntries.map((entry) => (
                     <div key={entry.id} className={styles.entryItem}>
                       <div className={styles.entryDetails} onClick={() => loadEntry(entry)}>
                         <h4>{entry.title || "Untitled"}</h4>
@@ -203,16 +230,45 @@ const JournalPage: React.FC = () => {
                   ))
                 )}
               </div>
+              <div className={styles.pagination}>
+                <button
+                  onClick={prevPage}
+                  disabled={currentPage === 1}
+                  className={styles.pageButton}
+                >
+                  <Image 
+                    src="/left-arrow.png"
+                    alt="left arrow"
+                    width={20}
+                    height={20}
+                  />
+                </button>
+                <span className={styles.pageNumber}>{currentPage} / {totalPages}</span>
+                <button
+                  onClick={nextPage}
+                  disabled={currentPage === totalPages}
+                  className={styles.pageButton}
+                >
+                  <Image 
+                    src="/right-arrow.png"
+                    alt="right arrow"
+                    width={20}
+                    height={20}
+                  />
+                </button>
+              </div>
             </div>
           )}
         </aside>
+
+        {/* The journal main area, loads JournalEditor for the text editor */}
         <main className={styles.main}>
           <h2>Your Journal</h2>
           <p>Reflect on your day and track your mood</p>
           <div className={styles.journalEditor}>
             <div className={styles.journalEditorHeader}>
               <textarea placeholder="Title" className={styles.titleInput} />
-              <button className={styles.saveBtn} onClick={saveEntry}>
+              <button className={styles.saveBtn} onClick={() => saveEntry(false)}>
                 Save
               </button>
             </div>

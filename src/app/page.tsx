@@ -3,29 +3,52 @@
 import GoalStatus from "@/app/components/GoalStatus";
 import MoodCalendar from "@/app/components/MoodCalendar";
 import StreakTracker from "@/app/components/StreakTracker";
-import { getUser, getGoalStreak } from "@/lib/dal";
 import styles from "./HomePage.module.css";
 import HeroMessage from "./HeroMessage";
 import Affirmation from "./components/AffirmationGen";
+import { getUser, hasCheckedInToday, getGoalStreak } from "@/lib/dal";
+import ToDoList from "./components/ToDoList";
+import CheckIn from "./components/CheckIn";
 
 export default async function HomePage() {
   const user = await getUser();
+  if (!user) return null;
+
+  const hasCheckedIn = await hasCheckedInToday(user.id);
 
   return (
     <div className={styles.container}>
       <main className={styles.main}>
-        {user && (
+        <div className={styles.topSection}>
           <HeroMessage
             firstName={user.firstName ?? ""}
             streak={(await getGoalStreak(user.id)).current}
             isFirstLogin={!user.initComplete}
           />
-        )}
+          <Affirmation />
+        </div>
+        <div className={styles.mainLayout}>
+          {/* conditionally render check in if they haven't checked in today */}
+          {hasCheckedIn && (
+            <div className={styles.checkinWrapper}>
+              <CheckIn />
+            </div>
+          )}
+          <div className={styles.mainLayout2}>
+            <div className={styles.streakContainer}>
+              <StreakTracker />
+              <GoalStatus />
+            </div>
 
-        {user && <Affirmation />}
-        {user && <StreakTracker />}
-        {user && <GoalStatus />}
-        {user && <MoodCalendar />}
+            <div className={styles.todoWrapper}>
+              <ToDoList />
+            </div>
+
+            <div className={styles.moodWrapper}>
+              <MoodCalendar />
+            </div>
+          </div>
+        </div>
       </main>
     </div>
   );

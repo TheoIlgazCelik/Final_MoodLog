@@ -10,42 +10,59 @@ import Quill from "quill";
 import "quill/dist/quill.snow.css";
 import styles from "./QuillEditor.module.css";
 
+/* Define a type for the public methods of the editor */
 export type RichTextEditorHandle = {
   getContent: () => string;
+  setContent: (delta: string) => void;
 };
 
+/* 
+  Quill editor component, wraps the Quill editor
+  uses forwardRef so that the parent can interact with the quill instance
+*/
 const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
-  const editorRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const quillRef = useRef<Quill | null>(null);
+  const initializedRef = useRef(false);
 
   useEffect(() => {
-    const editorEl = editorRef.current;
-    if (editorEl && !quillRef.current) {
-      editorEl.innerHTML = ""; // Clear any existing content
+    // Prevent double initialization in StrictMode
+    if (initializedRef.current) return;
+    
+    const container = containerRef.current;
+    if (!container) return;
 
-      quillRef.current = new Quill(editorEl, {
-        theme: "snow",
-        modules: {
-          toolbar: [
-            [{ header: [1, 2, 3, false] }],
-            ["bold", "italic", "underline", "strike"],
-            [{ list: "ordered" }, { list: "bullet" }],
-            ["link"],
-            ["clean"],
-          ],
-        },
-        placeholder: "What's on your mind?",
-      });
-    }
+    // Clear any existing content (in case of remount)
+    container.innerHTML = '<div></div>';
+    const editorDiv = container.firstChild as HTMLDivElement;
+
+    // Define the elements and style of the Quill Editor
+    quillRef.current = new Quill(editorDiv, {
+      theme: "snow",
+      modules: {
+        toolbar: [
+          [{ header: [1, 2, 3, false] }],
+          ["bold", "italic", "underline", "strike"],
+          [{ list: "ordered" }, { list: "bullet" }],
+          ["link"],
+          ["clean"],
+        ],
+      },
+      placeholder: "What's on your mind?",
+    });
+
+    initializedRef.current = true;
 
     return () => {
-      if (quillRef.current && editorEl) {
-        editorEl.innerHTML = "";
-        quillRef.current = null;
-      }
+
     };
   }, []);
 
+  /* 
+    Expose specific methods to the parent component via the ref.
+    useImperativeHandle() lets parent components call ref.current.getContent() or setContent()
+    directly
+  */
   useImperativeHandle(ref, () => ({
     getContent: () => {
       if (quillRef.current) {
@@ -71,9 +88,9 @@ const QuillEditor = forwardRef<RichTextEditorHandle>((_, ref) => {
 
   return (
     <div className={styles.myQuillWrapper}>
-        <div ref={editorRef} className={styles.quillEditor} />
+      <div ref={containerRef} />
     </div>
-  )
+  );
 });
 
 QuillEditor.displayName = "QuillEditor";

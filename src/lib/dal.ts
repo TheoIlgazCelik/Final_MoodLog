@@ -13,6 +13,7 @@ import {
   sessionsTable,
   goalsTable,
   checkInsTable,
+  hobbiesTable,
 } from "@/lib/schema";
 import { redirect } from "next/navigation";
 
@@ -56,6 +57,17 @@ export const getDetails = cache(
   },
 );
 
+export const getHobbies = cache(
+  async (): Promise<undefined | typeof hobbiesTable.$inferSelect> => {
+    const user = await getUser();
+    if (!user) redirect("/details");
+
+    return db.query.hobbiesTable.findFirst({
+      where: eq(hobbiesTable.userId, user.id),
+    });
+  },
+);
+
 export const getMostRecentGoal = cache(
   async (userId: number): Promise<typeof goalsTable.$inferSelect | null> => {
     const rows = await db
@@ -72,7 +84,10 @@ export const getMostRecentGoal = cache(
     return rows[0];
   },
 );
-
+/*goal gets deleted  */
+export const deleteDailyGoal = cache(async (goalId: number): Promise<void> => {
+  await db.delete(goalsTable).where(eq(goalsTable.id, goalId));
+});
 /*gets the most recent goal and checks to ensure it was created today.*/
 export const getDailyGoal = cache(
   async (userId: number): Promise<typeof goalsTable.$inferSelect | null> => {
@@ -110,6 +125,17 @@ export const getCheckinOfDay = cache(
     return result;
   },
 );
+
+export const hasCheckedInToday = cache(async (userId: number) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const result = await db
+    .select()
+    .from(checkInsTable)
+    .where(and(eq(checkInsTable.userId, userId), eq(checkInsTable.date, today)))
+    .limit(1);
+  return result.length > 0;
+});
 
 interface Streak {
   started: Date | null;

@@ -1,49 +1,65 @@
-/*monday through sunday*/
 .container {
-  width: 300px;
-  margin: 0;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
   padding: 10px 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  font-family: "Inter", sans-serif;
 }
 
 .container li {
-  list-style-type: none;
-  display: inline-block;
-  width: 13.6%;
-  text-align: center;
-  height: 24px;
-
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .weekday {
-  background-color: #ddd;
-  padding: 5px 0;
+  font-weight: 600;
+  background-color: #e0e0e0;
+  color: #333;
 }
 
 .day {
-  background-color: #f0f0f0;
-  color: #777;
-  font-size: 12px;
-  padding: 5px 0;
+  font-size: 14px;
+  background-color: #f9f9f9;
+  color: #555;
+  cursor: default;
 }
 
+/* Mood colors */
 .day[data-mood="Happy"] {
-  color: green;
+  background-color: #d4edda;
+  color: #155724;
 }
 
 .day[data-mood="Sad"] {
-  color: blue;
+  background-color: #cce5ff;
+  color: #004085;
 }
 
 .day[data-mood="Anxious"] {
-  color: orange;
+  background-color: #fff3cd;
+  color: #856404;
 }
 
 .day[data-mood="Excited"] {
-  color: gold;
+  background-color: #ffeeba;
+  color: #856404;
 }
 
 .day[data-mood="Tired"] {
-  color: lightblue;
+  background-color: #e2e3e5;
+  color: #6c757d;
+}
+
+/* Optional: subtle hover effect */
+.day:hover {
+  transform: translateY(-2px);
+  background-color: #e0e0e0;
 }
