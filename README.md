@@ -66,7 +66,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Tests
 ### End To End Tests using Playwright
-[playwright documentation]()
+[playwright](https://playwright.dev/)
 
 1. Build the webserver
 ```shell
@@ -78,7 +78,7 @@ npx playwright test --ui
 ```
 
 ### Unit Tests using Jest
-[jest documentation]()
+[jest](https://jestjs.io/)
 ```
 npx jest
 ```
