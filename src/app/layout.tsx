@@ -4,7 +4,6 @@ import waveGif from "./assets/wave.gif";
 import HelpButton from "./components/HelpButton";
 import Navbar from "./components/Navbar";
 import "./globals.css";
-import AffirmationGen from "./components/AffirmationGen";
 import Image from "next/image";
 
 export const metadata: Metadata = {

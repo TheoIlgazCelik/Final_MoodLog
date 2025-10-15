@@ -1,14 +1,10 @@
 "use server";
 
-import { possibleMoods } from "@/lib/schema";
+import { possibleMoods, checkInsTable } from "@/lib/schema";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-
 import db from "@/lib/db";
-import { checkInsTable } from "@/lib/schema";
 import { getUser } from "@/lib/dal";
-import { DrizzleQueryError } from "drizzle-orm";
-import { DatabaseError } from "pg";
 
 export async function logMood(
   state: LogState,
@@ -25,29 +21,31 @@ export async function logMood(
   const user = await getUser();
   if (user == null) return;
 
+  // Ensure local (not UTC) date, so midnight boundaries are correct
   const now = new Date();
-  now.setHours(0,0,0,0);
+  const localDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
   try {
-    await db.insert(checkInsTable).values({
-      userId: user.id,
-      date: now,
-      mood: result.data.mood,
-    });
-  } catch (err) {
-    if (err instanceof DrizzleQueryError) {
-      if (err.cause instanceof DatabaseError) {
-        // Unique constraint violation.
-        if (err.cause.code === "23505") {
-          return { message: "Checkin for today already completed" };
-        }
-      }
-    }
+    await db
+      .insert(checkInsTable)
+      .values({
+        userId: user.id,
+        date: localDate,
+        mood: result.data.mood,
+      })
+      // If user + date pair exists, update mood so as to not violate unique constraint
+      .onConflictDoUpdate({
+        target: [checkInsTable.userId, checkInsTable.date],
+        set: { mood: result.data.mood },
+      });
 
-    throw err;
+    console.log(`Mood for ${localDate.toDateString()} set to: ${result.data.mood}`);
+  } catch (err) {
+    console.error("Error logging mood:", err);
+    return { message: "Something went wrong saving your mood." };
   }
 
-  redirect("/");
+  return { message: "Mood logged", mood: result.data.mood };
 }
 
 const LogSchema = z.object({
@@ -62,6 +60,7 @@ type LogState =
     }
   | {
       message: string;
+      mood?: (typeof possibleMoods)[number];
     }
   | null
   | undefined;

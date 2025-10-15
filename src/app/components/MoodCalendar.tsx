@@ -23,7 +23,10 @@ function startingDay(): number {
 
 function getDate(day: number): Date {
   const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth(), day + 1);
+  
+  const d = new Date(now.getFullYear(), now.getMonth(), day + 1);
+  d.setHours(0,0,0,0);
+  return d;
 }
 
 // SVG embeded here. Not the greatest but whatever.

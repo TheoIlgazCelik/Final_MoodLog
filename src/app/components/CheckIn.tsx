@@ -2,11 +2,20 @@
 
 import styles from "./CheckIn.module.css";
 import { logMood } from "@/app/actions/moodlog";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
 /* Check in for user to log their daily mood */
-export default function CheckIn () {
+export default function CheckIn() {
   const [state, logMoodAction] = useActionState(logMood, null);
+
+  useEffect(() => {
+    if (state && "mood" in state) {
+      alert(`Mood saved: ${state.mood}`);
+      window.location.reload();
+    } else if (state && "errors" in state) {
+      console.log("Errors logging mood:", state.errors);
+    }
+  }, [state]);
 
   return (
     <div className={styles.cardContainer}>
