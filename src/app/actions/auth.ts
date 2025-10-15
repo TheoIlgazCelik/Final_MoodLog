@@ -13,10 +13,10 @@ import { usersTable } from "@/lib/schema";
 import * as argon2 from "argon2";
 
 export async function signup(
-  state: LoginState,
+  state: SignupState,
   form: FormData,
-): Promise<LoginState> {
-  const result = LoginSchema.safeParse({
+): Promise<SignupState> {
+  const result = SignupSchema.safeParse({
     email: form.get("email"),
     password: form.get("password"),
   });
@@ -55,7 +55,10 @@ export async function login(
   const fields = result.data;
 
   const user = await checkUserCredentials(fields.email, fields.password);
-  if (!user) return;
+  if (!user)
+    return {
+      errors: { password: ["invalid password"] },
+    };
 
   await terminateSession(); // If the user was already logged in.
   await initSession(user.id);
@@ -104,6 +107,21 @@ async function createUser(
 
 const LoginSchema = z.object({
   email: z.email(),
+  password: z.string(),
+});
+
+// State type for form error handling
+type LoginState =
+  | {
+      errors: z.core.$ZodFlattenedError<
+        (typeof LoginSchema)["shape"]
+      >["fieldErrors"];
+    }
+  | null
+  | undefined;
+
+const SignupSchema = z.object({
+  email: z.email(),
   password: z
     .string()
     .min(8, { message: "password must be at least 8 characters" })
@@ -115,7 +133,7 @@ const LoginSchema = z.object({
       message: "password must contain at least 1 lowercase letter",
     })
     .refine((p) => /[0-9]/.test(p), {
-      message: "password must contain at least one digit",
+      message: "password must contain at least 1 digit",
     })
     .refine((p) => /[!@#$%^&*]/.test(p), {
       message: "password must contain at least 1 special character",
@@ -123,10 +141,10 @@ const LoginSchema = z.object({
 });
 
 // State type for form error handling
-type LoginState =
+type SignupState =
   | {
       errors: z.core.$ZodFlattenedError<
-        (typeof LoginSchema)["shape"]
+        (typeof SignupSchema)["shape"]
       >["fieldErrors"];
     }
   | null

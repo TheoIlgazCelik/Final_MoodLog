@@ -12,8 +12,9 @@ export default function AffirmationGen() {
 
   /* Function to add/remove the affirmation to/from the users favourite affirmations */
   const saveAffirmation = async (affirmation: string) => {
-    setSaved(prev => !prev);
-    if(saved){
+    const nextSaved = !saved;
+    setSaved(nextSaved);
+    if(nextSaved){
       // add affirmation to the affirmations table
       try {
         const response = await fetch('/api/affirmations', {
@@ -102,6 +103,24 @@ export default function AffirmationGen() {
     fetchAffirmation();
   }, []); // Empty dependency array means this runs once on component mount
 
+  useEffect(() => {
+    const isSaved = async () => {
+      try {
+        const res = await fetch(`/api/affirmations/check?text=${encodeURIComponent(affirmation)}`);
+        if(!res.ok){ // if affirmation not in the user's saved affirmations, set saved to false
+          return;
+        } 
+        const data = await res.json();
+        setSaved(data.saved);// set the saved value to whatever the endpoint returns
+      } catch (err) {
+        console.error("Error checking saved status: ", err);
+      }
+      
+    }
+
+    isSaved();
+  }, [affirmation])
+
    return (
     <div className={styles.quoteContainer}>
       <div className={styles.header}>Daily Reminder</div>
@@ -113,7 +132,7 @@ export default function AffirmationGen() {
         <button className={styles.saveAffirmationButton} onClick={() => saveAffirmation(affirmation)}>
           <Image 
             className={styles.saveIcon}
-            src={saved ? "/save-icon.png" : "/saved-icon.png"}
+            src={saved ? "/saved-icon.png" : "/save-icon.png"}
             alt={saved ? "unsave" : "save" }
             width={20}
             height={20}

@@ -9,6 +9,7 @@ export default async function Navbar() {
   return (
     <nav className={styles.navbar}>
       <div className={styles.left}></div>
+      <div className={styles.left}></div>
 
       {/* Only show main tabs if user is logged in */}
       {user && (
