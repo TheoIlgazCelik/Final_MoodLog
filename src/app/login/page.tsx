@@ -2,6 +2,8 @@
 
 import React, { useActionState, useState } from "react";
 import styles from "./LoginPage.module.css";
+import frontPage from "@/app/assets/frontPage.svg";
+
 
 import Link from "next/link";
 

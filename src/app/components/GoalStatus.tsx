@@ -140,7 +140,7 @@ export default async function GoalStatus() {
         </div>
       ) : (
         <div className={styles.emptyState}>
-          <p className={styles.emptyText}>No goals yet. Add one below!</p>
+          <p className={styles.emptyText}>No goal yet. Add one below!</p>
         </div>
       )}
 
