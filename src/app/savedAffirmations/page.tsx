@@ -41,6 +41,7 @@ export default async function SavedAffirmationsPage() {
             <li key={a.id}>
               <p>{a.text}</p>
               <p className={styles.savedDate}>Saved on {new Date(a.dateAdded).toLocaleDateString()}</p>
+
             </li>
           ))}
         </ul>
