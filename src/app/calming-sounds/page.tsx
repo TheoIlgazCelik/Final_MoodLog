@@ -1,10 +1,12 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef, useState } from 'react';
-import styles from './CalmingSounds.module.css';
+import React, { useEffect, useRef, useState } from "react";
+import styles from "./CalmingSounds.module.css";
 
 declare global {
   interface Window {
+    // TODO: Determine concrete type that should be used here instead of any.
+    /* eslint-disable @typescript-eslint/no-explicit-any */
     YT: any;
     onYouTubeIframeAPIReady: () => void;
   }
@@ -16,67 +18,177 @@ interface Track {
 }
 
 const tracks: Record<string, Track[]> = {
-  '🌊 Nature Sounds': [
-    { title: 'Ocean Waves', url: 'https://www.youtube.com/embed/bn9F19Hi1Lk?si=pIgIvK5VEP00OGgF' },
-    { title: 'Forest Rain', url: 'https://www.youtube.com/embed/ubNfkpbxXUs?si=GOPXjLbd82i2mgiS' },
-    { title: 'Birds Chirping', url: 'https://www.youtube.com/embed/rYoZgpAEkFs?si=eiqNir0kU-SKLTpE' },
-    { title: 'Wind in Trees', url: 'https://www.youtube.com/embed/sT5f1jBJHng?si=fOxlnX25KdO6NQ4f' },
-    { title: 'Gentle Lake Waves', url: 'https://www.youtube.com/embed/JMq49PJcKvQ' },
-    { title: 'Rain on a Tent', url: 'https://www.youtube.com/embed/kH-kj6rkQWc' },
-    { title: 'Babbling Brook', url: 'https://www.youtube.com/embed/tnV3TS55TpE' },
-    { title: 'Relaxing Waterfall', url: 'https://www.youtube.com/embed/02NQkhbjALg' },
-
+  "🌊 Nature Sounds": [
+    {
+      title: "Ocean Waves",
+      url: "https://www.youtube.com/embed/bn9F19Hi1Lk?si=pIgIvK5VEP00OGgF",
+    },
+    {
+      title: "Forest Rain",
+      url: "https://www.youtube.com/embed/ubNfkpbxXUs?si=GOPXjLbd82i2mgiS",
+    },
+    {
+      title: "Birds Chirping",
+      url: "https://www.youtube.com/embed/rYoZgpAEkFs?si=eiqNir0kU-SKLTpE",
+    },
+    {
+      title: "Wind in Trees",
+      url: "https://www.youtube.com/embed/sT5f1jBJHng?si=fOxlnX25KdO6NQ4f",
+    },
+    {
+      title: "Gentle Lake Waves",
+      url: "https://www.youtube.com/embed/JMq49PJcKvQ",
+    },
+    {
+      title: "Rain on a Tent",
+      url: "https://www.youtube.com/embed/kH-kj6rkQWc",
+    },
+    {
+      title: "Babbling Brook",
+      url: "https://www.youtube.com/embed/tnV3TS55TpE",
+    },
+    {
+      title: "Relaxing Waterfall",
+      url: "https://www.youtube.com/embed/02NQkhbjALg",
+    },
   ],
-  '🌫️ Ambient Sounds': [
-    { title: 'White Noise', url: 'https://www.youtube.com/embed/5dden6Vqj4A?si=hHkJmCyPqIuQgJpq' },
-    { title: 'Brown Noise', url: 'https://www.youtube.com/embed/RqzGzwTY-6w?si=Qyzf8wkPU54nVUGN' },
-    { title: 'Pink Noise', url: 'https://www.youtube.com/embed/HIkAOMw_sjw?si=Dij9cu_nbALRKcfn' },
-    { title: 'Cafe Ambience', url: 'https://www.youtube.com/embed/h2zkV-l_TbY?si=4BgeVBUgg8mTEFqH' },
-    { title: 'Cozy Crackling Fireplace', url: 'https://www.youtube.com/embed/L_LUpnjgPso' },
-    { title: 'Box Fan White Noise', url: 'https://www.youtube.com/embed/MTJ-_gvNmbA' },
-    { title: 'Library Ambience (rain & quiet)', url: 'https://www.youtube.com/embed/Ab0DhO2gYf0' },
-    { title: 'Rain & Distant Thunder', url: 'https://www.youtube.com/embed/BSmYxnvUDHw' },
-
+  "🌫️ Ambient Sounds": [
+    {
+      title: "White Noise",
+      url: "https://www.youtube.com/embed/5dden6Vqj4A?si=hHkJmCyPqIuQgJpq",
+    },
+    {
+      title: "Brown Noise",
+      url: "https://www.youtube.com/embed/RqzGzwTY-6w?si=Qyzf8wkPU54nVUGN",
+    },
+    {
+      title: "Pink Noise",
+      url: "https://www.youtube.com/embed/HIkAOMw_sjw?si=Dij9cu_nbALRKcfn",
+    },
+    {
+      title: "Cafe Ambience",
+      url: "https://www.youtube.com/embed/h2zkV-l_TbY?si=4BgeVBUgg8mTEFqH",
+    },
+    {
+      title: "Cozy Crackling Fireplace",
+      url: "https://www.youtube.com/embed/L_LUpnjgPso",
+    },
+    {
+      title: "Box Fan White Noise",
+      url: "https://www.youtube.com/embed/MTJ-_gvNmbA",
+    },
+    {
+      title: "Library Ambience (rain & quiet)",
+      url: "https://www.youtube.com/embed/Ab0DhO2gYf0",
+    },
+    {
+      title: "Rain & Distant Thunder",
+      url: "https://www.youtube.com/embed/BSmYxnvUDHw",
+    },
   ],
-  '🎶 Instrumental': [
-    { title: 'Piano Melodies', url: 'https://www.youtube.com/embed/3NycM9lYdRI?si=cmgsxx0T9X7Hu9x' },
-    { title: 'Soft Guitar', url: 'https://www.youtube.com/embed/j4OuCMnY43E?si=qhfzDXKc5MINO-w-' },
-    { title: 'Tibetan Bowl', url: 'https://www.youtube.com/embed/J943xU4mmXY?si=mi8_oM8I8se4iMVV' },
-    { title: 'Flute Serenity', url: 'https://www.youtube.com/embed/XfCgm3ggPWc?si=tQm-b2Fw7NgwFVTs' },
-    { title: 'Soft Piano', url: 'https://www.youtube.com/embed/OeHLHNKQCXA' },
-    { title: 'Tibetan Singing Bowls', url: 'https://www.youtube.com/embed/1tGdIvA1baE' },
-    { title: 'Relaxing Acoustic Guitar', url: 'https://www.youtube.com/embed/ss7EJ-PW2Uk' },
-    { title: 'Native/Flute Ambient', url: 'https://www.youtube.com/embed/Ueh78V0N4Yw' },
-
+  "🎶 Instrumental": [
+    {
+      title: "Piano Melodies",
+      url: "https://www.youtube.com/embed/3NycM9lYdRI?si=cmgsxx0T9X7Hu9x",
+    },
+    {
+      title: "Soft Guitar",
+      url: "https://www.youtube.com/embed/j4OuCMnY43E?si=qhfzDXKc5MINO-w-",
+    },
+    {
+      title: "Tibetan Bowl",
+      url: "https://www.youtube.com/embed/J943xU4mmXY?si=mi8_oM8I8se4iMVV",
+    },
+    {
+      title: "Flute Serenity",
+      url: "https://www.youtube.com/embed/XfCgm3ggPWc?si=tQm-b2Fw7NgwFVTs",
+    },
+    { title: "Soft Piano", url: "https://www.youtube.com/embed/OeHLHNKQCXA" },
+    {
+      title: "Tibetan Singing Bowls",
+      url: "https://www.youtube.com/embed/1tGdIvA1baE",
+    },
+    {
+      title: "Relaxing Acoustic Guitar",
+      url: "https://www.youtube.com/embed/ss7EJ-PW2Uk",
+    },
+    {
+      title: "Native/Flute Ambient",
+      url: "https://www.youtube.com/embed/Ueh78V0N4Yw",
+    },
   ],
-  '🏙️ Urban & Travel': [
-    { title: 'Street Life', url: 'https://www.youtube.com/embed/PheIR5YPQns' },
-    { title: 'Airport Crowd Ambience', url: 'https://www.youtube.com/embed/HYtvnQKfoqY' },
-    { title: 'Night Train Ambience (Rainy Night)', url: 'https://www.youtube.com/embed/GlrhYhvM490' },
-    { title: 'NYC Subway Ambience', url: 'https://www.youtube.com/embed/Sn5F6rnwPzI' },
+  "🏙️ Urban & Travel": [
+    { title: "Street Life", url: "https://www.youtube.com/embed/PheIR5YPQns" },
+    {
+      title: "Airport Crowd Ambience",
+      url: "https://www.youtube.com/embed/HYtvnQKfoqY",
+    },
+    {
+      title: "Night Train Ambience (Rainy Night)",
+      url: "https://www.youtube.com/embed/GlrhYhvM490",
+    },
+    {
+      title: "NYC Subway Ambience",
+      url: "https://www.youtube.com/embed/Sn5F6rnwPzI",
+    },
   ],
 
-  '🏠 Home & Cozy': [
-    { title: 'Cozy Fireplace', url: 'https://www.youtube.com/embed/L_LUpnjgPso' },
-    { title: 'Box Fan White Noise', url: 'https://www.youtube.com/embed/px1PqCX6i8c' },
-    { title: 'Washing Machine Sounds', url: 'https://www.youtube.com/embed/BuoXZ9zqtSY' },
-    { title: 'Rain on Window (Heavy)', url: 'https://www.youtube.com/embed/ttsBzshvens' },
+  "🏠 Home & Cozy": [
+    {
+      title: "Cozy Fireplace",
+      url: "https://www.youtube.com/embed/L_LUpnjgPso",
+    },
+    {
+      title: "Box Fan White Noise",
+      url: "https://www.youtube.com/embed/px1PqCX6i8c",
+    },
+    {
+      title: "Washing Machine Sounds",
+      url: "https://www.youtube.com/embed/BuoXZ9zqtSY",
+    },
+    {
+      title: "Rain on Window (Heavy)",
+      url: "https://www.youtube.com/embed/ttsBzshvens",
+    },
   ],
 
-  '🎧 ASMR & Textures': [
-    { title: 'Page Turning (Newspaper/Page Turning ASMR)', url: 'https://www.youtube.com/embed/ombODTU5R0k' },
-    { title: 'Background ASMR (Tapping, Crinkle)', url: 'https://www.youtube.com/embed/GfcyRxShhsg' },
-    { title: 'Vinyl Crackle / Record Player', url: 'https://www.youtube.com/embed/m5Mz9Tqs9CE' },
-    { title: 'Tapping & Crinkle Compilation', url: 'https://www.youtube.com/embed/jbAy9MwBR-I' },
+  "🎧 ASMR & Textures": [
+    {
+      title: "Page Turning (Newspaper/Page Turning ASMR)",
+      url: "https://www.youtube.com/embed/ombODTU5R0k",
+    },
+    {
+      title: "Background ASMR (Tapping, Crinkle)",
+      url: "https://www.youtube.com/embed/GfcyRxShhsg",
+    },
+    {
+      title: "Vinyl Crackle / Record Player",
+      url: "https://www.youtube.com/embed/m5Mz9Tqs9CE",
+    },
+    {
+      title: "Tapping & Crinkle Compilation",
+      url: "https://www.youtube.com/embed/jbAy9MwBR-I",
+    },
   ],
 
-  '🧘 Meditation & Binaural': [
-    { title: 'Theta Binaural Waves (Deep Meditation)', url: 'https://www.youtube.com/embed/KcU6w1Pr5gc' },
-    { title: '432Hz Healing Music', url: 'https://www.youtube.com/embed/UWS2pIXvLdQ' },
-    { title: 'Tibetan Singing Bowls (Sound Bath)', url: 'https://www.youtube.com/embed/1tGdIvA1baE' },
-    { title: 'Isochronic Sleep Cycle / Tones', url: 'https://www.youtube.com/embed/kqOR-SIswww' },
+  "🧘 Meditation & Binaural": [
+    {
+      title: "Theta Binaural Waves (Deep Meditation)",
+      url: "https://www.youtube.com/embed/KcU6w1Pr5gc",
+    },
+    {
+      title: "432Hz Healing Music",
+      url: "https://www.youtube.com/embed/UWS2pIXvLdQ",
+    },
+    {
+      title: "Tibetan Singing Bowls (Sound Bath)",
+      url: "https://www.youtube.com/embed/1tGdIvA1baE",
+    },
+    {
+      title: "Isochronic Sleep Cycle / Tones",
+      url: "https://www.youtube.com/embed/kqOR-SIswww",
+    },
   ],
-
 };
 
 function extractYouTubeId(urlOrId?: string) {
@@ -89,21 +201,27 @@ function extractYouTubeId(urlOrId?: string) {
     if (shortMatch) return shortMatch[1];
     const watchMatch = urlOrId.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
     if (watchMatch) return watchMatch[1];
-    const lastPath = urlOrId.split('/').pop()?.split('?')[0];
+    const lastPath = urlOrId.split("/").pop()?.split("?")[0];
     if (lastPath && /^[a-zA-Z0-9_-]{6,}$/.test(lastPath)) return lastPath;
-  } catch (e) { }
+  } catch {}
   return null;
 }
 
 function makeSafeId(raw: string) {
-  return 'player_' + raw.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_');
+  return (
+    "player_" +
+    raw
+      .replace(/\s+/g, "_")
+      .replace(/[^a-zA-Z0-9_-]/g, "_")
+      .replace(/_+/g, "_")
+  );
 }
 
 export default function CalmingSoundsPage() {
   const playerRefs = useRef<Record<string, any>>({});
   const [readyMap, setReadyMap] = useState<Record<string, boolean>>({});
   const scrollRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     let destroyed = false;
@@ -115,11 +233,12 @@ export default function CalmingSoundsPage() {
         if (safeId === activeSafeId) return;
         const p = playerRefs.current[safeId];
         try {
-          const state = typeof p?.getPlayerState === 'function' ? p.getPlayerState() : null;
+          const state =
+            typeof p?.getPlayerState === "function" ? p.getPlayerState() : null;
           if (state === YT.PlayerState.PLAYING) {
             p.pauseVideo();
           }
-        } catch { }
+        } catch {}
       });
     };
 
@@ -128,8 +247,8 @@ export default function CalmingSoundsPage() {
       if (playerRefs.current[safeId]) return;
       try {
         playerRefs.current[safeId] = new window.YT.Player(safeId, {
-          height: '180',
-          width: '300',
+          height: "180",
+          width: "300",
           videoId,
           playerVars: { rel: 0, modestbranding: 1 },
           events: {
@@ -141,6 +260,8 @@ export default function CalmingSoundsPage() {
               if (destroyed) return;
               setReadyMap((prev) => ({ ...prev, [safeId]: false }));
             },
+            // TODO: determine concrete type of `event`
+            /* eslint-disable @typescript-eslint/no-explicit-any  */
             onStateChange: (event: any) => {
               if (destroyed) return;
               if (event.data === window.YT.PlayerState.PLAYING) {
@@ -149,7 +270,7 @@ export default function CalmingSoundsPage() {
             },
           },
         });
-      } catch { }
+      } catch {}
     };
 
     const createAllPlayers = () => {
@@ -167,8 +288,8 @@ export default function CalmingSoundsPage() {
       window.onYouTubeIframeAPIReady = () => {
         createAllPlayers();
       };
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
       tag.async = true;
       document.body.appendChild(tag);
     } else {
@@ -180,14 +301,17 @@ export default function CalmingSoundsPage() {
       Object.keys(playerRefs.current).forEach((k) => {
         try {
           playerRefs.current[k]?.destroy();
-        } catch { }
+        } catch {}
       });
       playerRefs.current = {};
     };
   }, []);
 
   const scrollCards = (category: string, distance: number) => {
-    scrollRefs.current[category]?.scrollBy({ left: distance, behavior: 'smooth' });
+    scrollRefs.current[category]?.scrollBy({
+      left: distance,
+      behavior: "smooth",
+    });
   };
 
   const play = (origKey: string) => {
@@ -198,43 +322,46 @@ export default function CalmingSoundsPage() {
         if (k === safeId) return;
         try {
           const p = playerRefs.current[k];
-          if (typeof p?.getPlayerState === 'function' && p.getPlayerState() === YT.PlayerState.PLAYING) {
+          if (
+            typeof p?.getPlayerState === "function" &&
+            p.getPlayerState() === YT.PlayerState.PLAYING
+          ) {
             p.pauseVideo();
           }
-        } catch { }
+        } catch {}
       });
     }
     try {
       playerRefs.current[safeId]?.playVideo();
-    } catch { }
+    } catch {}
   };
 
   const pause = (origKey: string) => {
     const safeId = makeSafeId(origKey);
     try {
       playerRefs.current[safeId]?.pauseVideo();
-    } catch { }
+    } catch {}
   };
 
   const setVolume = (origKey: string, v: number) => {
     const safeId = makeSafeId(origKey);
     try {
       playerRefs.current[safeId]?.setVolume(v);
-    } catch { }
+    } catch {}
   };
 
   const mute = (origKey: string) => {
     const safeId = makeSafeId(origKey);
     try {
       playerRefs.current[safeId]?.mute();
-    } catch { }
+    } catch {}
   };
 
   const unMute = (origKey: string) => {
     const safeId = makeSafeId(origKey);
     try {
       playerRefs.current[safeId]?.unMute();
-    } catch { }
+    } catch {}
   };
 
   return (
@@ -252,7 +379,7 @@ export default function CalmingSoundsPage() {
 
       {Object.keys(tracks).map((category) => {
         const filtered = tracks[category].filter((t) =>
-          t.title.toLowerCase().includes(searchTerm.toLowerCase())
+          t.title.toLowerCase().includes(searchTerm.toLowerCase()),
         );
         if (filtered.length === 0) return null;
         return (
@@ -270,7 +397,9 @@ export default function CalmingSoundsPage() {
 
               <div
                 className={styles.cardsContainer}
-                ref={(el) => (scrollRefs.current[category] = el)}
+                ref={(el) => {
+                  scrollRefs.current[category] = el;
+                }}
               >
                 {filtered.map((track, idx) => {
                   const origKey = `${category}-${idx}`;
@@ -311,7 +440,9 @@ export default function CalmingSoundsPage() {
                           min={0}
                           max={100}
                           defaultValue={50}
-                          onChange={(e) => setVolume(origKey, Number(e.target.value))}
+                          onChange={(e) =>
+                            setVolume(origKey, Number(e.target.value))
+                          }
                           className={styles.volumeSlider}
                         />
 

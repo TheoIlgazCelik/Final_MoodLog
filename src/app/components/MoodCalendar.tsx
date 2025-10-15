@@ -7,7 +7,6 @@
 
 import { getCheckinOfDay, getUser } from "@/lib/dal";
 import styles from "./MoodCalendar.module.css";
-import { possibleMoods } from "@/lib/schema";
 
 function daysInMonth(): number {
   const now = new Date();
@@ -98,17 +97,10 @@ export default async function MoodCalendar() {
   const user = await getUser();
   if (user == null) return;
 
-  // const padded = Array.from({ length: startingDay() }, (_, i) => i);
-  // const days = await Array.fromAsync(
-  //   { length: daysInMonth() },
-  //   async (_, i) => [
-  //     i + 1,
-  //     (await getCheckinOfDay(user.id, getDate(i + 1)))?.mood,
-  //   ],
-  // );
-
   const padded = Array.from({ length: startingDay() }, (_, i) => i);
-  const day = Array.from({ length: daysInMonth() });
+  const day: [number, string | undefined][] = Array.from({
+    length: daysInMonth(),
+  });
   for (let i = 0; i < daysInMonth(); i++) {
     day[i] = [i + 1, (await getCheckinOfDay(user.id, getDate(i + 1)))?.mood];
   }
