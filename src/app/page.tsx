@@ -9,11 +9,13 @@ import Affirmation from "./components/AffirmationGen";
 import { getUser, hasCheckedInToday, getGoalStreak } from "@/lib/dal";
 import ToDoList from "./components/ToDoList";
 import CheckIn from "./components/CheckIn";
+import LandingPage from "./landing/page"; // adjust path if needed
 
 export default async function HomePage() {
   const user = await getUser();
-  if (!user) return null;
-
+  //added this to redirect to landing page if not logged in
+  if (!user) { return <LandingPage />;
+  }
   const hasCheckedIn = await hasCheckedInToday(user.id);
 
   return (

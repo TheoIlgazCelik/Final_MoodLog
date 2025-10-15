@@ -9,35 +9,29 @@ export default async function Navbar() {
   return (
     <nav className={styles.navbar}>
       <div className={styles.left}></div>
+      <div className={styles.left}></div>
 
-      <ul className={styles.links}>
-        <li>
-          <Link href="/">Home</Link>
-        </li>
-        <li>
-          <Link href="/relax-your-body">Relax Your Body</Link>
-        </li>
-        <li>
-          <Link href="/chatbot">AI Buddy</Link>
-        </li>
-        <li>
-          <Link href="/journal">Journal Entry</Link>
-        </li>
-        <li>
-          <Link href="/calming-sounds">Calming Sounds</Link>
-        </li>
-      </ul>
+      {/* Only show main tabs if user is logged in */}
+      {user && (
+        <ul className={styles.links}>
+          <li><Link href="/">Home</Link></li>
+          <li><Link href="/relax-your-body">Relax Your Body</Link></li>
+          <li><Link href="/chatbot">AI Buddy</Link></li>
+          <li><Link href="/journal">Journal Entry</Link></li>
+          <li><Link href="/calming-sounds">Calming Sounds</Link></li>
+        </ul>
+      )}
 
-      {user ? (
-        // Only show 3-dot menu
-        <NavbarClient />
-      ) : (
-        <div className={styles.right}>
+      {/* Right side: show login if logged out, or menu if logged in */}
+      <div className={styles.right}>
+        {user ? (
+          <NavbarClient />
+        ) : (
           <Link href="/login" className={styles.link}>
             Login
           </Link>
-        </div>
-      )}
+        )}
+      </div>
     </nav>
   );
 }

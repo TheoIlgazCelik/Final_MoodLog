@@ -28,7 +28,7 @@ export default async function StreakTracker() {
   return (
     <div className={styles.streakCardContainer}>
       {/* Header */}
-      <h2 className={styles.cardTitle}>Daily Goals</h2>
+      <h2 className={styles.cardTitle}>Daily Streak Tracker</h2>
 
       {/* Stats */}
       <div className={styles.streakStats}>
