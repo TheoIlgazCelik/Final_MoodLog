@@ -1,24 +1,19 @@
-'use server';
+"use server";
 
-import { redirect } from 'next/navigation';
+import { redirect } from "next/navigation";
 
-import {
-  getDailyGoal,
-  getGoalStreak,
-  getUser,
-  isGoalStreakExpired,
-} from '@/lib/dal';
-import db from '@/lib/db';
-import { goalsTable, usersTable } from '@/lib/schema';
+import { getUser, getDailyGoal } from "@/lib/dal";
+import db from "@/lib/db";
+import { goalsTable } from "@/lib/schema";
 
-import { and, eq, sql } from 'drizzle-orm';
-import { z } from 'zod';
+import { and, eq } from "drizzle-orm";
+import { z } from "zod";
 
 /* creates the daily goal for a user */
 export async function createDailyGoal(form: FormData): Promise<void> {
   // Parse the input and check for correctness.
   const result = GoalSchema.safeParse({
-    text: form.get('text'),
+    text: form.get("text"),
   });
 
   if (!result.success) return;
@@ -36,7 +31,7 @@ export async function createDailyGoal(form: FormData): Promise<void> {
     text: result.data.text,
   });
 
-  redirect('/');
+  redirect("/");
 }
 
 const GoalSchema = z.object({
@@ -44,46 +39,25 @@ const GoalSchema = z.object({
 });
 
 export async function completeGoal(form: FormData): Promise<void> {
-  const now = new Date();
-
   const result = CompleteGoalSchema.safeParse({
-    goalId: form.get('goalId'),
+    goalId: form.get("goalId"),
   });
   if (!result.success) return;
 
   const user = await getUser();
   if (user == null) return;
 
-  const startOfStreak = isGoalStreakExpired(user.goalStreakLastUpdate);
+  await db
+    .update(goalsTable)
+    .set({ completed: true })
+    .where(
+      and(
+        eq(goalsTable.userId, user.id),
+        eq(goalsTable.id, result.data.goalId),
+      ),
+    );
 
-  const { currentStreak } = getGoalStreak(user);
-
-  await db.transaction(async (tx) => {
-    const updated = await tx
-      .update(goalsTable)
-      .set({ completed: true })
-      .where(
-        and(
-          eq(goalsTable.userId, user.id), // Ensure that the user has this permission
-          eq(goalsTable.id, result.data.goalId)
-        )
-      );
-
-    if (updated.rowCount == 0) return;
-    const newStreak = currentStreak + 1;
-
-    await tx
-      .update(usersTable)
-      .set({
-        currentGoalStreak: newStreak,
-        goalStreakLastUpdate: now,
-        longestGoalStreak: sql`GREATEST(${usersTable.longestGoalStreak}, ${newStreak})`,
-        ...(startOfStreak && { currentGoalStreakStarted: now }),
-      })
-      .where(eq(usersTable.id, user.id));
-  });
-
-  redirect('/');
+  redirect("/");
 }
 
 const CompleteGoalSchema = z.object({
@@ -96,7 +70,7 @@ const CompleteGoalSchema = z.object({
 /*deletes the daily goal */
 export async function deleteDailyGoal(form: FormData): Promise<void> {
   const result = DeleteGoalSchema.safeParse({
-    goalId: form.get('goalId'),
+    goalId: form.get("goalId"),
   });
   if (!result.success) return;
   const user = await getUser();
@@ -104,10 +78,10 @@ export async function deleteDailyGoal(form: FormData): Promise<void> {
   await db.delete(goalsTable).where(
     and(
       eq(goalsTable.userId, user.id), // Ensure that the user has this permission
-      eq(goalsTable.id, result.data.goalId)
-    )
+      eq(goalsTable.id, result.data.goalId),
+    ),
   );
-  redirect('/');
+  redirect("/");
 }
 const DeleteGoalSchema = z.object({
   goalId: z.coerce

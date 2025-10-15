@@ -81,15 +81,15 @@
 //     </div>
 //   );
 // }
-'use server';
+"use server";
 
 import {
   completeGoal,
   createDailyGoal,
   deleteDailyGoal,
-} from '@/app/actions/goals';
-import { getDailyGoal, getUser } from '@/lib/dal';
-import styles from './StreakTracker.module.css';
+} from "@/app/actions/goals";
+import { getDailyGoal, getUser } from "@/lib/dal";
+import styles from "./StreakTracker.module.css";
 
 export default async function GoalStatus() {
   const user = await getUser();
@@ -104,26 +104,30 @@ export default async function GoalStatus() {
       {goal ? (
         <div
           className={styles.goalItem}
-          style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+          style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
         >
           {/* Complete Goal Form */}
-          <form action={completeGoal} method="post">
+          <form action={completeGoal}>
             <input type="hidden" name="goalId" value={goal.id} />
-            <button type="submit" className={styles.completeButton}>
-              {goal.completed ? '✔ Completed' : 'Mark Complete'}
+            <button
+              type="submit"
+              className={styles.completeButton}
+              disabled={goal.completed}
+            >
+              {goal.completed ? "✔ Completed" : "Mark Complete"}
             </button>
           </form>
 
           {/* Goal Text */}
           <span
             className={styles.goalText}
-            style={{ textDecoration: goal.completed ? 'line-through' : 'none' }}
+            style={{ textDecoration: goal.completed ? "line-through" : "none" }}
           >
             {goal.text}
           </span>
 
           {/* Delete Goal Form */}
-          <form action={deleteDailyGoal} method="post">
+          <form action={deleteDailyGoal}>
             <input type="hidden" name="goalId" value={goal.id} />
             <button
               type="submit"
@@ -143,9 +147,8 @@ export default async function GoalStatus() {
       {/* Add New Goal Form */}
       <form
         action={createDailyGoal}
-        method="post"
         className={styles.goalForm}
-        style={{ marginTop: '1rem' }}
+        style={{ marginTop: "1rem" }}
       >
         <input type="hidden" name="userId" value={user.id} />
         <input

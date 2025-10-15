@@ -7,16 +7,23 @@ export default async function StreakTracker() {
   const user = await getUser();
   if (!user) return null;
 
-  const { currentStreak, currentStreakStarted, longestStreak } =
-    getGoalStreak(user);
+  const {
+    current: currentStreak,
+    longest: longestStreak,
+    started: currentStreakStarted,
+  } = await getGoalStreak(user.id);
 
-  const completedPercent = longestStreak > 0 ? (currentStreak / longestStreak) * 100 : 0;
+  const completedPercent =
+    longestStreak > 0 ? (currentStreak / longestStreak) * 100 : 0;
 
-  const streakStartString = currentStreakStarted?.toLocaleDateString(undefined, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
+  const streakStartString = currentStreakStarted?.toLocaleDateString(
+    undefined,
+    {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+    },
+  );
 
   return (
     <div className={styles.streakCardContainer}>
@@ -27,14 +34,18 @@ export default async function StreakTracker() {
       <div className={styles.streakStats}>
         <div className={styles.statItem}>
           <div className={styles.statIcon}>
-            <span className={`${styles.circleIndicator} ${styles.mainColor}`}></span>
+            <span
+              className={`${styles.circleIndicator} ${styles.mainColor}`}
+            ></span>
           </div>
           <div className={styles.statNumber}>{currentStreak}</div>
           <div className={styles.statLabel}>Current Streak</div>
         </div>
         <div className={styles.statItem}>
           <div className={styles.statIcon}>
-            <span className={`${styles.circleIndicator} ${styles.otherColor}`}></span>
+            <span
+              className={`${styles.circleIndicator} ${styles.otherColor}`}
+            ></span>
           </div>
           <div className={styles.statNumber}>{longestStreak}</div>
           <div className={styles.statLabel}>Longest Streak</div>

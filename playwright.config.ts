@@ -79,12 +79,5 @@ export default defineConfig({
       url: "http://localhost:3000",
       reuseExistingServer: !process.env.CI,
     },
-
-    /* Start maildev like this rather than as a docker container or seperately or anything*/
-    {
-      command: "npx maildev --no-color --auto-refresh --web 1080 --smtp 1025",
-      url: "http://localhost:1080",
-      reuseExistingServer: !process.env.CI,
-    },
   ],
 });

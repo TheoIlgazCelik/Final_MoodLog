@@ -1,9 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mood Log
 
-## Getting Started
-## just checking 
-First, run the development server:
+![waving gif](./src/app/assets/wave.gif)
 
+## About
+This is a [Next.js](https://nextjs.org) website using typescript.
+
+It's purpose is to serve as a tool for people to better track and understand their own moods.
+
+## Features
+ - [x] Registration
+    - [x] Account Creation
+ - [x] Authentication  
+    - [x] Login
+    - [x] Logout
+    - [x] Password Reset
+ - [x] Profile Customization
+ - [x] Chatbot
+    - [x] LLM Integration
+    - [x] Concerning Phrase Detection
+ - [x] Mood Check Ins
+ - [x] Mood Calendar
+ - [x] Daily Goals
+    - [x] Creation
+    - [x] Completion
+    - [x] Streak Tracking
+ - [x] Journal Entries
+ - [x] Resources
+    - [x] Relaxation Excersizes
+    - [x] Calming Sounds
+ - [x] Affirmations
+    - [x] Randomly Generated
+    - [ ] Save Favourites
+ - [ ] Notifications
+ - [x] User Manual
+
+See the [open issues](https://isgb.otago.ac.nz/cosc345/ramsh721/Group_16/issues) for a list of known issues.
+
+## Development
+### Environment Variables
+The project uses certain environment variables to configure various secrets and settings. A copy of the variables used for development is on taiga.
+| env-var          | description |
+|-|- |
+| `DATABASE_URL`   | used for connecting with a postgres database. has the format ```postgresql://[user[:password]@][netloc][:port][/dbname][?param1=value1&...]```|
+| `SESSION_SECRET` | used to generate secure user sessions. Can be securely generated via openssl: ```openssl rand -base64 32``` |
+| `GROQ_API_KEY`   | Used to communicate to the groq llm. |
+
+### Running Locally
+First install the required dependencies
+```
+npm i .
+```
+Then see [docker/README.md](./docker/README.md) on how to setup a local database.
+Finally to run the development server:
 ```bash
 npm run dev
 # or
@@ -16,28 +64,10 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
+### End To End Tests using Playwright
+[playwright](https://playwright.dev/)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## TESTS
-
-### End To End Testing using Playwright
 1. Build the webserver
 ```shell
 npm run build
@@ -45,9 +75,13 @@ npm run build
 2. Run the tests
 ```shell
 npx playwright test --ui
-``` 
+```
 
-### Environment Variables
-1. DATABASE_URL
-2. SESSION_SECRET
-3. GROQ_API_KEY
+### Unit Tests using Jest
+[jest](https://jestjs.io/)
+```
+npx jest
+```
+
+## Deployment
+Deployed using the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme).

@@ -1,14 +1,14 @@
 "use server";
 
-import GoalStatus from '@/app/components/GoalStatus';
-import MoodCalendar from '@/app/components/MoodCalendar';
-import StreakTracker from '@/app/components/StreakTracker';
-import { getUser, hasCheckedInToday } from '@/lib/dal';
-import HeroMessage from './HeroMessage';
-import styles from './HomePage.module.css';
-import Affirmation from './components/AffirmationGen';
-import ToDoList from './components/ToDoList';
-import CheckIn from './components/CheckIn';
+import GoalStatus from "@/app/components/GoalStatus";
+import MoodCalendar from "@/app/components/MoodCalendar";
+import StreakTracker from "@/app/components/StreakTracker";
+import styles from "./HomePage.module.css";
+import HeroMessage from "./HeroMessage";
+import Affirmation from "./components/AffirmationGen";
+import { getUser, hasCheckedInToday, getGoalStreak } from "@/lib/dal";
+import ToDoList from "./components/ToDoList";
+import CheckIn from "./components/CheckIn";
 
 export default async function HomePage() {
   const user = await getUser();
@@ -22,18 +22,18 @@ export default async function HomePage() {
         <div className={styles.topSection}>
           <HeroMessage
             firstName={user.firstName ?? ""}
-            streak={user.currentGoalStreak || 0}
+            streak={(await getGoalStreak(user.id)).current}
             isFirstLogin={!user.initComplete}
           />
           <Affirmation />
         </div>
         <div className={styles.mainLayout}>
           {/* conditionally render check in if they haven't checked in today */}
-          {hasCheckedIn && 
+          {hasCheckedIn && (
             <div className={styles.checkinWrapper}>
               <CheckIn />
             </div>
-          }
+          )}
           <div className={styles.mainLayout2}>
             <div className={styles.streakContainer}>
               <StreakTracker />
@@ -49,7 +49,6 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-        
       </main>
     </div>
   );

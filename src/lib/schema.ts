@@ -8,15 +8,6 @@ export const usersTable = pgTable("users", {
   firstName: t.varchar("first_name", { length: 50 }),
   lastName: t.varchar("last_name", { length: 50 }),
   personality: t.varchar({ length: 20 }),
-
-  currentGoalStreak: t.integer("current_goal_streak").notNull().default(0),
-  currentGoalStreakStarted: t.timestamp("current_goal_streak_started", {
-    mode: "date",
-  }),
-  goalStreakLastUpdate: t.timestamp("goal_streak_last_update", {
-    mode: "date",
-  }),
-  longestGoalStreak: t.integer("longest_goal_streak").notNull().default(0),
   password: t.varchar({ length: 255 }).notNull(),
 });
 
