@@ -13,6 +13,7 @@ export default function NavbarClient() {
         <button
           className={styles.menuButton}
           onClick={() => setOpen(!open)}
+          id="dropdown-menu"
         >
           ⋮
         </button>
