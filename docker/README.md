@@ -26,10 +26,4 @@ To confirm that the schema was correctly applied you can use
 ```shell
 psql -h localhost -p 5432 -U test_user -d test_db
 ```
-To access the created databse.
-
-### Database Settings
-user: test_user
-password: test_password
-database: test_db
-port: 5432
+with the password `test_password` to access the created databse.
