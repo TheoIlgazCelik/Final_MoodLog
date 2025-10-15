@@ -8,8 +8,31 @@ This is a [Next.js](https://nextjs.org) website using typescript.
 It's purpose is to serve as a tool for people to better track and understand their own moods.
 
 ## Features
+ - [x] Registration
+    - [x] Account Creation
+ - [x] Authentication  
+    - [x] Login
+    - [x] Logout
+    - [x] Password Reset
+ - [x] Profile Customization
  - [x] Chatbot
- - [x] Something Else
+    - [x] LLM Integration
+    - [x] Concerning Phrase Detection
+ - [x] Mood Check Ins
+ - [x] Mood Calendar
+ - [x] Daily Goals
+    - [x] Creation
+    - [x] Completion
+    - [x] Streak Tracking
+ - [x] Journal Entries
+ - [x] Resources
+    - [x] Relaxation Excersizes
+    - [x] Calming Sounds
+ - [x] Affirmations
+    - [x] Randomly Generated
+    - [ ] Save Favourites
+ - [ ] Notifications
+ - [x] User Manual
 
 See the [open issues](https://isgb.otago.ac.nz/cosc345/ramsh721/Group_16/issues) for a list of known issues.
 
@@ -17,6 +40,7 @@ See the [open issues](https://isgb.otago.ac.nz/cosc345/ramsh721/Group_16/issues)
 ### Environment Variables
 The project uses certain environment variables to configure various secrets and settings. A copy of the variables used for development is on taiga.
 | env-var          | description |
+|-|- |
 | `DATABASE_URL`   | used for connecting with a postgres database. has the format ```postgresql://[user[:password]@][netloc][:port][/dbname][?param1=value1&...]```|
 | `SESSION_SECRET` | used to generate secure user sessions. Can be securely generated via openssl: ```openssl rand -base64 32``` |
 | `GROQ_API_KEY`   | Used to communicate to the groq llm. |
