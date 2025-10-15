@@ -145,22 +145,24 @@ export default async function GoalStatus() {
       )}
 
       {/* Add New Goal Form */}
-      <form
-        action={createDailyGoal}
-        className={styles.goalForm}
-        style={{ marginTop: "1rem" }}
-      >
-        <input type="hidden" name="userId" value={user.id} />
-        <input
-          name="text"
-          placeholder="Add a new goal..."
-          className={styles.goalInput}
-          required
-        />
-        <button type="submit" className={styles.addButton}>
-          Add Goal
-        </button>
-      </form>
+      {!goal && (
+        <form
+          action={createDailyGoal}
+          className={styles.goalForm}
+          style={{ marginTop: "1rem" }}
+        >
+          <input type="hidden" name="userId" value={user.id} />
+          <input
+            name="text"
+            placeholder="Add a new goal..."
+            className={styles.goalInput}
+            required
+          />
+          <button type="submit" className={styles.addButton}>
+            Add Goal
+          </button>
+        </form>
+      )}
     </div>
   );
 }
