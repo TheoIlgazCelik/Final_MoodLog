@@ -12,8 +12,9 @@ export default function AffirmationGen() {
 
   /* Function to add/remove the affirmation to/from the users favourite affirmations */
   const saveAffirmation = async (affirmation: string) => {
-    setSaved(prev => !prev);
-    if(saved){
+    const nextSaved = !saved;
+    setSaved(nextSaved);
+    if(nextSaved){
       // add affirmation to the affirmations table
       try {
         const response = await fetch('/api/affirmations', {
@@ -113,7 +114,7 @@ export default function AffirmationGen() {
         <button className={styles.saveAffirmationButton} onClick={() => saveAffirmation(affirmation)}>
           <Image 
             className={styles.saveIcon}
-            src={saved ? "/save-icon.png" : "/saved-icon.png"}
+            src={saved ? "/saved-icon.png" : "/save-icon.png"}
             alt={saved ? "unsave" : "save" }
             width={20}
             height={20}
