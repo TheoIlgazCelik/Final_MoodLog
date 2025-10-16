@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import { getUser } from "@/lib/dal";
 
-import { ConsoleLogWriter, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import db from "@/lib/db";
 import { usersTable, hobbiesTable } from "@/lib/schema";
 
@@ -101,7 +101,7 @@ async function updateUserDetails(
       })
     }
     
-}
+  }
 
 }
 

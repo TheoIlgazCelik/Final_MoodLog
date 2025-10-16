@@ -3,8 +3,8 @@
 import React, { useActionState, useState } from "react";
 import { updateDetails } from "@/app/details/actions";
 import styles from "./ProfilePage.module.css";
-import Image from 'next/image';
-import Link from 'next/link';
+import Image from "next/image";
+import Link from "next/link";
 
 /* interface for user object */
 interface User {
@@ -30,7 +30,16 @@ interface ClientComponentProps {
 }
 
 /* Form for the user to edit their profile details */
-function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbies, setHobbies, setPassword, verifyOldPassword }: {
+function EditProfileForm({
+  firstName,
+  lastName,
+  setFirstName,
+  setLastName,
+  hobbies,
+  setHobbies,
+  setPassword,
+  verifyOldPassword,
+}: {
   user: User | null | undefined;
   firstName: string;
   lastName: string;
@@ -44,7 +53,6 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
   verifyOldPassword: React.Dispatch<React.SetStateAction<string>>;
 }) {
   const [state, updateDetailsAction] = useActionState(updateDetails, null);
-
   // Function to handle updating a hobby
   const handleHobbyChange = (index: number, value: string) => {
     const newHobbies = [...hobbies];
@@ -71,7 +79,9 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
   return (
     <form action={updateDetailsAction}>
       <h1 className={styles.profileHeader}>Edit Profile</h1>
-      <label className={styles.detailName} htmlFor="firstName">First Name</label>
+      <label className={styles.detailName} htmlFor="firstName">
+        First Name
+      </label>
       <input
         className={styles.detailInput}
         id="firstName"
@@ -89,7 +99,9 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
         </ul>
       )}
 
-      <label className={styles.detailName} htmlFor="lastName">Last Name</label>
+      <label className={styles.detailName} htmlFor="lastName">
+        Last Name
+      </label>
       <input
         className={styles.detailInput}
         id="lastName"
@@ -119,27 +131,37 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
             placeholder={`Hobby ${index + 1}`}
           />
           <Image
-            src="/delete.png" 
-            alt="del" 
+            src="/delete.png"
+            alt="del"
             width={20}
             height={20}
-            className={styles.deleteButton} 
+            className={styles.deleteButton}
             onClick={() => deleteHobby(index)}
           />
         </div>
-        
       ))}
 
       {hobbies.length < 5 && (
-        <button type="button" onClick={addHobby}>
+        <button
+          className={styles.addHobbyButton}
+          type="button"
+          onClick={addHobby}
+        >
           Add Hobby
         </button>
       )}
 
-      <p className={styles.changePasswordP} onClick={() => setChangePassword(prev => !prev)}>{!changePassword ? "Change Password" : "Cancel"}</p>
+      <p
+        className={styles.changePasswordP}
+        onClick={() => setChangePassword((prev) => !prev)}
+      >
+        {!changePassword ? "Change Password" : "Cancel"}
+      </p>
       {changePassword && (
         <div className={styles.changePasswordWrapper}>
-          <label className={styles.detailName} htmlFor="oldPassword">Enter Old Password</label>
+          <label className={styles.detailName} htmlFor="oldPassword">
+            Enter Old Password
+          </label>
           <div className={styles.passwordInputWrapper}>
             <input
               className={styles.detailInput}
@@ -153,10 +175,10 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
               alt="toggle show password"
               width={20}
               height={20}
-              onClick={() => setShowOldPassword(prev => !prev)}
+              onClick={() => setShowOldPassword((prev) => !prev)}
             />
           </div>
-          
+
           {!!state?.errors.oldPassword && (
             <ul className={styles.error}>
               {state.errors.oldPassword.map((err, idx) => (
@@ -164,7 +186,9 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
               ))}
             </ul>
           )}
-          <label className={styles.detailName} htmlFor="newPassword">Enter New Password</label>
+          <label className={styles.detailName} htmlFor="newPassword">
+            Enter New Password
+          </label>
           <div className={styles.passwordInputWrapper}>
             <input
               className={styles.detailInput}
@@ -179,10 +203,10 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
               alt="toggle show password"
               width={20}
               height={20}
-              onClick={() => setShowNewPassword(prev => !prev)}
+              onClick={() => setShowNewPassword((prev) => !prev)}
             />
           </div>
-          
+
           {!!state?.errors.password && (
             <ul className={styles.error}>
               {state.errors.password.map((err, idx) => (
@@ -197,8 +221,14 @@ function EditProfileForm({ firstName, lastName, setFirstName, setLastName, hobbi
   );
 }
 
-/* Form for the user to view their details */ 
-function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
+/* Form for the user to view their details */
+function ViewProfileForm({
+  user,
+  firstName,
+  lastName,
+  hobbies,
+  setEditing,
+}: {
   user: User | null | undefined;
   firstName: string;
   lastName: string;
@@ -210,15 +240,18 @@ function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
       <h1 className={styles.profileHeader}>Your Profile</h1>
       {firstName ? (
         <div className={styles.nameView}>
-          <p className={styles.detailName}>Name: {firstName} {lastName}</p>
+          <p className={styles.detailName}>
+            Name: {firstName} {lastName}
+          </p>
         </div>
       ) : (
         <div className={styles.noNameView}>
           <div className={styles.setupIncompleteNotice}>
-            <p>
-              Account set up incomplete... 
-            </p>
-            <button className={styles.finishSetupPrompt} onClick={() => setEditing(true)}>
+            <p>Account set up incomplete...</p>
+            <button
+              className={styles.finishSetupPrompt}
+              onClick={() => setEditing(true)}
+            >
               finish setting up?
             </button>
           </div>
@@ -235,13 +268,15 @@ function ViewProfileForm({ user, firstName, lastName, hobbies, setEditing }: {
       ) : (
         <p>No hobbies yet</p>
       )}
-      <Link href='/savedAffirmations' className={styles.detailNameLink}>View Saved Affirmations →</Link>
+      <Link href="/savedAffirmations" className={styles.detailNameLink}>
+        View Saved Affirmations →
+      </Link>
     </div>
   );
 }
 
 /* Default form that renders the editing or view forms conditionally */
-export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
+export default function ProfileForm({ user, hobbies }: ClientComponentProps) {
   const [editing, setEditing] = useState(false);
   const [firstName, setFirstName] = useState(user?.firstName ?? "");
   const [lastName, setLastName] = useState(user?.lastName ?? "");
@@ -251,11 +286,10 @@ export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
   const [hobbiesState, setHobbiesState] = useState<string[]>(
     hobbies
       ? Object.entries(hobbies)
-        .filter(([key]) => key.startsWith("hobby")) // Only map the hobbies attributes that start with "hobby" (not userId etc.)
-        .map(([, value]) => value)
-        .filter((h): h is string => !!h)
+          .filter(([key]) => key.startsWith("hobby")) // Only map the hobbies attributes that start with "hobby" (not userId etc.)
+          .map(([, value]) => value)
+          .filter((h): h is string => !!h)
       : []
-
   );
 
   return (
@@ -264,17 +298,32 @@ export default function ProfileForm({ user, hobbies } : ClientComponentProps) {
         {!editing && (
           <button onClick={() => setEditing(true)}>Edit Profile</button>
         )}
-        {editing && (
-          <button onClick={() => setEditing(false)}>Back</button>
-        )}
+        {editing && <button onClick={() => setEditing(false)}>Back</button>}
       </div>
       {/* conditionally render the edit or view form */}
       {editing ? (
-        <EditProfileForm user={user} firstName={firstName} lastName={lastName} setFirstName={setFirstName} setLastName={setLastName} hobbies={hobbiesState} setHobbies={setHobbiesState} newPassword={newPassword} setPassword={setPassword} oldPassword={oldPassword} verifyOldPassword={verifyOldPassword}/>
+        <EditProfileForm
+          user={user}
+          firstName={firstName}
+          lastName={lastName}
+          setFirstName={setFirstName}
+          setLastName={setLastName}
+          hobbies={hobbiesState}
+          setHobbies={setHobbiesState}
+          newPassword={newPassword}
+          setPassword={setPassword}
+          oldPassword={oldPassword}
+          verifyOldPassword={verifyOldPassword}
+        />
       ) : (
-        <ViewProfileForm user={user} firstName={firstName} lastName={lastName} hobbies={hobbiesState} setEditing={setEditing}/>
+        <ViewProfileForm
+          user={user}
+          firstName={firstName}
+          lastName={lastName}
+          hobbies={hobbiesState}
+          setEditing={setEditing}
+        />
       )}
     </div>
-    
-  )
+  );
 }

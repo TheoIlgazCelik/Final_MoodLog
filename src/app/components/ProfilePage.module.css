@@ -91,6 +91,10 @@
   transform: translateY(0);
 }
 
+.addHobbyButton {
+  margin-top: 10px;
+}
+
 /* Edit/Back buttons */
 .editButton {
   text-align: right;
