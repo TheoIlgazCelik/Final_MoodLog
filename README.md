@@ -56,7 +56,7 @@ The project uses certain environment variables to configure various secrets and 
       ```</td>
    </tr>
    <tr>
-      <td>`GROQ_API`</td>
+      <td>`GROQ_API_KEY`</td>
       <td>Used to communicate with the groq large language model</td>
    </tr>
 </table>
