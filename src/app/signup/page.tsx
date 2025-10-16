@@ -67,7 +67,7 @@ export default function SignupPage() {
               id="password"
               name="password"
               type="password"
-              placeholder="Enter your one time password"
+              placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={styles.inputField}
