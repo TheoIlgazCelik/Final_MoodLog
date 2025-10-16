@@ -73,13 +73,21 @@
   color: #111827;
 }
 
-/* Video frame */
 .videoFrame {
-  width: 1;
-  height: 1;
+  width: 1px;
+  height: 1px;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.2s;
 }
+
+.videoFrame.visible {
+  width: 300px; /* or desired size */
+  height: 180px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
 
 /* Controls */
 .controls {

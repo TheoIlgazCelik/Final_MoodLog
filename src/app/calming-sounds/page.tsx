@@ -408,7 +408,7 @@ export default function CalmingSoundsPage() {
                   return (
                     <div key={origKey} className={styles.card}>
                       {vid ? (
-                        <div id={safeId} className={styles.videoFrame} />
+                        <div id={safeId} className={`${styles.videoFrame} ${readyMap[safeId] ? styles.visible : ''}`} />
                       ) : (
                         <div className={styles.placeholder}>
                           Embed URL missing — paste YouTube embed here
