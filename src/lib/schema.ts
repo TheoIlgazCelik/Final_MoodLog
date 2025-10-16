@@ -94,14 +94,6 @@ export const checkInsTable = pgTable(
   (table) => [t.unique().on(table.userId, table.date)],
 );
 
-export const oneTimePasswordsTable = pgTable("one_time_passwords", {
-  id: t.serial().notNull().primaryKey(),
-  email: t.varchar({ length: 255 }).notNull(), // Not always an existing user
-  hashedCode: t.varchar("hashed_secret", { length: 128 }).notNull(),
-  expiresAt: t.integer("expires_at").notNull(),
-  used: t.boolean().notNull().default(false),
-});
-
 export const sessionsTable = pgTable("sessions", {
   id: t.serial().notNull().primaryKey(),
   userId: t
