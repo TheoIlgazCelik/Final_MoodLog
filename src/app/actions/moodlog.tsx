@@ -1,7 +1,6 @@
 "use server";
 
 import { possibleMoods, checkInsTable } from "@/lib/schema";
-import { redirect } from "next/navigation";
 import { z } from "zod";
 import db from "@/lib/db";
 import { getUser } from "@/lib/dal";
