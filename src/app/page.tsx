@@ -6,7 +6,7 @@ import StreakTracker from "@/app/components/StreakTracker";
 import styles from "./HomePage.module.css";
 import HeroMessage from "./HeroMessage";
 import Affirmation from "./components/AffirmationGen";
-import { getUser, hasCheckedInToday, getGoalStreak } from "@/lib/dal";
+import { getUser, getGoalStreak } from "@/lib/dal";
 import ToDoList from "./components/ToDoList";
 import CheckIn from "./components/CheckIn";
 import LandingPage from "./landing/page"; // adjust path if needed
@@ -14,10 +14,7 @@ import LandingPage from "./landing/page"; // adjust path if needed
 export default async function HomePage() {
   const user = await getUser();
   //added this to redirect to landing page if not logged in
-  if (!user) {
-    return <LandingPage />;
-  }
-  const hasCheckedIn = await hasCheckedInToday(user.id);
+  if (!user) { return <LandingPage />; }
 
   return (
     <div className={styles.container}>
@@ -31,12 +28,9 @@ export default async function HomePage() {
           <Affirmation />
         </div>
         <div className={styles.mainLayout}>
-          {/* conditionally render check in if they haven't checked in today */}
-          {!hasCheckedIn && (
-            <div className={styles.checkinWrapper}>
-              <CheckIn />
-            </div>
-          )}
+          <div className={styles.checkinWrapper}>
+            <CheckIn />
+          </div>
           <div className={styles.mainLayout2}>
             <div className={styles.streakContainer}>
               <StreakTracker />

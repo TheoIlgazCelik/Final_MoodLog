@@ -4,6 +4,7 @@ import { getUser } from "@/lib/dal";
 import { eq, and } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
+/* API endpoint to check if user has saved the current affirmation */
 export async function GET(req: Request) {
   const user = await getUser();
   if (!user) {

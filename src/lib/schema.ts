@@ -19,10 +19,10 @@ export const hobbiesTable = pgTable("hobbies", {
   hobby4: t.varchar({ length: 255 }),
   hobby5: t.varchar({ length: 255 }),
   userId: t
-      .serial("user_id")
-      .notNull()
-      .references(() => usersTable.id),
-})
+    .serial("user_id")
+    .notNull()
+    .references(() => usersTable.id),
+});
 
 export const affirmationsTable = pgTable("affirmations", {
   id: t.serial().notNull().primaryKey(),
@@ -88,7 +88,7 @@ export const checkInsTable = pgTable(
       .serial("user_id")
       .notNull()
       .references(() => usersTable.id),
-    date: t.date({ mode: "date" }).notNull(),
+    date: t.date({ mode: "string" }).notNull(),
     mood: moodsEnum("mood").notNull(),
   },
   (table) => [t.unique().on(table.userId, table.date)],

@@ -34,28 +34,28 @@
 
 /* Mood colors */
 .day[data-mood="Happy"] {
-  background-color: #d4edda;
-  color: #155724;
+  background-color: #fff0b3;
+  color: #676148;
 }
 
 .day[data-mood="Sad"] {
-  background-color: #cce5ff;
-  color: #004085;
+  background-color: #e0f7fa;
+  color: #576061;
 }
 
 .day[data-mood="Anxious"] {
-  background-color: #fff3cd;
-  color: #856404;
+  background-color: #d7ffd9;
+  color: #536354;
 }
 
 .day[data-mood="Excited"] {
-  background-color: #ffeeba;
-  color: #856404;
+  background-color: #ffe5ec;
+  color: #564d4f;
 }
 
 .day[data-mood="Tired"] {
-  background-color: #e2e3e5;
-  color: #6c757d;
+  background-color: #f0e0ff;
+  color: #554f5b;
 }
 
 /* Optional: subtle hover effect */

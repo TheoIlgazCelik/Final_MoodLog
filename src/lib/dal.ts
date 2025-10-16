@@ -116,7 +116,7 @@ export const getCheckinOfDay = cache(
   ): Promise<typeof checkInsTable.$inferSelect | null> => {
     const result = await db.query.checkInsTable.findFirst({
       where: and(
-        eq(checkInsTable.date, date),
+        eq(checkInsTable.date, date.toISOString()),
         eq(checkInsTable.userId, userId),
       ),
     });
@@ -132,7 +132,12 @@ export const hasCheckedInToday = cache(async (userId: number) => {
   const result = await db
     .select()
     .from(checkInsTable)
-    .where(and(eq(checkInsTable.userId, userId), eq(checkInsTable.date, today)))
+    .where(
+      and(
+        eq(checkInsTable.userId, userId),
+        eq(checkInsTable.date, today.toDateString()),
+      ),
+    )
     .limit(1);
   return result.length > 0;
 });

@@ -30,8 +30,7 @@ It's purpose is to serve as a tool for people to better track and understand the
     - [x] Calming Sounds
  - [x] Affirmations
     - [x] Randomly Generated
-    - [ ] Save Favourites
- - [ ] Notifications
+    - [x] Save Favourites
  - [x] User Manual
 
 See the [open issues](https://isgb.otago.ac.nz/cosc345/ramsh721/Group_16/issues) for a list of known issues.
