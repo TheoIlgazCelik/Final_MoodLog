@@ -25,6 +25,10 @@
   color: #333;
 }
 
+.weekday p {
+  margin-top: 5px;
+}
+
 .day {
   font-size: 14px;
   background-color: #f9f9f9;

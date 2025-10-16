@@ -108,8 +108,11 @@ export default async function MoodCalendar() {
     day[i] = [i + 1, (await getCheckinOfDay(user.id, getDate(i + 1)))?.mood];
   }
 
+  const monthName = new Date().toLocaleString('default', { month: 'long' });
+
   return (
     <div className={styles.weekdays}>
+      <p><strong>{monthName}</strong></p>
       <ul className={styles.container}>
         {/*Note: Aligned with date.getDay() indices*/}
         <li className={styles.weekday}>Sun</li>
