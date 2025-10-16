@@ -135,7 +135,7 @@ export const hasCheckedInToday = cache(async (userId: number) => {
     .where(
       and(
         eq(checkInsTable.userId, userId),
-        eq(checkInsTable.date, today.toISOString()),
+        eq(checkInsTable.date, today.toDateString()),
       ),
     )
     .limit(1);

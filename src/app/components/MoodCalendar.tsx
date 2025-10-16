@@ -23,9 +23,9 @@ function startingDay(): number {
 
 function getDate(day: number): Date {
   const now = new Date();
-  
+
   const d = new Date(now.getFullYear(), now.getMonth(), day + 1);
-  d.setHours(0,0,0,0);
+  d.setHours(0, 0, 0, 0);
   return d;
 }
 

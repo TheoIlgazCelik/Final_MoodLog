@@ -29,7 +29,7 @@ export async function logMood(
       .insert(checkInsTable)
       .values({
         userId: user.id,
-        date: localDate.toISOString(),
+        date: localDate.toDateString(),
         mood: result.data.mood,
       })
       // If user + date pair exists, update mood so as to not violate unique constraint
