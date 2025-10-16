@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getUser } from "@/lib/dal";
 import styles from "./Navbar.module.css";
 import NavbarClient from "./NavbarClient";
+import waveGif from "../assets/wave.gif";
+import Image from "next/image";
 
 export default async function Navbar() {
   const user = await getUser();
@@ -10,6 +12,15 @@ export default async function Navbar() {
     <nav className={styles.navbar}>
       <div className={styles.left}></div>
       <div className={styles.left}></div>
+
+        <Image
+          src={waveGif.src}
+          alt="wave"
+          unoptimized
+          className="welcome-gif"
+          width={200}
+          height={200}
+        />
 
       {/* Only show main tabs if user is logged in */}
       {user && (

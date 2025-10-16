@@ -38,8 +38,7 @@ export async function updateDetails(
     return updateResult;
   }
 
-  // redirect("/");
-  return null;
+  redirect("/details");
 }
 
 async function updateUserDetails(
