@@ -10,7 +10,7 @@ export default function CheckIn() {
 
   useEffect(() => {
     if (state && "mood" in state) {
-      alert(`Mood saved: ${state.mood}`);
+      // alert(`Mood saved: ${state.mood}`);
       window.location.reload();
     } else if (state && "errors" in state) {
       console.log("Errors logging mood:", state.errors);
