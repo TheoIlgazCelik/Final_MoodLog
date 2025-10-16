@@ -1,7 +1,6 @@
 "use server";
 
 import { possibleMoods, checkInsTable } from "@/lib/schema";
-import { redirect } from "next/navigation";
 import { z } from "zod";
 import db from "@/lib/db";
 import { getUser } from "@/lib/dal";
@@ -30,7 +29,7 @@ export async function logMood(
       .insert(checkInsTable)
       .values({
         userId: user.id,
-        date: localDate,
+        date: localDate.toISOString(),
         mood: result.data.mood,
       })
       // If user + date pair exists, update mood so as to not violate unique constraint
@@ -39,7 +38,9 @@ export async function logMood(
         set: { mood: result.data.mood },
       });
 
-    console.log(`Mood for ${localDate.toDateString()} set to: ${result.data.mood}`);
+    console.log(
+      `Mood for ${localDate.toDateString()} set to: ${result.data.mood}`,
+    );
   } catch (err) {
     console.error("Error logging mood:", err);
     return { message: "Something went wrong saving your mood." };
